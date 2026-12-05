@@ -97,6 +97,13 @@ body.show-detail{overflow:hidden}
 .card:hover{box-shadow:0 6px 20px rgba(21,24,28,.08);transform:translateY(-1px)}
 .card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .ph{height:120px;display:flex;align-items:flex-start;justify-content:space-between;padding:10px;gap:6px;position:relative}
+.ph.has-pic{height:170px}
+.phimg{position:absolute;inset:0;overflow:hidden}
+.phimg img{position:absolute;inset:0;width:100%;height:100%}
+.phshade{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,rgba(21,24,28,.55))}
+.ph .badge{position:relative}
+.ph.has-pic .kind{color:#fff;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.pick .ph.has-pic{height:96px}
 .ph .kind{position:absolute;left:10px;bottom:8px;font-size:11px;color:rgba(21,24,28,.6);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .badge{font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap}
 .b-auction{color:var(--amber-d);background:var(--amber-bg)}
@@ -496,6 +503,13 @@ if (typeof module !== "undefined") module.exports = {placeQuery:placeQuery, goog
 
 /* ================= UI ================= */
 if (typeof document !== "undefined") (function(){
+  document.addEventListener("error", function(e){
+    var t = e.target;
+    if (t.tagName === "IMG" && t.closest && t.closest(".phimg")){
+      var layer = t.closest(".phimg");
+      if (layer.classList.contains("sv")) layer.remove(); else t.style.visibility = "hidden";
+    }
+  }, true);
   var F = defaultFilters();
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -567,12 +581,26 @@ if (typeof document !== "undefined") (function(){
   var TINT = {unknown:"#E2E2DC", house:"#D9DED5", condo:"#DADCE2", multifamily:"#E0DBD3", manufactured:"#DDE0D2", land:"#CFD8C4"};
 
   function shortStamp(iso){ return iso ? new Date(iso).toLocaleDateString("en-US",{month:"short", day:"numeric"}) : ""; }
+  /* Lead picture for a listing card: the assessor's building photo, else the
+     aerial with the parcel outlined. County map exports are asked for at half
+     size. Street View is only used on cards when config.js turns it on, since
+     every card shown would be a billed Google request. */
+  var SV_ON_CARDS = !!(window.OMP_CONFIG && window.OMP_CONFIG.streetViewOnCards);
+  function small(u){ return u.replace("size=800%2C600", "size=400%2C300").replace("size=640x480", "size=400x300"); }
+  function cardPicture(L){
+    var base = L.images.filter(function(i){ return i.kind !== "streetview"; })[0];
+    var sv = SV_ON_CARDS && L.images[0] && L.images[0].kind === "streetview" ? L.images[0] : null;
+    if (!base && !sv) return "";
+    var layer = function(im, cls){ return '<span class="phimg'+(cls||"")+'">' + im.layers.map(function(u){
+      return '<img src="'+esc(small(u))+'" alt="" loading="lazy" decoding="async" style="object-fit:'+(im.kind === "sketch" ? "contain" : "cover")+'">'; }).join("") + '</span>'; };
+    return (base ? layer(base) : "") + (sv ? layer(sv, " sv") : "") + '<span class="phshade"></span>';
+  }
   function realCard(L){
-    var D = DEALS[L.deal];
+    var D = DEALS[L.deal], pic = cardPicture(L);
     var place = (L.address || "Parcel " + L.parcel) + (L.city ? " · " + L.city : "") + (/county/i.test(L.city) ? "" : ", " + L.county + " County");
     var facts = [L.lot != null ? L.lot + " ac lot" : "", L.assessed != null ? "Assessed " + money(L.assessed) : "", L.presentUse].filter(Boolean).join(" · ");
     return '<button type="button" class="card" data-open="'+esc(L.id)+'">' +
-      '<div class="ph" style="background:'+TINT[L.type]+'"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label.replace(" / surplus",""))+(L.sale?' · '+shortDate(L.sale):'')+'</span>' +
+      '<div class="ph'+(pic?" has-pic":"")+'" style="background:'+TINT[L.type]+'">' + pic + '<span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label.replace(" / surplus",""))+(L.sale?' · '+shortDate(L.sale):'')+'</span>' +
       '<span class="kind">'+TYPES[L.type]+'</span></div>' +
       '<div class="cbody"><div class="prow">' + (L.price != null ? '<span class="price display">'+money(L.price)+'</span><span class="plabel">'+esc(L.priceLabel || D.priceLabel)+'</span>' : '<span class="price display" style="font-size:16px">Price not published</span>') + '</div>' +
       '<span class="addr">'+esc(place)+'</span>' + (L.address ? '<span class="specs">Parcel '+esc(L.parcel)+'</span>' : '') +

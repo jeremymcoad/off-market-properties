@@ -64,6 +64,12 @@ View Static API. The photo is loaded by the visitor's browser from Google and is
 here. Addresses Google has no photo for are dropped from the gallery automatically. Every
 listing also links to Google Maps and Street View, which needs no key.
 
+**Pictures on the listing cards.** Each card in the results shows the listing's lead picture:
+the assessor's building photo when there is one, otherwise the 2025 aerial with the parcel
+outlined. Cards load half-size images, and only as they scroll into view. Street View is not
+used on cards unless `streetViewOnCards` is turned on in `web/config.js`, because every card
+shown would be a billed Google request.
+
 Recorded land surveys (Records of Survey) are filed with the county Recorder and aren't
 available through a public API, so they aren't included; the "Open county map" link on each
 picture opens the county's parcel viewer, which has more map layers.
