@@ -10,7 +10,7 @@ internet, gas) and price compared with similar sales.
 
 | Path | What it is |
 |---|---|
-| `web/index.html` | Clickable prototype: search, filters, list and map views, property detail. Runs on **sample data**. Open the file in a browser; no build step. |
+| `web/index.html` | The site: search, filters, list and map views, property detail with pictures. Loads `data/listings.json`. No build step; serve the repo folder (for example `python -m http.server`) and open `/web/`. |
 | `collector/` | Python (standard library only) that pulls real listings from public county sources into `data/listings.json`. |
 | `collector/sources/` | One module per source. Each has `parse()` (pure, tested with fixtures) and `collect()` (does the download). |
 | `collector/enrich/` | Steps that run after the sources. `king_assessor.py` joins each King County parcel to the assessor's records. |
@@ -44,6 +44,39 @@ After the sources run, every King County parcel is joined to:
 Fields a source already filled (a county sale page's own price or address) are kept. If either
 lookup fails, the last run's joined values are kept. `data/sources.json` records how many
 parcels joined, how many are on the map and how many have taxes owed.
+
+### Pictures (`king-images`)
+
+Each King County listing gets pictures, shown in a gallery on the listing:
+
+- **Aerial photo, 2025**, **terrain** (lidar hillshade with 5 ft / 10 ft elevation contours) and
+  **aerial photo, 1936**, each centered on the parcel with its outline drawn in yellow. These are
+  image URLs on the county's GIS server (`gismaps.kingcounty.gov` map exports), so the collector
+  stores links, not image files.
+- **Building photo** and **floor plan sketch** from the assessor's property page, when the
+  assessor has them. Only parcels with a building are checked (one page each, half a second
+  apart). If a page can't be read, the last run's pictures are kept.
+
+**Google Street View.** Listings with a real street address (not an approximate one like
+"355XX 312th Way SE") show a Street View photo first, once a Google Maps Platform key is set in
+`web/config.js`; that file explains how to create one and lock it to this site and the Street
+View Static API. The photo is loaded by the visitor's browser from Google and is never stored
+here. Addresses Google has no photo for are dropped from the gallery automatically. Every
+listing also links to Google Maps and Street View, which needs no key.
+
+Recorded land surveys (Records of Survey) are filed with the county Recorder and aren't
+available through a public API, so they aren't included; the "Open county map" link on each
+picture opens the county's parcel viewer, which has more map layers.
+
+## Map
+
+The map view is a tiled web map: OpenStreetMap streets for the whole state, or King County's
+2025 aerial photos (King County only, drawn over the street map). Drag, scroll, double-click,
+pinch, the zoom buttons, the north/south/east/west pad, or the arrow keys (Shift for bigger
+steps, + and − to zoom) all move the map. Tiles load straight from
+`tile.openstreetmap.org` and `gismaps.kingcounty.gov` in the visitor's browser; the
+[OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) allows light
+use like this with the attribution shown on the map.
 
 Planned next: Pierce, Snohomish and Kitsap tax foreclosure and tax-title
 lists; Bid4Assets auction listings for those counties; notices of trustee's

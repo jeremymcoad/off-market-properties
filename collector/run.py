@@ -16,7 +16,7 @@ import pathlib
 import sys
 import traceback
 
-from .enrich import king_assessor
+from .enrich import king_assessor, king_images
 from .schema import now_iso
 from .sources import king_foreclosure, king_tax_title
 
@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", action="append", help="run just these source keys")
     ap.add_argument("--no-enrich", action="store_true",
-                    help="skip joining parcels to assessor records")
+                    help="skip joining parcels to assessor records and pictures")
     args = ap.parse_args(argv)
 
     DATA.mkdir(exist_ok=True)
@@ -70,6 +70,17 @@ def main(argv: list[str] | None = None) -> int:
             status[step] = {"ran_at": now_iso(), **result}
             print(f"{step}: joined {result['joined']} of {result['parcels']} parcels, "
                   f"{result['mapped']} on the map, {result['priced']} with taxes owed"
+                  + (f" ({result['error']})" if result.get("error") else ""))
+        except Exception as exc:
+            status[step] = {"ran_at": now_iso(), "ok": False, "error": str(exc)}
+            print(f"{step}: FAILED - {exc}", file=sys.stderr)
+            traceback.print_exc()
+        step = king_images.STEP
+        try:
+            result = king_images.run(listings, previous)
+            status[step] = {"ran_at": now_iso(), **result}
+            print(f"{step}: {result['with_images']} of {result['listings']} listings have pictures, "
+                  f"{result['with_assessor_photos']} with assessor photos"
                   + (f" ({result['error']})" if result.get("error") else ""))
         except Exception as exc:
             status[step] = {"ran_at": now_iso(), "ok": False, "error": str(exc)}

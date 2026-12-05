@@ -2,7 +2,7 @@ import json
 import pathlib
 import unittest
 
-from collector.enrich import king_assessor
+from collector.enrich import king_assessor, king_images
 from collector.schema import Listing, king_parcel
 from collector.sources import king_foreclosure, king_tax_title
 
@@ -111,6 +111,7 @@ class KingAssessor(unittest.TestCase):
         self.assertEqual(res, {"joined": 2, "priced": 1})
         fc = recs[0]
         self.assertEqual((fc["type"], fc["acres"], fc["price"]), ("land", 1.89, 10725.49))
+        self.assertEqual(fc["zip"], "98042")
         self.assertEqual(fc["price_label"], king_assessor.OWED_LABEL)
         self.assertIsNotNone(fc["lat"])
         tt = next(r for r in recs if r["parcel"] == "187140-0205")
@@ -138,6 +139,55 @@ class KingAssessor(unittest.TestCase):
         king_assessor.carry_forward(new, old)
         self.assertEqual(new[0]["price"], 10725.49)
         self.assertEqual(new[0]["notes"], old[0]["notes"])
+
+
+class KingImages(unittest.TestCase):
+    BBOX = [-122.120936, 47.336601, -122.120413, 47.338394]
+
+    def test_view_box_is_padded_and_4_by_3(self):
+        x0, y0, x1, y1 = king_images.view_box(self.BBOX)
+        self.assertAlmostEqual((x1 - x0) / (y1 - y0), 4 / 3, places=3)
+        px0, py0 = king_images.mercator(self.BBOX[0], self.BBOX[1])
+        px1, py1 = king_images.mercator(self.BBOX[2], self.BBOX[3])
+        self.assertTrue(x0 < px0 and x1 > px1 and y0 < py0 and y1 > py1)
+
+    def test_map_images(self):
+        imgs = king_images.map_images("012105-9036", self.BBOX)
+        self.assertEqual([i["kind"] for i in imgs], ["aerial", "terrain", "historic"])
+        self.assertIn("KingCo_Aerial_2025", imgs[0]["layers"][0])
+        self.assertIn("PIN%3D%270121059036%27", imgs[0]["layers"][-1])     # outline of this parcel
+        self.assertEqual(len(imgs[1]["layers"]), 3)                         # hillshade, contours, outline
+        self.assertEqual(king_images.map_images("012105-9036", None), [])
+
+    def test_condo_outlines_building(self):
+        imgs = king_images.map_images("142000-0290", self.BBOX, building=True)
+        self.assertIn("PIN%3D%271420000000%27", imgs[0]["layers"][-1])
+
+    def test_assessor_images(self):
+        imgs = king_images.assessor_images((FIX / "king_assessor_page.html").read_text(), "022202-9066")
+        self.assertEqual([i["kind"] for i in imgs], ["photo", "sketch"])
+        self.assertEqual(imgs[0]["layers"], [king_images.ASSESSOR_BASE + "MediaHandler.aspx?Media=2945013"])
+        self.assertIn("ParcelNbr=0222029066", imgs[0]["link"])
+
+    def test_run_orders_pictures_and_keeps_old_photos_on_failure(self):
+        page = (FIX / "king_assessor_page.html").read_text()
+        recs = [{"id": "a", "county": "King", "parcel": "022202-9066", "type": "house",
+                 "improvement_value": 1.0, "bbox": self.BBOX},
+                {"id": "b", "county": "King", "parcel": "012105-9036", "type": "land",
+                 "improvement_value": 0.0, "bbox": self.BBOX}]
+        calls = []
+        res = king_images.run(recs, fetch=lambda u: calls.append(u) or page, delay=0)
+        self.assertEqual(len(calls), 1)                      # vacant land: no assessor page
+        self.assertEqual([i["kind"] for i in recs[0]["images"]],
+                         ["photo", "aerial", "terrain", "historic", "sketch"])
+        self.assertEqual(res["with_assessor_photos"], 1)
+
+        fresh = [dict(r, images=[]) for r in recs]
+        def down(_):
+            raise OSError("down")
+        res = king_images.run(fresh, previous=recs, fetch=down, delay=0)
+        self.assertEqual(fresh[0]["images"], recs[0]["images"])
+        self.assertIn("error", res)
 
 
 class Schema(unittest.TestCase):

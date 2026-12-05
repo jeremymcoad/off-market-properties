@@ -40,8 +40,13 @@ class Listing:
     assessed_value: float | None = None     # land + improvements, assessor's appraisal
     land_value: float | None = None
     improvement_value: float | None = None
+    zip: str = ""                           # ZIP code of the parcel's address
     zoning: str = ""                        # county zoning code, e.g. "RA-5"
     present_use: str = ""                   # assessor's present use, e.g. "Vacant(Single-family)"
+    bbox: list[float] | None = None         # parcel extent [west, south, east, north], degrees
+    # Pictures of the parcel: aerial photos, terrain maps, assessor photos.
+    # Each is {"kind", "title", "layers": [image urls, bottom to top], "credit", "link"}
+    images: list[dict] = field(default_factory=list)
     notes: str = ""
     pulled_at: str = field(default_factory=now_iso)
     real: bool = True            # lets the site tell real records from samples

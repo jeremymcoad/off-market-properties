@@ -114,6 +114,15 @@ def centroid(rings: list[list[list[float]]]) -> tuple[float, float] | None:
     return round(best[0], 6), round(best[1], 6)
 
 
+def bbox(rings: list[list[list[float]]]) -> list[float] | None:
+    """[west, south, east, north] of all rings, in degrees."""
+    pts = [p for ring in rings or [] for p in ring]
+    if not pts:
+        return None
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return [round(min(xs), 6), round(min(ys), 6), round(max(xs), 6), round(max(ys), 6)]
+
+
 def parse_parcels(response: dict) -> dict[str, dict]:
     """GIS query response (outSR=4326) -> {"123456-7890": fields}."""
     if "error" in response:
@@ -130,7 +139,8 @@ def parse_parcels(response: dict) -> dict[str, dict]:
         if not acres and a.get("LOTSQFT"):
             acres = a["LOTSQFT"] / 43560
         present_use = _clean(a.get("PREUSE_DESC"))
-        point = centroid((feat.get("geometry") or {}).get("rings"))
+        rings = (feat.get("geometry") or {}).get("rings")
+        point = centroid(rings)
         out[parcel] = {
             "address": _title(_clean(a.get("ADDR_FULL"))),
             # CTYNAME is the city the parcel is in; blank means unincorporated
@@ -145,6 +155,7 @@ def parse_parcels(response: dict) -> dict[str, dict]:
             "assessed_value": (land or 0) + (impr or 0) if land is not None or impr is not None else None,
             "lat": point[0] if point else None,
             "lng": point[1] if point else None,
+            "bbox": bbox(rings),
         }
     return out
 
@@ -183,7 +194,7 @@ def condo_units(parcels: list[str], buildings: dict[str, dict]) -> dict[str, dic
         out[p] = {**{k: None for k in ("acres", "land_value", "improvement_value", "assessed_value")},
                   "address": b["address"], "city": b["city"], "zip": b["zip"], "type": "condo",
                   "present_use": "Condominium unit", "zoning": b["zoning"],
-                  "lat": b["lat"], "lng": b["lng"], "building": True}
+                  "lat": b["lat"], "lng": b["lng"], "bbox": b["bbox"], "building": True}
     return out
 
 
@@ -264,13 +275,13 @@ def apply(records: list[dict], parcels: dict[str, dict],
         p = parcels.get(r.get("parcel", ""))
         if p:
             joined += 1
-            for k in ("address", "city", "acres"):
+            for k in ("address", "city", "acres", "zip"):
                 if not r.get(k) and p[k]:
                     r[k] = p[k]
             if r.get("type", "unknown") == "unknown":
                 r["type"] = p["type"]
             for k in ("assessed_value", "land_value", "improvement_value",
-                      "zoning", "present_use", "lat", "lng"):
+                      "zoning", "present_use", "lat", "lng", "bbox"):
                 r[k] = p[k]
             note = CONDO_NOTE if p.get("building") else JOIN_NOTE
             if note not in r.get("notes", ""):
@@ -286,8 +297,8 @@ def apply(records: list[dict], parcels: dict[str, dict],
     return {"joined": joined, "priced": priced}
 
 
-CARRY = ("address", "city", "acres", "type", "assessed_value", "land_value",
-         "improvement_value", "zoning", "present_use", "lat", "lng", "notes")
+CARRY = ("address", "city", "zip", "acres", "type", "assessed_value", "land_value",
+         "improvement_value", "zoning", "present_use", "lat", "lng", "bbox", "notes")
 
 
 def carry_forward(records: list[dict], previous: list[dict], fields=CARRY) -> int:
