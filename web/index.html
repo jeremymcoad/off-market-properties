@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off Market Properties</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F6F2; --card:#FFFFFF; --ink:#15181C; --ink2:#3D4249; --muted:#5A5F66; --line:#E4E4DE; --line2:#D5D6CF;
+  --green:#1F6F54; --green-d:#174F3D; --green-bg:#E3F1EA; --amber:#B45309; --amber-d:#92400E; --amber-bg:#FEF3C7;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--green)}
+h1,h2,h3{margin:0}
+.display{font-family:"Space Grotesk",Inter,sans-serif}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.brand small{font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:var(--amber-d);background:var(--amber-bg);padding:3px 7px;border-radius:6px;letter-spacing:0}
+.search{flex:1;min-width:200px;max-width:520px;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:#FAFAF7}
+.search input{border:0;background:transparent;flex:1;outline:none;font-size:15px;min-width:0}
+.search:focus-within{border-color:var(--green);box-shadow:0 0 0 3px var(--green-bg)}
+.filters-btn{display:none;height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--green);color:#fff;font-weight:600;align-items:center;gap:8px;cursor:pointer}
+.filters-btn .n{background:#fff;color:var(--green);border-radius:9px;min-width:18px;height:18px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+
+/* layout */
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto}
+.side{width:340px;flex:none;position:sticky;top:69px;height:calc(100vh - 69px);overflow-y:auto;background:var(--card);border-right:1px solid var(--line)}
+.side-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 4px}
+.side-head h2{font-size:18px}
+.side-foot{display:none}
+.content{flex:1;min-width:0;padding:16px 20px 40px}
+
+/* filter controls */
+.fsec{padding:14px 18px;border-bottom:1px solid #EEEEE9;display:flex;flex-direction:column;gap:10px}
+.fsec h3{font-size:14px;font-weight:700}
+.fsec .hint{font-size:12px;color:var(--muted);line-height:1.4}
+.fsec.box{background:#FBFBF8}
+.sub{font-size:12px;font-weight:600;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--green-bg);border-color:var(--green);color:var(--green-d);font-weight:600}
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{flex:1;height:34px;border:0;border-right:1px solid var(--line2);background:#fff;cursor:pointer;font-size:12.5px;padding:0 4px;white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pair label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.num,.sel{width:100%;height:38px;border:1px solid var(--line2);border-radius:8px;padding:0 10px;background:#fff;font-size:14px;color:var(--ink)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;cursor:pointer}
+.tog input{appearance:none;width:42px;height:24px;border-radius:12px;background:#C9CBC3;position:relative;margin:0;flex:none;cursor:pointer;transition:background .15s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:9px;background:#fff;transition:left .15s}
+.tog input:checked{background:var(--green)}
+.tog input:checked::after{left:21px}
+.tog input:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);flex-wrap:wrap}
+
+/* utility dots */
+.dot{display:inline-block;width:8px;height:8px;border-radius:4px;flex:none}
+.dot.confirmed{background:var(--green)}
+.dot.likely{border:2px solid var(--amber)}
+.dot.unknown{width:8px;height:2px;border-radius:1px;background:#8A8F96}
+.lg{display:inline-flex;align-items:center;gap:5px}
+
+/* results */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.bar .count{color:var(--muted)}
+.bar .count strong{color:var(--ink)}
+.quick{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.quick .chip{flex:none}
+.grid[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 6px 20px rgba(21,24,28,.08);transform:translateY(-1px)}
+.card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ph{height:120px;display:flex;align-items:flex-start;justify-content:space-between;padding:10px;gap:6px;position:relative}
+.ph .kind{position:absolute;left:10px;bottom:8px;font-size:11px;color:rgba(21,24,28,.6);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.badge{font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.b-auction{color:var(--amber-d);background:var(--amber-bg)}
+.b-green{color:var(--green-d);background:var(--green-bg)}
+.b-plain{color:var(--ink);background:#fff}
+.cbody{padding:12px;display:flex;flex-direction:column;gap:5px}
+.prow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font-size:20px;font-weight:700}
+.plabel{font-size:12px;color:var(--muted)}
+.comp{margin-left:auto;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.comp.below{color:var(--green-d);background:var(--green-bg)}
+.comp.above{color:var(--ink2);background:#EFEFEA}
+.comp.none{color:var(--muted);background:#F3F3EF;font-weight:600}
+.addr{font-size:14px}
+.specs{font-size:13px;color:var(--muted)}
+.utils{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:3px}
+.empty{background:var(--card);border:1px dashed var(--line2);border-radius:14px;padding:40px 20px;text-align:center;color:var(--muted)}
+.empty button{margin-top:12px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--green);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn.dark{background:var(--ink)}
+.linkbtn{border:0;background:none;color:var(--green);font-weight:600;cursor:pointer;height:36px;padding:0 4px}
+
+/* map */
+.mapwrap{position:relative;height:calc(100vh - 210px);min-height:460px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#EEF0E6}
+.mapwrap[hidden]{display:none}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#map.drag{cursor:grabbing}
+#map .pin{cursor:pointer}
+#map .pin:focus-visible circle.body{stroke:var(--ink)}
+.legend-box{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:220px;box-shadow:0 4px 14px rgba(21,24,28,.08)}
+.legend-box h3{font-size:12px;font-weight:700;color:var(--ink2);padding:0 6px 4px}
+.lrow{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px;border:0;background:none;border-radius:8px;cursor:pointer;font-size:13px;text-align:left}
+.lrow:hover{background:#F3F3EF}
+.lrow[aria-pressed="true"]{background:var(--green-bg);font-weight:600}
+.lrow .sw{width:22px;height:22px;border-radius:11px;color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(21,24,28,.2)}
+.lrow .c{margin-left:auto;color:var(--muted);font-weight:500;font-size:12px}
+.lrow.off{opacity:.45}
+.lsep{border-top:1px solid #EEEEE9;margin:6px 0 4px}
+.lkey{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);padding:2px 6px}
+.lrow .sq{width:20px;height:20px;border-radius:5px;border:2px solid var(--ink2);flex:none;margin:0 1px}
+.lhint{font-size:11px;color:var(--muted);padding:4px 6px 0}
+.zoom{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.zoom button{width:40px;height:40px;border:0;border-bottom:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zoom button:last-child{border-bottom:0}
+.pick{position:absolute;left:12px;bottom:12px;width:min(330px,calc(100% - 24px))}
+.pick .card{box-shadow:0 8px 24px rgba(21,24,28,.16)}
+.pick .ph{height:56px}
+.pick .x{position:absolute;top:8px;right:8px;z-index:2;width:32px;height:32px;border-radius:16px;border:0;background:#fff;cursor:pointer;font-size:16px}
+.mapnote{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.8);padding:2px 6px;border-radius:4px}
+@media (max-width:900px){
+  .mapwrap{height:calc(100vh - 250px);min-height:420px}
+  .legend-box{top:auto;bottom:12px;left:12px;right:12px;min-width:0;padding:4px;flex-direction:row;overflow-x:auto;gap:2px}
+  .legend-box h3,.lhint,.lsep,.lrow .c{display:none}
+  .lrow{flex:none;height:36px;font-size:12px;padding:0 8px 0 4px;gap:5px}
+  .pick{bottom:auto;top:12px;left:64px;width:calc(100% - 76px)}
+  .mapnote{display:none}
+}
+
+/* detail drawer */
+.scrim{position:fixed;inset:0;background:rgba(21,24,28,.35);z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:41;overflow-y:auto;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
+body.show-detail .scrim{display:block}
+body.show-detail .drawer{transform:none}
+.dmap{height:220px;background:#CFD8C4;position:relative;display:flex;align-items:center;justify-content:center;flex:none}
+.dmap .outline{width:170px;height:110px;border:3px dashed var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--green-d);background:rgba(255,255,255,.35);text-align:center;padding:6px}
+.round{position:absolute;top:14px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dbody{padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.panel h3{font-size:15px}
+.phead{display:flex;align-items:center;justify-content:space-between}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fact{background:var(--bg);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.fact span{font-size:12px;color:var(--muted)}
+.fact strong{font-size:15px}
+.auction{background:#FEF7E6;border-color:#F3D9A4}
+.auction h3{color:#7A3410}
+.urow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:3px 10px;padding:10px 0;border-top:1px solid #EEEEE9}
+.urow .t{font-weight:600}
+.urow .s{grid-column:2;font-size:12px;color:var(--muted);line-height:1.4}
+.ustat{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px}
+.ustat.confirmed{color:var(--green)}.ustat.likely{color:var(--amber-d)}.ustat.unknown{color:var(--muted)}
+.warn{padding:10px 12px;border-radius:10px;background:var(--amber-bg);display:flex;gap:10px;font-size:12px;color:#5A3A1A;line-height:1.4}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.kv b.good{color:var(--green)}.kv b.bad{color:var(--amber-d)}
+.big{font-size:26px;font-weight:700}
+.track{position:relative;height:30px}
+.track .rail{position:absolute;top:12px;left:0;right:0;height:6px;border-radius:3px;background:var(--line)}
+.track .iqr{position:absolute;top:12px;height:6px;border-radius:3px;background:#B9D6C8}
+.track .med{position:absolute;top:4px;width:2px;height:22px;background:var(--muted)}
+.track .me{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:8px;background:var(--green);border:3px solid #fff;box-shadow:0 0 0 1px var(--green)}
+table.comps{width:100%;border-collapse:collapse;font-size:12.5px}
+table.comps th{text-align:left;font-weight:600;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}
+table.comps td{padding:6px 4px;border-bottom:1px solid #F0F0EB}
+table.comps td.r,table.comps th.r{text-align:right}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.dfoot{position:sticky;bottom:0;margin-top:auto;padding:12px 16px 20px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
+.dfoot .btn{flex:1}
+.sample{font-size:11.5px;color:var(--muted);text-align:center;padding:24px 0 0}
+
+/* mobile */
+@media (max-width:900px){
+  .top{padding:10px 14px}
+  .filters-btn{display:inline-flex}
+  .side{position:fixed;inset:0;width:auto;height:auto;z-index:30;display:none;border:0;padding-bottom:90px}
+  body.show-filters .side{display:block}
+  .side-foot{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 16px 20px;background:#fff;border-top:1px solid var(--line);z-index:31}
+  .side-foot .btn{width:100%;height:50px;font-size:16px}
+  .content{padding:12px 14px 40px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand display">Off Market Properties <small>Prototype · sample data</small></div>
+  <label class="search" for="q">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5F66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="City or county in Washington" autocomplete="off">
+  </label>
+  <button class="filters-btn" id="openFilters" aria-label="Open filters">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    Filters <span class="n" id="activeCount">0</span>
+  </button>
+</header>
+
+<div class="layout">
+  <aside class="side" id="filters" aria-label="Filters">
+    <div class="side-head">
+      <h2 class="display">Filters</h2>
+      <div style="display:flex;gap:4px">
+        <button class="linkbtn" id="reset">Reset</button>
+        <button class="linkbtn" id="closeFilters" aria-label="Close filters" style="display:none">Close</button>
+      </div>
+    </div>
+    <div id="filterBody"></div>
+    <div class="side-foot"><button class="btn" id="showResults">Show results</button></div>
+  </aside>
+
+  <main class="content">
+    <div class="quick" id="quick" aria-label="Quick deal filters"></div>
+    <div class="bar">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="seg" role="group" aria-label="View" style="width:150px"><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div>
+        <span class="count" id="count"></span>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)">Sort
+        <select class="sel" id="sort" style="width:auto;height:36px">
+          <option value="date">Sale date (soonest)</option>
+          <option value="comps">Best vs comps</option>
+          <option value="priceAsc">Price (low to high)</option>
+          <option value="priceDesc">Price (high to low)</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="results"></div>
+    <div class="mapwrap" id="mapWrap" hidden>
+      <svg id="map" role="img" aria-label="Map of matching properties"></svg>
+      <div class="legend-box" id="legend"></div>
+      <div class="zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zFit" aria-label="Fit all results">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="pick" id="pick"></div>
+      <span class="mapnote">Schematic map · sample locations</span>
+    </div>
+    <p class="sample">All listings, comparable sales and utility data here are made-up samples for the prototype.</p>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Property detail"></section>
+
+<script>
+/* ================= DATA + LOGIC (no DOM) ================= */
+var DAY = 864e5;
+function startOfToday(){ var t = new Date(); t.setHours(0,0,0,0); return t; }
+var TODAY = startOfToday();
+function inDays(n){ return new Date(TODAY.getTime() + n*DAY).toISOString().slice(0,10); }
+function daysUntil(iso){ return Math.round((new Date(iso + "T00:00:00").getTime() - TODAY.getTime())/DAY); }
+
+var DEALS = {
+  listed:{label:"Listed for sale", priceLabel:"list price", auction:false},
+  preforeclosure:{label:"Pre-foreclosure", priceLabel:"est. value", auction:false},
+  trustee:{label:"Trustee sale", priceLabel:"opening bid", auction:true},
+  sheriff:{label:"Sheriff sale", priceLabel:"opening bid", auction:true},
+  taxAuction:{label:"Tax foreclosure auction", priceLabel:"minimum bid", auction:true},
+  taxTitle:{label:"County tax-title / surplus", priceLabel:"minimum bid", auction:true},
+  reo:{label:"Bank-owned (REO)", priceLabel:"list price", auction:false}
+};
+var TYPES = {house:"House", condo:"Condo", multifamily:"Multifamily", manufactured:"Manufactured", land:"Land"};
+
+function u(kind, conf, src){ return {kind:kind, conf:conf, src:src}; }
+var PUB = function(){ return {
+  power:u("onsite","confirmed","County assessor improvement record"),
+  water:u("public","confirmed","Inside a public water system boundary (Dept. of Health)"),
+  sewer:u("public","confirmed","Inside a sewer district boundary"),
+  internet:u("cable","likely","FCC National Broadband Map lists cable service nearby"),
+  gas:u("yes","likely","Inside the gas utility's service area")
+}; };
+function withU(over){ var b = PUB(); for (var k in over) b[k] = over[k]; return b; }
+
+var LISTINGS = [
+ {id:"S-101", deal:"trustee", type:"house", county:"King", city:"Kent", price:412000, sale:inDays(35), beds:3, baths:2, sqft:1640, lot:0.18, built:1978,
+  utils:withU({internet:u("fiber","confirmed","FCC National Broadband Map")})},
+ {id:"S-102", deal:"taxTitle", type:"land", county:"King", city:"Enumclaw", price:38500, sale:inDays(12), lot:4.6, zoning:"Rural residential",
+  uga:false, wetlands:true, flood:false, slope:8, road:true, landlocked:false, structure:false, wellRestricted:true,
+  utils:{power:u("nearby","likely","Inside the electric utility's service area; distance to line not verified"),
+         water:u("well","likely","No public water system; nearby well reports on file with Dept. of Ecology"),
+         sewer:u("septic","unknown","Outside sewer districts; no septic permit found"),
+         internet:u("fiber","confirmed","FCC National Broadband Map"),
+         gas:u("no","confirmed","Outside the gas utility's service area")}},
+ {id:"S-103", deal:"preforeclosure", type:"house", county:"Snohomish", city:"Everett", price:829000, sale:null, beds:4, baths:2.5, sqft:2210, lot:0.21, built:1994, utils:PUB()},
+ {id:"S-104", deal:"reo", type:"condo", county:"King", city:"Federal Way", price:289000, sale:null, beds:2, baths:2, sqft:980, lot:0, built:2001,
+  utils:withU({internet:u("fiber","confirmed","FCC National Broadband Map")})},
+ {id:"S-105", deal:"taxAuction", type:"land", county:"Pierce", city:"Eatonville", price:22000, sale:inDays(60), lot:10.2, zoning:"Rural",
+  uga:false, wetlands:false, flood:false, slope:22, road:true, landlocked:false, structure:false, wellRestricted:false,
+  utils:{power:u("none","unknown","No service record found"), water:u("well","unknown","No well reports within 1 mile"),
+         sewer:u("septic","unknown","No septic records"), internet:u("none","likely","No provider listed on FCC map"), gas:u("no","confirmed","Outside service area")}},
+ {id:"S-106", deal:"sheriff", type:"house", county:"Pierce", city:"Tacoma", price:248000, sale:inDays(18), beds:3, baths:1, sqft:1180, lot:0.14, built:1952, utils:PUB()},
+ {id:"S-107", deal:"listed", type:"land", county:"Kitsap", city:"Port Orchard", price:129000, sale:null, lot:2.3, zoning:"Residential",
+  uga:true, wetlands:false, flood:false, slope:6, road:true, landlocked:false, structure:false, wellRestricted:false,
+  utils:{power:u("onsite","confirmed","Meter on site per listing"), water:u("public","likely","Inside water district boundary"),
+         sewer:u("septic","likely","Outside sewer district"), internet:u("cable","likely","FCC map lists cable nearby"), gas:u("no","confirmed","Outside service area")}},
+ {id:"S-108", deal:"trustee", type:"manufactured", county:"Thurston", city:"Yelm", price:189000, sale:inDays(9), beds:3, baths:2, sqft:1450, lot:1.1, built:1998,
+  utils:{power:u("onsite","confirmed","Assessor record"), water:u("well","confirmed","Well report on file (Dept. of Ecology)"),
+         sewer:u("septic","confirmed","Septic permit on file"), internet:u("cable","likely","FCC map"), gas:u("no","likely","Outside likely service area")}},
+ {id:"S-109", deal:"listed", type:"house", county:"King", city:"Renton", price:699000, sale:null, beds:3, baths:2, sqft:1720, lot:0.16, built:1987,
+  utils:withU({internet:u("fiber","confirmed","FCC National Broadband Map")})},
+ {id:"S-110", deal:"reo", type:"multifamily", county:"Pierce", city:"Lakewood", price:545000, sale:null, beds:6, baths:4, sqft:2600, lot:0.25, built:1971, utils:PUB()},
+ {id:"S-111", deal:"taxTitle", type:"land", county:"Snohomish", city:"Granite Falls", price:18900, sale:inDays(26), lot:1.4, zoning:"Rural residential",
+  uga:false, wetlands:false, flood:false, slope:12, road:false, landlocked:true, structure:false, wellRestricted:false,
+  utils:{power:u("nearby","likely","Service area; line on adjacent parcel"), water:u("well","likely","Nearby well reports"),
+         sewer:u("septic","unknown","No records"), internet:u("cable","unknown","Not listed"), gas:u("no","confirmed","Outside service area")}},
+ {id:"S-112", deal:"preforeclosure", type:"manufactured", county:"Kitsap", city:"Bremerton", price:239000, sale:null, beds:2, baths:1, sqft:1050, lot:0.3, built:1989, utils:PUB()},
+ {id:"S-113", deal:"trustee", type:"house", county:"Snohomish", city:"Lynnwood", price:690000, sale:inDays(44), beds:4, baths:3, sqft:2480, lot:0.2, built:1979,
+  utils:withU({internet:u("fiber","confirmed","FCC National Broadband Map")})},
+ {id:"S-114", deal:"listed", type:"land", county:"Thurston", city:"Rainier", price:165000, sale:null, lot:5.0, zoning:"Rural residential",
+  uga:false, wetlands:false, flood:false, slope:4, road:true, landlocked:false, structure:true, wellRestricted:false,
+  utils:{power:u("onsite","confirmed","Assessor record (cabin)"), water:u("well","confirmed","Well report on file"),
+         sewer:u("septic","confirmed","Septic permit on file"), internet:u("none","confirmed","No provider on FCC map"), gas:u("no","confirmed","Outside service area")}},
+ {id:"S-115", deal:"taxAuction", type:"house", county:"Kitsap", city:"Port Orchard", price:61000, sale:inDays(60), beds:2, baths:1, sqft:900, lot:0.5, built:1948,
+  utils:{power:u("onsite","likely","Assessor record (may be disconnected)"), water:u("public","likely","Water district boundary"),
+         sewer:u("septic","likely","Outside sewer district"), internet:u("cable","likely","FCC map"), gas:u("no","likely","Outside likely service area")}},
+ {id:"S-116", deal:"listed", type:"land", county:"Pierce", city:"Graham", price:98000, sale:null, lot:2.5, zoning:"Rural residential",
+  uga:false, wetlands:false, flood:true, slope:3, road:true, landlocked:false, structure:false, wellRestricted:false,
+  utils:{power:u("nearby","likely","Service area"), water:u("public","likely","Water district boundary"),
+         sewer:u("septic","unknown","No records"), internet:u("cable","likely","FCC map"), gas:u("no","likely","Outside likely service area")}},
+ {id:"S-117", deal:"sheriff", type:"condo", county:"Snohomish", city:"Mill Creek", price:352000, sale:inDays(25), beds:2, baths:2, sqft:1100, lot:0, built:2006, utils:PUB()},
+ {id:"S-118", deal:"reo", type:"house", county:"Thurston", city:"Olympia", price:389000, sale:null, beds:3, baths:2, sqft:1560, lot:0.19, built:1968, utils:PUB()},
+ {id:"S-119", deal:"listed", type:"land", county:"King", city:"Carnation", price:210000, sale:null, lot:3.1, zoning:"Rural residential",
+  uga:false, wetlands:true, flood:true, slope:2, road:true, landlocked:false, structure:false, wellRestricted:true,
+  utils:{power:u("onsite","confirmed","Meter on site"), water:u("well","likely","Nearby well reports"),
+         sewer:u("septic","likely","Outside sewer district"), internet:u("fiber","confirmed","FCC map"), gas:u("no","confirmed","Outside service area")}},
+ {id:"S-120", deal:"trustee", type:"house", county:"Pierce", city:"Puyallup", price:489000, sale:inDays(5), beds:3, baths:2.5, sqft:1900, lot:0.17, built:2003, utils:PUB()},
+ {id:"S-121", deal:"taxTitle", type:"land", county:"Kitsap", city:"Seabeck", price:14500, sale:inDays(40), lot:0.8, zoning:"Rural residential",
+  uga:false, wetlands:false, flood:false, slope:35, road:true, landlocked:false, structure:false, wellRestricted:false,
+  utils:{power:u("nearby","likely","Service area"), water:u("public","unknown","Possible water association"),
+         sewer:u("septic","unknown","No records"), internet:u("cable","likely","FCC map"), gas:u("no","confirmed","Outside service area")}},
+ {id:"S-122", deal:"listed", type:"house", county:"Snohomish", city:"Arlington", price:529000, sale:null, beds:3, baths:2, sqft:1650, lot:1.2, built:1996,
+  utils:{power:u("onsite","confirmed","Assessor record"), water:u("well","confirmed","Well report on file"),
+         sewer:u("septic","confirmed","Septic permit on file"), internet:u("cable","likely","FCC map"), gas:u("no","likely","Outside likely service area")}}
+];
+
+/* ---- sample comparable sales (seeded, so they're the same every load) ---- */
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var HOME_PSF = {King:430, Snohomish:380, Pierce:300, Kitsap:320, Thurston:280};
+var TYPE_MULT = {house:1, condo:0.95, multifamily:0.85, manufactured:0.6};
+var LAND_PER_ACRE_1AC = {King:150000, Snohomish:110000, Pierce:95000, Kitsap:100000, Thurston:75000};
+
+var COMPS = (function(){
+  var out = [], r = rng(20261205), counties = Object.keys(HOME_PSF);
+  counties.forEach(function(c){
+    Object.keys(TYPES).forEach(function(t){
+      for (var i=0;i<18;i++){
+        var noise = 1 + (r()-0.5)*0.36;               // ±18%
+        var daysAgo = Math.floor(r()*420);             // some fall outside the 12-month window
+        if (t === "land"){
+          var acres = +(Math.exp(Math.log(0.4) + r()*(Math.log(15)-Math.log(0.4)))).toFixed(1);
+          var perAcre = LAND_PER_ACRE_1AC[c] * Math.pow(acres, -0.4) * noise;
+          out.push({county:c, type:t, size:acres, price:Math.round(perAcre*acres/500)*500, daysAgo:daysAgo});
+        } else {
+          var sqft = Math.round((700 + r()*2500)/10)*10;
+          var psf = HOME_PSF[c] * TYPE_MULT[t] * noise;
+          out.push({county:c, type:t, size:sqft, price:Math.round(psf*sqft/1000)*1000, daysAgo:daysAgo});
+        }
+      }
+    });
+  });
+  return out;
+})();
+
+function median(a){ var s = a.slice().sort(function(x,y){return x-y;}), m = s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; }
+function quantile(a,q){ var s = a.slice().sort(function(x,y){return x-y;}), p = (s.length-1)*q, lo = Math.floor(p), hi = Math.ceil(p); return s[lo] + (s[hi]-s[lo])*(p-lo); }
+
+/* Comps rule: same county + type, sold in last 12 months,
+   homes within ±30% sq ft, land within 0.5x–2x acres. Need at least 3. */
+function compsFor(L){
+  var isLand = L.type === "land", size = isLand ? L.lot : L.sqft;
+  var list = COMPS.filter(function(c){
+    if (c.county !== L.county || c.type !== L.type || c.daysAgo > 365) return false;
+    return isLand ? (c.size >= size*0.5 && c.size <= size*2) : (c.size >= size*0.7 && c.size <= size*1.3);
+  }).map(function(c){ return {size:c.size, price:c.price, daysAgo:c.daysAgo, unit:c.price/c.size}; })
+    .sort(function(a,b){ return a.daysAgo-b.daysAgo; });
+  if (list.length < 3) return {list:list, enough:false, unitLabel: isLand ? "acre" : "sq ft"};
+  var units = list.map(function(c){return c.unit;});
+  var unit = L.price/size, med = median(units);
+  return {list:list, enough:true, unitLabel: isLand ? "acre" : "sq ft", unit:unit, median:med,
+          q1:quantile(units,0.25), q3:quantile(units,0.75), min:Math.min.apply(null,units), max:Math.max.apply(null,units),
+          pct:(unit-med)/med};
+}
+LISTINGS.forEach(function(L){ L.comps = compsFor(L); L.pct = L.comps.enough ? L.comps.pct : null; });
+
+/* ---- sample map positions (approximate, near each listing's city) ---- */
+var COORDS = {"S-101":[47.38,-122.23],"S-102":[47.18,-121.95],"S-103":[47.97,-122.19],"S-104":[47.31,-122.31],"S-105":[46.87,-122.25],
+  "S-106":[47.23,-122.46],"S-107":[47.51,-122.62],"S-108":[46.94,-122.60],"S-109":[47.48,-122.20],"S-110":[47.16,-122.52],
+  "S-111":[48.09,-121.95],"S-112":[47.58,-122.66],"S-113":[47.83,-122.30],"S-114":[46.88,-122.69],"S-115":[47.53,-122.68],
+  "S-116":[47.04,-122.28],"S-117":[47.86,-122.20],"S-118":[47.03,-122.88],"S-119":[47.64,-121.91],"S-120":[47.19,-122.29],
+  "S-121":[47.63,-122.80],"S-122":[48.19,-122.12]};
+LISTINGS.forEach(function(L){ L.lat = COORDS[L.id][0]; L.lng = COORDS[L.id][1]; });
+var SALE_CATS = {
+  forSale:{label:"For sale", tag:"S", color:"#0E6F78", deals:["listed"]},
+  preforeclosure:{label:"Pre-foreclosure", tag:"P", color:"#6B46A8", deals:["preforeclosure"]},
+  auction:{label:"Foreclosure auction", tag:"A", color:"#B45309", deals:["trustee","sheriff"]},
+  tax:{label:"Tax sale / county auction", tag:"T", color:"#A3306E", deals:["taxAuction","taxTitle"]},
+  reo:{label:"Bank-owned (REO)", tag:"B", color:"#2F5DA8", deals:["reo"]}
+};
+function catOf(L){ for (var k in SALE_CATS) if (SALE_CATS[k].deals.indexOf(L.deal) >= 0) return k; }
+
+/* ---- filters ---- */
+function defaultFilters(){
+  return {q:"", deals:[], window:"any", types:[], minPrice:null, maxPrice:null, comps:"any",
+          beds:0, baths:0, minSqft:null, minLot:null, maxLot:null,
+          zoning:"any", uga:false, noWetlands:false, noFlood:false, road:false, noLandlocked:false, slope:"any", landKind:"all",
+          power:"any", water:"any", sewer:"any", internet:"any", gas:"any", includeLikely:true, hideWellRestricted:false,
+          sort:"date"};
+}
+function utilOK(x, want, includeLikely){
+  if (want === "any") return true;
+  if (!x || x.kind !== want || x.conf === "unknown") return false;
+  return includeLikely || x.conf === "confirmed";
+}
+function matches(L, f){
+  if (f.q){ var q = f.q.toLowerCase(); if ((L.city + " " + L.county + " county wa washington").toLowerCase().indexOf(q) < 0) return false; }
+  if (f.deals.length && f.deals.indexOf(L.deal) < 0) return false;
+  if (f.window !== "any" && L.sale && daysUntil(L.sale) > +f.window) return false;
+  if (f.types.length && f.types.indexOf(L.type) < 0) return false;
+  if (f.minPrice != null && L.price < f.minPrice) return false;
+  if (f.maxPrice != null && L.price > f.maxPrice) return false;
+  if (f.comps !== "any" && (L.pct === null || L.pct > -(+f.comps)/100)) return false;
+  var isLand = L.type === "land";
+  if (!isLand){
+    if (f.beds && L.beds < f.beds) return false;
+    if (f.baths && L.baths < f.baths) return false;
+    if (f.minSqft != null && L.sqft < f.minSqft) return false;
+  }
+  if (f.minLot != null && L.lot < f.minLot) return false;
+  if (f.maxLot != null && L.lot > f.maxLot) return false;
+  if (isLand){
+    if (f.zoning !== "any" && L.zoning !== f.zoning) return false;
+    if (f.uga && !L.uga) return false;
+    if (f.noWetlands && L.wetlands) return false;
+    if (f.noFlood && L.flood) return false;
+    if (f.road && !L.road) return false;
+    if (f.noLandlocked && L.landlocked) return false;
+    if (f.slope !== "any" && L.slope >= +f.slope) return false;
+    if (f.landKind === "raw" && L.structure) return false;
+    if (f.landKind === "structure" && !L.structure) return false;
+  }
+  var U = L.utils;
+  if (!utilOK(U.power, f.power, f.includeLikely)) return false;
+  if (!utilOK(U.water, f.water, f.includeLikely)) return false;
+  if (!utilOK(U.sewer, f.sewer, f.includeLikely)) return false;
+  if (!utilOK(U.internet, f.internet, f.includeLikely)) return false;
+  if (!utilOK(U.gas, f.gas, f.includeLikely)) return false;
+  if (f.hideWellRestricted && L.wellRestricted) return false;
+  return true;
+}
+function sortList(list, how){
+  var big = 1e15, s = list.slice();
+  var by = {
+    date:function(a,b){ return (a.sale ? daysUntil(a.sale) : big) - (b.sale ? daysUntil(b.sale) : big); },
+    comps:function(a,b){ return (a.pct===null ? big : a.pct) - (b.pct===null ? big : b.pct); },
+    priceAsc:function(a,b){ return a.price-b.price; },
+    priceDesc:function(a,b){ return b.price-a.price; }
+  }[how] || function(){ return 0; };
+  return s.sort(by);
+}
+function search(f){ return sortList(LISTINGS.filter(function(L){ return matches(L,f); }), f.sort); }
+function activeCount(f){
+  var d = defaultFilters(), n = 0;
+  for (var k in d){ if (k === "q" || k === "sort") continue;
+    var a = f[k], b = d[k];
+    if (Array.isArray(a) ? a.length : a !== b) n++; }
+  return n;
+}
+function compText(L){
+  if (L.pct === null) return {cls:"none", text:"Not enough comps"};
+  var p = Math.round(Math.abs(L.pct)*100);
+  if (p === 0) return {cls:"above", text:"At comp median"};
+  return L.pct < 0 ? {cls:"below", text:p + "% below comps"} : {cls:"above", text:p + "% above comps"};
+}
+if (typeof module !== "undefined") module.exports = {LISTINGS:LISTINGS, COMPS:COMPS, search:search, defaultFilters:defaultFilters, compText:compText, activeCount:activeCount, utilOK:utilOK};
+
+/* ================= UI ================= */
+if (typeof document !== "undefined") (function(){
+  var F = defaultFilters();
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+  function shortDate(iso){ return new Date(iso + "T00:00:00").toLocaleDateString("en-US",{month:"short", day:"numeric"}); }
+
+  function seg(key, opts){ return '<div class="seg" role="group">' + opts.map(function(o){ return '<button type="button" data-k="'+key+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join("") + '</div>'; }
+  function chips(key, obj){ return '<div class="chips">' + Object.keys(obj).map(function(k){ return '<button type="button" class="chip" data-k="'+key+'" data-v="'+k+'" data-multi="1">'+esc(obj[k].label || obj[k])+'</button>'; }).join("") + '</div>'; }
+  function tog(key, label){ return '<label class="tog">'+label+'<input type="checkbox" data-t="'+key+'"></label>'; }
+  function num(key, label, ph){ return '<label>'+label+'<input class="num" inputmode="decimal" data-n="'+key+'" placeholder="'+ph+'"></label>'; }
+  var LEG = '<div class="legend"><span class="lg"><span class="dot confirmed"></span>Confirmed</span><span class="lg"><span class="dot likely"></span>Likely</span><span class="lg"><span class="dot unknown"></span>Unknown</span></div>';
+
+  $("filterBody").innerHTML =
+    '<div class="fsec"><h3>Deal type</h3>' + chips("deals", DEALS) +
+      '<span class="sub">Auction or sale date</span>' + seg("window", [["any","Any"],["7","7 days"],["30","30 days"],["90","90 days"]]) +
+      '<span class="hint">Listings without a sale date always show.</span></div>' +
+    '<div class="fsec"><h3>Property type</h3>' + chips("types", TYPES) + '</div>' +
+    '<div class="fsec"><h3>Price</h3><div class="pair">' + num("minPrice","Min","No min") + num("maxPrice","Max","No max") + '</div>' +
+      '<span class="hint">Uses the opening or minimum bid for auctions.</span></div>' +
+    '<div class="fsec"><h3>Price vs comparables</h3>' + seg("comps", [["any","Any"],["10","10%+ below"],["20","20%+ below"],["30","30%+ below"]]) +
+      '<span class="hint">Compares price per sq ft (per acre for land) with the median of similar sales in the same county over the last 12 months. For auctions it uses the starting bid, so the final price may be higher.</span></div>' +
+    '<div class="fsec"><h3>Beds &amp; baths</h3>' + seg("beds", [["0","Any"],["1","1+"],["2","2+"],["3","3+"],["4","4+"]]) +
+      seg("baths", [["0","Any"],["1","1+"],["1.5","1.5+"],["2","2+"],["3","3+"]]) + '</div>' +
+    '<div class="fsec"><h3>Size</h3><div class="pair">' + num("minSqft","Min sq ft","Any") + '<span></span>' + num("minLot","Min lot (acres)","Any") + num("maxLot","Max lot (acres)","Any") + '</div></div>' +
+    '<div class="fsec box"><h3>Land</h3><span class="hint">These apply to land listings only.</span>' +
+      '<label class="pair" style="grid-template-columns:1fr"><span style="font-size:12px;color:var(--muted)">Zoning</span><select class="sel" data-s="zoning"><option value="any">Any zoning</option><option>Rural residential</option><option>Residential</option><option>Rural</option></select></label>' +
+      tog("uga","Inside an urban growth area") + tog("noWetlands","Exclude wetlands &amp; critical areas") + tog("noFlood","Exclude FEMA flood zones") +
+      tog("road","Has road access") + tog("noLandlocked","Exclude landlocked parcels") +
+      '<span class="sub">Max slope</span>' + seg("slope", [["any","Any"],["15","Under 15%"],["30","Under 30%"]]) +
+      seg("landKind", [["all","All land"],["raw","Raw only"],["structure","Has structure"]]) + '</div>' +
+    '<div class="fsec box"><h3>Utilities</h3>' +
+      '<span class="sub">Power</span>' + seg("power", [["any","Any"],["onsite","On site"],["nearby","Nearby"],["none","None"]]) +
+      '<span class="sub">Water</span>' + seg("water", [["any","Any"],["public","Public"],["well","Well"],["none","None"]]) +
+      '<span class="sub">Sewer</span>' + seg("sewer", [["any","Any"],["public","Public"],["septic","Septic"],["none","None"]]) +
+      '<span class="sub">Internet</span>' + seg("internet", [["any","Any"],["fiber","Fiber"],["cable","Cable"],["none","None"]]) +
+      '<span class="sub">Natural gas</span>' + seg("gas", [["any","Any"],["yes","Yes"],["no","No"]]) +
+      tog("includeLikely","Include “likely” matches") + tog("hideWellRestricted","Hide parcels where a new well may be restricted") + LEG + '</div>';
+
+  $("quick").innerHTML = '<button type="button" class="chip" data-k="deals" data-v="__all">All deals</button>' +
+    ["preforeclosure","trustee","taxAuction","taxTitle","reo"].map(function(k){ return '<button type="button" class="chip" data-k="deals" data-v="'+k+'" data-multi="1">'+DEALS[k].label.replace(" / surplus","")+'</button>'; }).join("") +
+    '<button type="button" class="chip" data-k="types" data-v="land" data-multi="1">Land</button>';
+
+  function sync(){
+    document.querySelectorAll("[data-k]").forEach(function(b){
+      var k = b.getAttribute("data-k"), v = b.getAttribute("data-v"), on;
+      if (v === "__all") on = F.deals.length === 0;
+      else if (b.hasAttribute("data-multi")) on = F[k].indexOf(v) >= 0;
+      else on = String(F[k]) === v;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("[data-t]").forEach(function(i){ i.checked = !!F[i.getAttribute("data-t")]; });
+    document.querySelectorAll("[data-n]").forEach(function(i){ var v = F[i.getAttribute("data-n")]; if (document.activeElement !== i) i.value = v == null ? "" : v; });
+    document.querySelectorAll("[data-s]").forEach(function(s){ s.value = F[s.getAttribute("data-s")]; });
+    $("sort").value = F.sort;
+    $("activeCount").textContent = activeCount(F);
+  }
+
+  function utilChips(U){
+    var names = {power:{onsite:"Power",nearby:"Power nearby",none:"No power"}, water:{public:"Public water",well:"Well",none:"No water"},
+                 sewer:{public:"Sewer",septic:"Septic",none:"No sewer"}, internet:{fiber:"Fiber",cable:"Cable",none:"No internet"}};
+    return Object.keys(names).map(function(k){
+      var x = U[k], label = names[k][x.kind] || k;
+      if (x.conf === "likely") label += " likely";
+      if (x.conf === "unknown") label = {power:"Power",water:"Water",sewer:"Sewer",internet:"Internet"}[k] + " unknown";
+      return '<span class="lg"><span class="dot '+x.conf+'"></span>'+esc(label)+'</span>';
+    }).join("");
+  }
+  var TINT = {house:"#D9DED5", condo:"#DADCE2", multifamily:"#E0DBD3", manufactured:"#DDE0D2", land:"#CFD8C4"};
+
+  function card(L){
+    var D = DEALS[L.deal], c = compText(L);
+    var top = D.auction && L.sale ? '<span class="badge b-auction">'+esc(D.label.replace(" / surplus",""))+' · '+shortDate(L.sale)+'</span>'
+            : '<span class="badge '+(L.deal==="listed" ? "b-plain" : "b-green")+'">'+esc(D.label)+'</span>';
+    var specs = L.type === "land"
+      ? L.lot + " ac · " + esc(L.zoning) + (L.road ? " · Road access" : " · No road access")
+      : L.beds + " bd · " + L.baths + " ba · " + L.sqft.toLocaleString("en-US") + " sq ft" + (L.lot ? " · " + L.lot + " ac" : "");
+    return '<button type="button" class="card" data-open="'+L.id+'">' +
+      '<div class="ph" style="background:'+TINT[L.type]+'">'+top+'<span class="kind">'+TYPES[L.type]+'</span></div>' +
+      '<div class="cbody"><div class="prow"><span class="price display">'+money(L.price)+'</span><span class="plabel">'+D.priceLabel+'</span><span class="comp '+c.cls+'">'+c.text+'</span></div>' +
+      '<span class="addr">'+(L.type==="land" ? "Parcel " : "")+'Sample '+L.id+' · '+esc(L.city)+', WA</span>' +
+      '<span class="specs">'+specs+'</span><div class="utils">'+utilChips(L.utils)+'</div></div></button>';
+  }
+
+  /* ---- map ---- */
+  var VIEW = "list", VB = null, PICK = null, LAST = [];
+  var KX = 1000 * Math.cos(47.5*Math.PI/180), KY = 1000, LNG0 = -123.2, LAT1 = 48.4;
+  function P(lat, lng){ return [(lng - LNG0)*KX, (LAT1 - lat)*KY]; }
+  function path(pts, close){ return pts.map(function(p,i){ var q = P(p[0],p[1]); return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("") + (close ? "Z" : ""); }
+  var SOUND = path([[48.4,-122.42],[48.1,-122.24],[47.98,-122.24],[47.8,-122.39],[47.62,-122.37],[47.45,-122.34],[47.34,-122.34],[47.28,-122.42],[47.26,-122.5],
+    [47.2,-122.57],[47.15,-122.72],[47.08,-122.85],[47.05,-122.91],[47.1,-122.96],[47.2,-122.84],[47.3,-122.63],[47.4,-122.56],[47.55,-122.54],[47.6,-122.51],
+    [47.75,-122.5],[47.9,-122.55],[48.05,-122.6],[48.4,-122.68]], true);
+  var HOOD = path([[48.05,-122.66],[47.85,-122.71],[47.7,-122.8],[47.6,-122.88],[47.45,-123.05],[47.37,-123.1],[47.35,-122.98],[47.42,-122.86]]);
+  var LAKEWA = path([[47.76,-122.27],[47.65,-122.26],[47.55,-122.24],[47.5,-122.21]]);
+  var CITIES = [["Seattle",47.61,-122.33],["Tacoma",47.25,-122.44],["Everett",47.98,-122.2],["Olympia",47.04,-122.9],["Bremerton",47.57,-122.63]];
+
+  function fitView(list){
+    var box = $("map").getBoundingClientRect(), aspect = (box.width || 800) / (box.height || 600);
+    var pts = (list.length ? list : LISTINGS).map(function(L){ return P(L.lat, L.lng); });
+    var xs = pts.map(function(p){return p[0];}), ys = pts.map(function(p){return p[1];});
+    var x0 = Math.min.apply(null,xs), x1 = Math.max.apply(null,xs), y0 = Math.min.apply(null,ys), y1 = Math.max.apply(null,ys);
+    var w = Math.max(x1-x0, 120)*1.25, h = Math.max(y1-y0, 120)*1.25, cx = (x0+x1)/2, cy = (y0+y1)/2;
+    if (w/h < aspect) w = h*aspect; else h = w/aspect;
+    VB = {x:cx-w/2, y:cy-h/2, w:w, h:h};
+  }
+  function drawMap(){
+    if (VIEW !== "map") return;
+    var svg = $("map"), box = svg.getBoundingClientRect();
+    if (!VB) fitView(LAST);
+    var px = VB.w / (box.width || 800);              // map units per screen pixel
+    svg.setAttribute("viewBox", VB.x + " " + VB.y + " " + VB.w + " " + VB.h);
+    var s = '<rect x="-2000" y="-2000" width="6000" height="6000" fill="#EEF0E6"/>' +
+      '<path d="'+SOUND+'" fill="#BFD9E6" stroke="#A9CADB" stroke-width="'+px+'"/>' +
+      '<path d="'+HOOD+'" fill="none" stroke="#BFD9E6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="'+LAKEWA+'" fill="none" stroke="#BFD9E6" stroke-width="12" stroke-linecap="round"/>' +
+      "";
+    var order = LAST.slice().sort(function(a,b){ return ((a.id===PICK) - (b.id===PICK)) || (b.lat - a.lat); });
+    s += order.map(function(L){
+      var q = P(L.lat, L.lng), st = SALE_CATS[catOf(L)], sel = L.id === PICK, r = (sel ? 15 : 12)*px, land = L.type === "land";
+      var body = land
+        ? '<rect class="body" x="'+(q[0]-r)+'" y="'+(q[1]-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" rx="'+(4*px)+'" fill="'+st.color+'" stroke="#fff" stroke-width="'+(2.5*px)+'"/>'
+        : '<circle class="body" cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="'+st.color+'" stroke="#fff" stroke-width="'+(2.5*px)+'"/>';
+      return '<g class="pin" tabindex="0" role="button" data-pin="'+L.id+'" aria-label="'+esc(st.label)+', '+TYPES[L.type]+', '+money(L.price)+', '+esc(L.city)+'">' + body +
+        (sel ? '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(r+5*px)+'" fill="none" stroke="#15181C" stroke-width="'+(2*px)+'"/>' : '') +
+        '<text x="'+q[0]+'" y="'+(q[1]+4*px*(sel?1.2:1))+'" text-anchor="middle" font-size="'+(11*px*(sel?1.2:1))+'" font-weight="700" fill="#fff" pointer-events="none">'+st.tag+'</text></g>';
+    }).join("");
+    s += CITIES.map(function(c){ var q = P(c[1],c[2]); return '<g aria-hidden="true" pointer-events="none" opacity=".9"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(3*px)+'" fill="#8A8F96"/><text x="'+(q[0]+6*px)+'" y="'+(q[1]+4*px)+'" font-size="'+(12*px)+'" fill="#5A5F66" font-weight="600" style="paint-order:stroke" stroke="#EEF0E6" stroke-width="'+(3*px)+'">'+c[0]+'</text></g>'; }).join("");
+    svg.innerHTML = s;
+  }
+  function drawLegend(){
+    var counts = {}, land = 0;
+    LAST.forEach(function(L){ var c = catOf(L); counts[c] = (counts[c]||0) + 1; if (L.type === "land") land++; });
+    $("legend").innerHTML = '<h3>Sale type</h3>' + Object.keys(SALE_CATS).map(function(k){
+      var C = SALE_CATS[k], on = C.deals.every(function(d){ return F.deals.indexOf(d) >= 0; }), off = F.deals.length && !on;
+      return '<button type="button" class="lrow'+(off?" off":"")+'" data-cat="'+k+'" aria-pressed="'+on+'"><span class="sw" style="background:'+C.color+'">'+C.tag+'</span>'+C.label+'<span class="c">'+(counts[k]||0)+'</span></button>';
+    }).join("") + '<div class="lsep"></div>' +
+      '<button type="button" class="lrow'+(F.types.length && F.types.indexOf("land")<0?" off":"")+'" data-k="types" data-v="land" data-multi="1"><span class="sq"></span>Land<span class="c">'+land+'</span></button>' +
+      '<div class="lhint">Tap a sale type to show only that type.</div>';
+  }
+  function drawPick(){
+    var L = PICK && LAST.filter(function(x){ return x.id === PICK; })[0];
+    if (!L){ PICK = null; $("pick").innerHTML = ""; return; }
+    $("pick").innerHTML = '<div style="position:relative"><button type="button" class="x" id="unpick" aria-label="Close preview">×</button>' + card(L) + '</div>';
+    $("unpick").onclick = function(){ PICK = null; drawPick(); drawMap(); };
+  }
+  function setView(v){
+    VIEW = v;
+    $("vList").setAttribute("aria-pressed", v === "list"); $("vMap").setAttribute("aria-pressed", v === "map");
+    $("results").hidden = v === "map"; $("mapWrap").hidden = v !== "map";
+    if (v === "map"){ VB = null; drawLegend(); drawPick(); drawMap(); sync(); }
+  }
+  $("vList").onclick = function(){ setView("list"); };
+  $("vMap").onclick = function(){ setView("map"); };
+
+  function zoomAt(f, cx, cy){
+    var nw = Math.min(Math.max(VB.w*f, 60), 2400), k = nw / VB.w;
+    VB = {x:cx - (cx-VB.x)*k, y:cy - (cy-VB.y)*k, w:nw, h:VB.h*k}; drawMap();
+  }
+  function toMap(e){ var b = $("map").getBoundingClientRect(); return [VB.x + (e.clientX-b.left)/b.width*VB.w, VB.y + (e.clientY-b.top)/b.height*VB.h]; }
+  $("zIn").onclick = function(){ zoomAt(0.7, VB.x+VB.w/2, VB.y+VB.h/2); };
+  $("zOut").onclick = function(){ zoomAt(1/0.7, VB.x+VB.w/2, VB.y+VB.h/2); };
+  $("zFit").onclick = function(){ VB = null; drawMap(); };
+  $("map").addEventListener("wheel", function(e){ e.preventDefault(); var m = toMap(e); zoomAt(e.deltaY > 0 ? 1.15 : 1/1.15, m[0], m[1]); }, {passive:false});
+  var drag = null;
+  $("map").addEventListener("pointerdown", function(e){
+    if (e.target.closest(".pin")) return;
+    drag = {x:e.clientX, y:e.clientY, vx:VB.x, vy:VB.y, moved:false}; this.setPointerCapture(e.pointerId); this.classList.add("drag");
+  });
+  $("map").addEventListener("pointermove", function(e){
+    if (!drag) return; var b = this.getBoundingClientRect(), dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    if (Math.abs(dx)+Math.abs(dy) > 3) drag.moved = true;
+    VB.x = drag.vx - dx/b.width*VB.w; VB.y = drag.vy - dy/b.height*VB.h; drawMap();
+  });
+  $("map").addEventListener("pointerup", function(){ this.classList.remove("drag"); drag = null; });
+  function pickPin(g){ PICK = g.getAttribute("data-pin"); drawPick(); drawMap(); }
+  $("map").addEventListener("click", function(e){ var g = e.target.closest(".pin"); if (g) pickPin(g); });
+  $("map").addEventListener("keydown", function(e){ var g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); pickPin(g); } });
+  window.addEventListener("resize", function(){ if (VIEW === "map"){ VB = null; drawMap(); } });
+
+  function render(){
+    var list = search(F);
+    LAST = list;
+    if (VIEW === "map"){ VB = null; drawLegend(); drawPick(); drawMap(); }
+    $("count").innerHTML = "<strong>" + list.length + "</strong> of " + LISTINGS.length + " results";
+    $("showResults").textContent = "Show " + list.length + " result" + (list.length === 1 ? "" : "s");
+    $("results").innerHTML = list.length ? list.map(card).join("")
+      : '<div class="empty" style="grid-column:1/-1"><strong style="color:var(--ink)">No matches</strong><br>Try loosening a filter.<br><button class="btn" id="emptyReset">Reset filters</button></div>';
+    var er = $("emptyReset"); if (er) er.onclick = reset;
+    sync();
+  }
+  function reset(){ var q = F.q, s = F.sort; F = defaultFilters(); F.q = q; F.sort = s; render(); }
+
+  document.addEventListener("click", function(e){
+    var cb = e.target.closest("[data-cat]");
+    if (cb){
+      var ds = SALE_CATS[cb.getAttribute("data-cat")].deals, all = ds.every(function(d){ return F.deals.indexOf(d) >= 0; });
+      F.deals = all ? F.deals.filter(function(d){ return ds.indexOf(d) < 0; }) : F.deals.concat(ds.filter(function(d){ return F.deals.indexOf(d) < 0; }));
+      render(); return;
+    }
+    var b = e.target.closest("[data-k]");
+    if (b){
+      var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
+      if (v === "__all") F.deals = [];
+      else if (b.hasAttribute("data-multi")){ var i = F[k].indexOf(v); if (i >= 0) F[k].splice(i,1); else F[k].push(v); }
+      else F[k] = /^\d+(\.\d+)?$/.test(v) && k !== "window" && k !== "comps" && k !== "slope" ? +v : v;
+      render(); return;
+    }
+    var o = e.target.closest("[data-open]");
+    if (o) openDetail(o.getAttribute("data-open"));
+  });
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if (t.hasAttribute("data-t")){ F[t.getAttribute("data-t")] = t.checked; render(); }
+    if (t.hasAttribute("data-s")){ F[t.getAttribute("data-s")] = t.value; render(); }
+  });
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (t.hasAttribute("data-n")){ var raw = t.value.replace(/[$,\s]/g,""); F[t.getAttribute("data-n")] = raw === "" || isNaN(+raw) ? null : +raw; render(); }
+  });
+  $("q").addEventListener("input", function(){ F.q = this.value.trim(); render(); });
+  $("sort").addEventListener("change", function(){ F.sort = this.value; render(); });
+  $("reset").onclick = reset;
+  var mq = window.matchMedia("(max-width:900px)");
+  function setMobile(){ $("closeFilters").style.display = mq.matches ? "inline" : "none"; }
+  mq.addEventListener ? mq.addEventListener("change", setMobile) : mq.addListener(setMobile); setMobile();
+  $("openFilters").onclick = function(){ document.body.classList.add("show-filters"); };
+  $("closeFilters").onclick = $("showResults").onclick = function(){ document.body.classList.remove("show-filters"); };
+
+  /* ---- detail ---- */
+  var STAT = {confirmed:"Confirmed", likely:"Likely", unknown:"Unknown"};
+  var KIND = {onsite:"On site", nearby:"Nearby", none:"None", public:"Public", well:"Well", septic:"Septic", fiber:"Fiber", cable:"Cable", yes:"Available", no:"Not available"};
+  function uRow(name, x){
+    var label = x.conf === "unknown" ? "Unknown" : KIND[x.kind] + (x.conf === "likely" ? " · likely" : "");
+    return '<div class="urow"><span class="t">'+name+'</span><span class="ustat '+x.conf+'"><span class="dot '+x.conf+'"></span>'+esc(label)+'</span><span class="s">'+esc(x.src)+'</span></div>';
+  }
+  function pctPos(v, lo, hi){ return Math.max(0, Math.min(100, (v-lo)/(hi-lo)*100)); }
+
+  function openDetail(id){
+    var L = LISTINGS.filter(function(x){ return x.id === id; })[0]; if (!L) return;
+    var D = DEALS[L.deal], C = L.comps, c = compText(L), isLand = L.type === "land";
+    var unitFmt = function(v){ return money(v) + "/" + C.unitLabel; };
+    var compsHtml;
+    if (C.enough){
+      var lo = Math.min(C.min, C.unit), hi = Math.max(C.max, C.unit), pad = (hi-lo)*0.08 || 1; lo -= pad; hi += pad;
+      compsHtml = '<div class="panel"><div class="phead"><h3>Price vs comparables</h3><span class="note">'+C.list.length+' sample comps</span></div>' +
+        '<div style="display:flex;align-items:baseline;gap:8px"><span class="big display" style="color:'+(L.pct<0?"var(--green)":"var(--ink)")+'">'+c.text.replace(" comps","")+'</span><span class="note">'+(c.cls==="none"?"":"the comp median")+'</span></div>' +
+        '<div class="track" aria-hidden="true"><div class="rail"></div><div class="iqr" style="left:'+pctPos(C.q1,lo,hi)+'%;width:'+(pctPos(C.q3,lo,hi)-pctPos(C.q1,lo,hi))+'%"></div>' +
+        '<div class="med" style="left:'+pctPos(C.median,lo,hi)+'%"></div><div class="me" style="left:'+pctPos(C.unit,lo,hi)+'%"></div></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>This '+(isLand?"parcel":"home")+': <b style="color:var(--ink)">'+unitFmt(C.unit)+'</b></span><span>Median: <b style="color:var(--ink)">'+unitFmt(C.median)+'</b></span></div>' +
+        '<span class="note">Same county and type, sold in the last 12 months, '+(isLand ? "0.5–2× the acreage" : "within 30% of the square footage")+'. Shaded band is the middle half of comps.'+(D.auction ? " Uses the starting bid; the winning bid may be higher." : "")+'</span>' +
+        '<table class="comps"><thead><tr><th>Sold</th><th class="r">'+(isLand?"Acres":"Sq ft")+'</th><th class="r">Price</th><th class="r">Per '+C.unitLabel+'</th></tr></thead><tbody>' +
+        C.list.slice(0,8).map(function(r){ return '<tr><td>'+(r.daysAgo<31?r.daysAgo+" days ago":Math.round(r.daysAgo/30.4)+" mo ago")+'</td><td class="r">'+r.size.toLocaleString("en-US")+'</td><td class="r">'+money(r.price)+'</td><td class="r">'+money(r.unit)+'</td></tr>'; }).join("") +
+        '</tbody></table>' + (C.list.length>8 ? '<span class="note">Showing the 8 most recent of '+C.list.length+'.</span>' : "") + '</div>';
+    } else {
+      compsHtml = '<div class="panel"><h3>Price vs comparables</h3><span class="note">Only '+C.list.length+' similar sale'+(C.list.length===1?"":"s")+' in the last 12 months. We need at least 3 to compare.</span></div>';
+    }
+    var auction = D.auction && L.sale ? '<div class="panel auction"><h3>Auction</h3><div class="kv"><span>'+esc(D.label)+'</span><b>'+shortDate(L.sale)+' · in '+daysUntil(L.sale)+' days</b></div>' +
+      '<span class="note" style="color:#5A3A1A">Sold as is. Title and condition are not guaranteed. Confirm the date with the trustee or county before relying on it.</span>' +
+      '<div style="display:flex;gap:8px"><button class="btn dark" style="flex:1">View auction</button><button class="btn ghost" style="flex:1">Remind me</button></div></div>' : "";
+    var facts = isLand
+      ? [["Lot size", L.lot + " acres"],["Zoning", L.zoning],["Urban growth area", L.uga ? "Inside" : "Outside"],["Structure", L.structure ? "Yes" : "Raw land"]]
+      : [["Beds / baths", L.beds + " / " + L.baths],["Square feet", L.sqft.toLocaleString("en-US")],["Lot", L.lot ? L.lot + " acres" : "—"],["Year built", L.built]];
+    var build = isLand ? '<div class="panel"><h3>Buildability</h3>' +
+      '<div class="kv"><span>FEMA flood zone</span>'+(L.flood?'<b class="bad">In flood zone</b>':'<b class="good">Not in zone</b>')+'</div>' +
+      '<div class="kv"><span>Wetlands / critical areas</span>'+(L.wetlands?'<b class="bad">Possible</b>':'<b class="good">None mapped</b>')+'</div>' +
+      '<div class="kv"><span>Average slope</span><b class="'+(L.slope>=30?"bad":"")+'">'+L.slope+'%</b></div>' +
+      '<div class="kv"><span>Road access</span>'+(L.road?'<b class="good">Yes</b>':'<b class="bad">No</b>')+'</div>' +
+      '<div class="kv"><span>Landlocked</span>'+(L.landlocked?'<b class="bad">Yes</b>':'<b class="good">No</b>')+'</div></div>' : "";
+    var warn = L.wellRestricted ? '<div class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" style="flex:none" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span><strong style="color:#7A3410">Check new-well rules.</strong> This watershed may add requirements or fees for a new well serving a house.</span></div>' : "";
+
+    $("drawer").innerHTML =
+      '<div class="dmap" style="background:'+TINT[L.type]+'"><div class="outline">'+(isLand ? "Parcel boundary on aerial map" : "Street view photo")+'</div>' +
+      '<button class="round" style="left:14px" id="closeDetail" aria-label="Close detail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15181C" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>' +
+      '<div class="dbody">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label)+'</span><span class="badge b-plain" style="border:1px solid var(--line2)">'+TYPES[L.type]+'</span></div>' +
+        '<div><div class="prow"><h2 class="display" style="font-size:30px">'+money(L.price)+'</h2><span class="plabel">'+D.priceLabel+'</span><span class="comp '+c.cls+'">'+c.text+'</span></div>' +
+        '<div style="margin-top:4px">'+(isLand?"Parcel ":"")+'Sample '+L.id+' · '+esc(L.city)+', WA</div><div class="note">'+esc(L.county)+' County · sample listing</div></div>' +
+        auction +
+        '<div class="panel"><div class="facts">'+facts.map(function(f){ return '<div class="fact"><span>'+f[0]+'</span><strong>'+esc(f[1])+'</strong></div>'; }).join("")+'</div></div>' +
+        compsHtml +
+        '<div class="panel" style="gap:0"><div class="phead" style="padding-bottom:8px"><h3>Utilities</h3>'+LEG.replace('class="legend"','class="legend" style="font-size:11px;gap:8px"')+'</div>' +
+          uRow("Power", L.utils.power) + uRow("Water", L.utils.water) + uRow("Sewer", L.utils.sewer) + uRow("Internet", L.utils.internet) + uRow("Gas", L.utils.gas) +
+          (warn ? '<div style="padding-top:10px">'+warn+'</div>' : "") + '</div>' +
+        build +
+        '<div class="panel"><h3>Before you '+(D.auction?"bid":"buy")+'</h3><span class="note" style="font-size:13px;color:var(--ink2)">Order a title report, confirm utilities and septic feasibility with the county, and get permission before visiting the property.</span></div>' +
+      '</div>' +
+      '<div class="dfoot"><button class="btn">Track this property</button></div>';
+    document.body.classList.add("show-detail");
+    $("drawer").scrollTop = 0;
+    $("closeDetail").focus();
+    $("closeDetail").onclick = closeDetail;
+  }
+  function closeDetail(){ document.body.classList.remove("show-detail"); }
+  $("scrim").onclick = closeDetail;
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closeDetail(); document.body.classList.remove("show-filters"); } });
+
+  render();
+})();
+</script>
+</body>
+</html>

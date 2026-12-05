@@ -1,0 +1,63 @@
+"""Common listing record that every source converts into.
+
+Field names match what web/index.html expects, so the site can load
+data/listings.json without translation.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field, asdict
+from datetime import datetime, timezone
+
+# Deal types the site understands (see DEALS in web/index.html)
+DEALS = {"listed", "preforeclosure", "trustee", "sheriff", "taxAuction", "taxTitle", "reo"}
+# Property types the site understands (see TYPES in web/index.html)
+TYPES = {"house", "condo", "multifamily", "manufactured", "land", "unknown"}
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+@dataclass
+class Listing:
+    id: str                      # stable id: "<source>:<parcel>"
+    source: str                  # short source key, e.g. "king-foreclosure"
+    source_url: str              # page a person can open to verify the record
+    county: str                  # "King", "Pierce", ...
+    parcel: str                  # parcel number as the county formats it
+    deal: str                    # one of DEALS
+    type: str = "unknown"        # one of TYPES
+    status: str = ""             # e.g. "In foreclosure - may still be redeemed"
+    address: str = ""
+    city: str = ""
+    price: float | None = None   # list price or minimum bid, when published
+    price_label: str = ""        # "minimum bid", "list price", ...
+    sale: str | None = None      # ISO date of auction/sale, when known
+    acres: float | None = None
+    lat: float | None = None
+    lng: float | None = None
+    notes: str = ""
+    pulled_at: str = field(default_factory=now_iso)
+    real: bool = True            # lets the site tell real records from samples
+
+    def __post_init__(self) -> None:
+        if self.deal not in DEALS:
+            raise ValueError(f"unknown deal type {self.deal!r}")
+        if self.type not in TYPES:
+            raise ValueError(f"unknown property type {self.type!r}")
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def king_parcel(raw: str) -> str:
+    """King County parcels are 10 digits, shown as 6-4 (e.g. 187140-0205)."""
+    digits = "".join(ch for ch in str(raw) if ch.isdigit())
+    if len(digits) != 10:
+        raise ValueError(f"not a King County parcel number: {raw!r}")
+    return f"{digits[:6]}-{digits[6:]}"
+
+
+def king_assessor_url(parcel: str) -> str:
+    digits = parcel.replace("-", "")
+    return f"https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr={digits}"
