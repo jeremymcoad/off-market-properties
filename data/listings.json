@@ -22,7 +22,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -48,7 +48,7 @@
   "zoning": "R4",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -74,7 +74,7 @@
   "zoning": "R-6",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -100,7 +100,7 @@
   "zoning": "R-6",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -126,7 +126,7 @@
   "zoning": "AG",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -152,7 +152,7 @@
   "zoning": "AG",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -178,7 +178,7 @@
   "zoning": "RA-2.5",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -204,7 +204,7 @@
   "zoning": "RL",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -230,7 +230,7 @@
   "zoning": "R7",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -256,7 +256,7 @@
   "zoning": "RA-2.5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -282,7 +282,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -308,7 +308,7 @@
   "zoning": "RA-5",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -334,7 +334,7 @@
   "zoning": "R-4",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -360,7 +360,7 @@
   "zoning": "LR3 (M)",
   "present_use": "Townhouse Plat",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -386,7 +386,7 @@
   "zoning": "RA-2.5",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -412,7 +412,7 @@
   "zoning": "R3",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -438,7 +438,7 @@
   "zoning": "LR3 (M)",
   "present_use": "Apartment",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -464,7 +464,7 @@
   "zoning": "RS 15000",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -490,7 +490,7 @@
   "zoning": "MU-A",
   "present_use": "Single Family(C/I Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -516,7 +516,7 @@
   "zoning": "R-24",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -542,7 +542,7 @@
   "zoning": "NR",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -568,7 +568,7 @@
   "zoning": "MDR-2",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -594,7 +594,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -620,7 +620,7 @@
   "zoning": "A-35",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -646,7 +646,7 @@
   "zoning": "LR2 (M)",
   "present_use": "Vacant(Multi-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -672,7 +672,7 @@
   "zoning": "NR-2",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -698,7 +698,7 @@
   "zoning": "R-6",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -724,7 +724,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -750,7 +750,7 @@
   "zoning": "DOC2 500/300-550",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -776,7 +776,7 @@
   "zoning": "NR-2",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -802,7 +802,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -828,7 +828,7 @@
   "zoning": "NC1-55 (M)",
   "present_use": "Townhouse Plat",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -854,7 +854,7 @@
   "zoning": "MU-A",
   "present_use": "Vacant(Commercial)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -880,7 +880,7 @@
   "zoning": "MU-A",
   "present_use": "Retail Store",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -906,7 +906,7 @@
   "zoning": "MU-A",
   "present_use": "Restaurant/Lounge",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -932,7 +932,7 @@
   "zoning": "",
   "present_use": "",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -958,7 +958,7 @@
   "zoning": "",
   "present_use": "",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -984,7 +984,7 @@
   "zoning": "RS15.0",
   "present_use": "Mobile Home",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1010,7 +1010,7 @@
   "zoning": "R-1",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1036,7 +1036,7 @@
   "zoning": "NR",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1062,7 +1062,7 @@
   "zoning": "NR",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1088,7 +1088,7 @@
   "zoning": "R-6",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1114,7 +1114,7 @@
   "zoning": "RA-10",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1140,7 +1140,7 @@
   "zoning": "RM",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1166,7 +1166,7 @@
   "zoning": "LR3 (M)",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1192,7 +1192,7 @@
   "zoning": "LR2 (M)",
   "present_use": "Duplex",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1218,7 +1218,7 @@
   "zoning": "LR2 (M)",
   "present_use": "Vacant(Multi-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1244,7 +1244,7 @@
   "zoning": "NR-2",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1270,7 +1270,7 @@
   "zoning": "MR RC (M)",
   "present_use": "Vacant(Multi-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1296,7 +1296,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1322,7 +1322,7 @@
   "zoning": "NR-2",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1348,7 +1348,7 @@
   "zoning": "DMR/R 145/65",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1374,7 +1374,7 @@
   "zoning": "A-10",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1400,7 +1400,7 @@
   "zoning": "A-10",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1426,7 +1426,7 @@
   "zoning": "A-10",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1452,7 +1452,7 @@
   "zoning": "SF-SL",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1478,7 +1478,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1504,7 +1504,7 @@
   "zoning": "R-6",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1530,7 +1530,7 @@
   "zoning": "RA-2.5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1556,7 +1556,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1582,7 +1582,7 @@
   "zoning": "MDR-1",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1608,7 +1608,7 @@
   "zoning": "R4",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1634,7 +1634,7 @@
   "zoning": "DMR/C 75/75-95",
   "present_use": "Parking(Assoc)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1660,7 +1660,7 @@
   "zoning": "R5",
   "present_use": "Mobile Home",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1686,7 +1686,7 @@
   "zoning": "R-6",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1712,7 +1712,7 @@
   "zoning": "LDR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1738,7 +1738,7 @@
   "zoning": "NR",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1764,7 +1764,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1790,7 +1790,7 @@
   "zoning": "NR-L",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1816,7 +1816,7 @@
   "zoning": "R4",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1842,7 +1842,7 @@
   "zoning": "R4",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1868,7 +1868,7 @@
   "zoning": "DMC 240/290-440",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1894,7 +1894,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1920,7 +1920,7 @@
   "zoning": "C1-55 (M)",
   "present_use": "Easement",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1946,7 +1946,7 @@
   "zoning": "LR2 (M)",
   "present_use": "Townhouse Plat",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1972,7 +1972,7 @@
   "zoning": "SR-2",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -1998,7 +1998,7 @@
   "zoning": "R-4",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2024,7 +2024,7 @@
   "zoning": "R-4",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2050,7 +2050,7 @@
   "zoning": "R-1",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2076,7 +2076,7 @@
   "zoning": "R-1",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2102,7 +2102,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2128,7 +2128,7 @@
   "zoning": "RM 3.6",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2154,7 +2154,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2180,7 +2180,7 @@
   "zoning": "MUR-70",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2206,7 +2206,7 @@
   "zoning": "LR1 (M)",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2232,7 +2232,7 @@
   "zoning": "RS 20000",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2258,7 +2258,7 @@
   "zoning": "RA-2.5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2284,7 +2284,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2310,7 +2310,7 @@
   "zoning": "RS7.2",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2336,7 +2336,7 @@
   "zoning": "R-6",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2362,7 +2362,7 @@
   "zoning": "R-8",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2388,7 +2388,7 @@
   "zoning": "RM",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2414,7 +2414,7 @@
   "zoning": "R10",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2440,7 +2440,7 @@
   "zoning": "R10",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2466,7 +2466,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2492,7 +2492,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2518,7 +2518,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2544,7 +2544,7 @@
   "zoning": "R-18",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2570,7 +2570,7 @@
   "zoning": "RL",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2596,7 +2596,7 @@
   "zoning": "NR-3",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2622,7 +2622,7 @@
   "zoning": "RS 20000",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2648,7 +2648,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2674,7 +2674,7 @@
   "zoning": "DMC 240/290-440",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2700,7 +2700,7 @@
   "zoning": "MIO-200-HR",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2726,7 +2726,7 @@
   "zoning": "R-4",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2752,7 +2752,7 @@
   "zoning": "R-4",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2778,7 +2778,7 @@
   "zoning": "MDR-2",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2804,7 +2804,7 @@
   "zoning": "MDR-2",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2830,7 +2830,7 @@
   "zoning": "MDR-2",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2856,7 +2856,7 @@
   "zoning": "MML U/45",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2882,7 +2882,7 @@
   "zoning": "LR3 (M)",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2908,7 +2908,7 @@
   "zoning": "R-6",
   "present_use": "Mobile Home",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2934,7 +2934,7 @@
   "zoning": "RS-4000",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2960,7 +2960,7 @@
   "zoning": "RS-4000",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -2986,7 +2986,7 @@
   "zoning": "RS-4000",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3012,7 +3012,7 @@
   "zoning": "RS-7200",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3038,7 +3038,7 @@
   "zoning": "R-14",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3064,7 +3064,7 @@
   "zoning": "LR1 (M1)",
   "present_use": "Duplex",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3090,7 +3090,7 @@
   "zoning": "CD",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3116,7 +3116,7 @@
   "zoning": "NR",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3142,7 +3142,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3168,7 +3168,7 @@
   "zoning": "R7",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3194,7 +3194,7 @@
   "zoning": "MIC/H",
   "present_use": "Industrial(Lignt)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3220,7 +3220,7 @@
   "zoning": "NCC",
   "present_use": "Vacant(Commercial)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3246,7 +3246,7 @@
   "zoning": "NR3",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3272,7 +3272,7 @@
   "zoning": "RA-2.5",
   "present_use": "Mobile Home",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3298,7 +3298,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3324,7 +3324,7 @@
   "zoning": "RL",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3350,7 +3350,7 @@
   "zoning": "R-4",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3376,7 +3376,7 @@
   "zoning": "NR-2",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3402,7 +3402,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3428,7 +3428,7 @@
   "zoning": "NR",
   "present_use": "Duplex",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3454,7 +3454,7 @@
   "zoning": "R3",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3480,7 +3480,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3506,7 +3506,7 @@
   "zoning": "NR-2",
   "present_use": "Mobile Home",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3532,7 +3532,7 @@
   "zoning": "DMR/C 75/75-95",
   "present_use": "Retail(Line/Strip)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3558,7 +3558,7 @@
   "zoning": "RA-5",
   "present_use": "Vacant(Single-family)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3584,7 +3584,7 @@
   "zoning": "LR3 (M)",
   "present_use": "Fraternity/Sorority House",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3610,7 +3610,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3636,7 +3636,7 @@
   "zoning": "NR-3",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3662,7 +3662,7 @@
   "zoning": "DT-MU",
   "present_use": "Condominium unit",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Condo unit: address and map point are the building's, from the King County Assessor parcel map; unit size and value are on the county record. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3688,7 +3688,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3714,7 +3714,7 @@
   "zoning": "DCE",
   "present_use": "Single Family(C/I Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3740,7 +3740,7 @@
   "zoning": "LR2 (M)",
   "present_use": "Apartment",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3766,7 +3766,7 @@
   "zoning": "NR",
   "present_use": "Single Family(Res Use/Zone)",
   "notes": "Parcel list from King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type, lot size, value and map point from the King County Assessor parcel map. Taxes owed are from the Treasurer's Certificate of Delinquency (https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/2025-action/cert-of-delinquency.pdf?rev=6f8d1f022f8046ca846822835e05f1cd&hash=E7B6851A94321909E772CD7466CE5E82); the auction's minimum bid adds foreclosure costs, so it will be somewhat higher.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:47+00:00",
   "real": true
  },
  {
@@ -3792,7 +3792,7 @@
   "zoning": "RA-2.5",
   "present_use": "Vacant(Single-family)",
   "notes": "Vacant Land. Unincorporated King County near Enumclaw. Listed on https://cd.kingcounty.gov/en/dept/executive-services/buildings-property/facilities-management/real-estate-services/sales Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:48+00:00",
   "real": true
  },
  {
@@ -3818,7 +3818,7 @@
   "zoning": "SM-UP 85 (M1)",
   "present_use": "Hotel/Motel",
   "notes": "Queen Anne. Seattle, 98109. Listed on https://cd.kingcounty.gov/en/dept/executive-services/buildings-property/facilities-management/real-estate-services/sales Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:48+00:00",
   "real": true
  },
  {
@@ -3844,7 +3844,7 @@
   "zoning": "MML U/85",
   "present_use": "Warehouse",
   "notes": "Harbor Island/Former Fisher Mills. Seattle WA 98134. Listed on https://cd.kingcounty.gov/en/dept/executive-services/buildings-property/facilities-management/real-estate-services/sales Address, type, lot size, value and map point from the King County Assessor parcel map.",
-  "pulled_at": "2026-12-05T15:55:44+00:00",
+  "pulled_at": "2026-12-05T16:14:48+00:00",
   "real": true
  }
 ]
