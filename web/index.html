@@ -330,6 +330,7 @@ function matches(L, f){
   if (f.deals.length && f.deals.indexOf(L.deal) < 0) return false;
   if (f.window !== "any" && L.sale && daysUntil(L.sale) > +f.window) return false;
   if (f.types.length && f.types.indexOf(L.type) < 0) return false;
+  if ((f.minPrice != null || f.maxPrice != null) && L.price == null) return false;  /* price filter set: skip unpriced */
   if (f.minPrice != null && L.price < f.minPrice) return false;
   if (f.maxPrice != null && L.price > f.maxPrice) return false;
   if (f.comps !== "any" && (L.pct === null || L.pct > -(+f.comps)/100)) return false;
@@ -339,6 +340,7 @@ function matches(L, f){
     if (f.baths && L.baths < f.baths) return false;
     if (f.minSqft != null && L.sqft < f.minSqft) return false;
   }
+  if ((f.minLot != null || f.maxLot != null) && L.lot == null) return false;
   if (f.minLot != null && L.lot < f.minLot) return false;
   if (f.maxLot != null && L.lot > f.maxLot) return false;
   if (isLand){
@@ -392,6 +394,8 @@ function normalizeReal(r){
     county:r.county, city:r.city || "", address:r.address || "", parcel:r.parcel, status:r.status || "", notes:r.notes || "",
     pulled_at:r.pulled_at, priceLabel:r.price_label || "", price:(r.price == null ? null : +r.price), sale:r.sale || null, lot:(r.acres == null ? null : +r.acres),
     lat:r.lat, lng:r.lng, beds:null, baths:null, sqft:null,
+    assessed:(r.assessed_value == null ? null : +r.assessed_value), zoning:r.zoning || "", presentUse:r.present_use || "",
+    structure:(r.improvement_value == null ? undefined : r.improvement_value > 0),
     utils:{power:unk(), water:unk(), sewer:unk(), internet:unk(), gas:unk()},
     comps:{list:[], enough:false, unitLabel:r.type === "land" ? "acre" : "sq ft"}, pct:null};
 }
@@ -471,12 +475,14 @@ if (typeof document !== "undefined") (function(){
   function shortStamp(iso){ return iso ? new Date(iso).toLocaleDateString("en-US",{month:"short", day:"numeric"}) : ""; }
   function realCard(L){
     var D = DEALS[L.deal];
-    var place = (L.address || "Parcel " + L.parcel) + (L.city ? " · " + L.city : "") + ", " + L.county + " County";
+    var place = (L.address || "Parcel " + L.parcel) + (L.city ? " · " + L.city : "") + (/county/i.test(L.city) ? "" : ", " + L.county + " County");
+    var facts = [L.lot != null ? L.lot + " ac lot" : "", L.assessed != null ? "Assessed " + money(L.assessed) : "", L.presentUse].filter(Boolean).join(" · ");
     return '<button type="button" class="card" data-open="'+esc(L.id)+'">' +
       '<div class="ph" style="background:'+TINT[L.type]+'"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label.replace(" / surplus",""))+(L.sale?' · '+shortDate(L.sale):'')+'</span>' +
       '<span class="kind">'+TYPES[L.type]+'</span></div>' +
       '<div class="cbody"><div class="prow">' + (L.price != null ? '<span class="price display">'+money(L.price)+'</span><span class="plabel">'+esc(L.priceLabel || D.priceLabel)+'</span>' : '<span class="price display" style="font-size:16px">Price not published</span>') + '</div>' +
       '<span class="addr">'+esc(place)+'</span>' + (L.address ? '<span class="specs">Parcel '+esc(L.parcel)+'</span>' : '') +
+      (facts ? '<span class="specs">'+esc(facts)+'</span>' : '') +
       '<span class="specs">'+esc(L.status)+'</span>' +
       '<span class="specs" style="font-size:12px">'+esc(L.county)+' County record · pulled '+shortStamp(L.pulled_at)+'</span></div></button>';
   }
@@ -712,9 +718,13 @@ if (typeof document !== "undefined") (function(){
   }
   function openRealDetail(L){
     var D = DEALS[L.deal];
-    var facts = [["Parcel", L.parcel], ["County", L.county], ["Property type", TYPES[L.type]], ["Lot size", L.lot != null ? L.lot + " acres" : "Not yet joined"]];
+    var facts = [["Parcel", L.parcel], ["County", L.county], ["Property type", TYPES[L.type]], ["Lot size", L.lot != null ? L.lot + " acres" : "Not on record"],
+      ["Assessed value", L.assessed != null ? money(L.assessed) : "Not on record"], ["Present use", L.presentUse || "Not on record"], ["Zoning", L.zoning || "Not on record"]];
+    var gisUrl = L.county === "King" && L.parcel ? "https://gismaps.kingcounty.gov/parcelviewer2/?pin=" + L.parcel.replace("-", "") : "";
     $("drawer").innerHTML =
-      '<div class="dmap" style="background:'+TINT[L.type]+'"><div class="outline">Map location not yet connected</div>' +
+      '<div class="dmap" style="background:'+TINT[L.type]+'"><div class="outline">' + (L.lat != null
+        ? (gisUrl ? '<a href="'+esc(gisUrl)+'" target="_blank" rel="noopener">View parcel on county map</a>' : 'Pinned on the map')
+        : 'No map location on record') + '</div>' +
       '<button class="round" style="left:14px" id="closeDetail" aria-label="Close detail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15181C" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>' +
       '<div class="dbody">' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label)+'</span><span class="badge b-plain" style="border:1px solid var(--line2)">'+TYPES[L.type]+'</span></div>' +

@@ -1,14 +1,22 @@
 {
+ "king-assessor": {
+  "joined": 146,
+  "mapped": 146,
+  "ok": true,
+  "parcels": 148,
+  "priced": 131,
+  "ran_at": "2026-12-05T15:55:47+00:00"
+ },
  "king-foreclosure": {
   "count": 145,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-05T15:38:35+00:00"
+  "ran_at": "2026-12-05T15:55:44+00:00"
  },
  "king-tax-title": {
   "count": 3,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-05T15:38:35+00:00"
+  "ran_at": "2026-12-05T15:55:44+00:00"
  }
 }
