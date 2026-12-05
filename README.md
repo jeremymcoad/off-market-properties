@@ -57,6 +57,13 @@ Each King County listing gets pictures, shown in a gallery on the listing:
   assessor has them. Only parcels with a building are checked (one page each, half a second
   apart). If a page can't be read, the last run's pictures are kept.
 
+**Google Street View.** Listings with a real street address (not an approximate one like
+"355XX 312th Way SE") show a Street View photo first, once a Google Maps Platform key is set in
+`web/config.js`; that file explains how to create one and lock it to this site and the Street
+View Static API. The photo is loaded by the visitor's browser from Google and is never stored
+here. Addresses Google has no photo for are dropped from the gallery automatically. Every
+listing also links to Google Maps and Street View, which needs no key.
+
 Recorded land surveys (Records of Survey) are filed with the county Recorder and aren't
 available through a public API, so they aren't included; the "Open county map" link on each
 picture opens the county's parcel viewer, which has more map layers.

@@ -275,7 +275,7 @@ def apply(records: list[dict], parcels: dict[str, dict],
         p = parcels.get(r.get("parcel", ""))
         if p:
             joined += 1
-            for k in ("address", "city", "acres"):
+            for k in ("address", "city", "acres", "zip"):
                 if not r.get(k) and p[k]:
                     r[k] = p[k]
             if r.get("type", "unknown") == "unknown":
@@ -297,7 +297,7 @@ def apply(records: list[dict], parcels: dict[str, dict],
     return {"joined": joined, "priced": priced}
 
 
-CARRY = ("address", "city", "acres", "type", "assessed_value", "land_value",
+CARRY = ("address", "city", "zip", "acres", "type", "assessed_value", "land_value",
          "improvement_value", "zoning", "present_use", "lat", "lng", "bbox", "notes")
 
 

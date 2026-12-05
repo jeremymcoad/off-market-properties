@@ -35,6 +35,24 @@ h1,h2,h3{margin:0}
 .side-head h2{font-size:18px}
 .side-foot{display:none}
 .content{flex:1;min-width:0;padding:16px 20px 40px}
+/* Desktop: the page itself never scrolls. The window is split into the top
+   bar, the filter column and the results, and each of those scrolls on its
+   own, so a scroll bar only ever appears inside the panel being scrolled. */
+@media (min-width:901px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  .top{flex:none}
+  .layout{flex:1;min-height:0;width:100%;align-items:stretch}
+  .side{position:static;height:auto}
+  .content{overflow-y:auto}
+  .side,.content{scrollbar-gutter:stable}
+  body.show-detail .side,body.show-detail .content{overflow:hidden}   /* only the detail panel scrolls */
+  body.view-map .content{display:flex;flex-direction:column;overflow:hidden;padding-bottom:16px}
+  body.view-map .mapwrap{flex:1;height:auto;min-height:0}
+  body.view-map .sample{display:none}
+}
+/* the detail panel scrolls on its own; keep the page behind it still */
+body.show-detail{overflow:hidden}
 
 /* filter controls */
 .fsec{padding:14px 18px;border-bottom:1px solid #EEEEE9;display:flex;flex-direction:column;gap:10px}
@@ -157,6 +175,8 @@ h1,h2,h3{margin:0}
 body.show-detail .scrim{display:block}
 body.show-detail .drawer{transform:none}
 .gal{flex:none;background:#15181C}
+.glinks{display:flex;gap:8px}
+.glinks .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;height:40px;font-size:13px}
 .gmain{position:relative;height:300px;overflow:hidden}
 .gstack{position:absolute;inset:0;background:#15181C}
 .gstack.light{background:#fff}
@@ -287,6 +307,7 @@ table.comps td.r,table.comps th.r{text-align:right}
 <div class="scrim" id="scrim"></div>
 <section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Property detail"></section>
 
+<script src="config.js"></script>
 <script>
 /* ================= DATA + LOGIC (no DOM) ================= */
 var DAY = 864e5;
@@ -428,6 +449,35 @@ function compText(L){
   if (p === 0) return {cls:"above", text:"At comp median"};
   return L.pct < 0 ? {cls:"below", text:p + "% below comps"} : {cls:"above", text:p + "% above comps"};
 }
+/* ---- Google Maps ----
+   A Street View photo needs a Maps Platform key in web/config.js (see that file).
+   Links to Google Maps need no key. Street View is only asked for when the
+   listing has a real street address: "355XX 312th Way SE" or "SEC of ..." are
+   approximate, so they get the parcel pictures only. */
+var GOOGLE_KEY = (typeof window !== "undefined" && window.OMP_CONFIG && window.OMP_CONFIG.googleMapsKey) || "";
+function streetAddress(r){
+  var a = (r.address || "").trim();
+  return /^\d+[A-Z]?(-\d+)?\s+\S/i.test(a) && !/\dX/i.test(a) ? a : "";
+}
+function placeQuery(r){
+  var a = streetAddress(r), city = /unincorporated/i.test(r.city || "") ? "" : (r.city || "");
+  return a ? [a, city, "WA " + (r.zip || "")].filter(function(x){ return x.trim(); }).join(", ").trim() : "";
+}
+function googleLinks(r){
+  var q = placeQuery(r), out = [];
+  if (q || r.lat != null) out.push(["Open in Google Maps", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q || (r.lat + "," + r.lng))]);
+  if (r.lat != null) out.push(["Street View", "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + r.lat + "," + r.lng]);
+  return out;
+}
+function googleImages(r){
+  var q = placeQuery(r);
+  if (!GOOGLE_KEY || !q) return [];
+  return [{kind:"streetview", title:"Street View of " + q,
+    /* return_error_code makes Google answer 404 when it has no photo here, so the gallery can drop it */
+    layers:["https://maps.googleapis.com/maps/api/streetview?size=640x480&source=outdoor&return_error_code=true&location=" + encodeURIComponent(q) + "&key=" + encodeURIComponent(GOOGLE_KEY)],
+    credit:"Image © Google", link:googleLinks(r)[0][1], nofull:true}];
+}
+
 /* ---- real listings from data/listings.json (written by collector/) ---- */
 function normalizeReal(r){
   var unk = function(){ return u("none","unknown","Not yet connected for real listings"); };
@@ -437,11 +487,12 @@ function normalizeReal(r){
     lat:r.lat, lng:r.lng, beds:null, baths:null, sqft:null,
     assessed:(r.assessed_value == null ? null : +r.assessed_value), zoning:r.zoning || "", presentUse:r.present_use || "",
     structure:(r.improvement_value == null ? undefined : r.improvement_value > 0),
-    images:(Array.isArray(r.images) ? r.images.filter(function(i){ return i && i.layers && i.layers.length; }) : []),
+    zip:r.zip || "",
+    images:googleImages(r).concat(Array.isArray(r.images) ? r.images.filter(function(i){ return i && i.layers && i.layers.length; }) : []),
     utils:{power:unk(), water:unk(), sewer:unk(), internet:unk(), gas:unk()},
     comps:{list:[], enough:false, unitLabel:r.type === "land" ? "acre" : "sq ft"}, pct:null};
 }
-if (typeof module !== "undefined") module.exports = {normalizeReal:normalizeReal, LISTINGS:LISTINGS, COMPS:COMPS, search:search, defaultFilters:defaultFilters, compText:compText, activeCount:activeCount, utilOK:utilOK};
+if (typeof module !== "undefined") module.exports = {placeQuery:placeQuery, googleLinks:googleLinks, googleImages:googleImages, normalizeReal:normalizeReal, LISTINGS:LISTINGS, COMPS:COMPS, search:search, defaultFilters:defaultFilters, compText:compText, activeCount:activeCount, utilOK:utilOK};
 
 /* ================= UI ================= */
 if (typeof document !== "undefined") (function(){
@@ -644,6 +695,7 @@ if (typeof document !== "undefined") (function(){
     VIEW = v;
     $("vList").setAttribute("aria-pressed", v === "list"); $("vMap").setAttribute("aria-pressed", v === "map");
     $("results").hidden = v === "map"; $("mapWrap").hidden = v !== "map";
+    document.body.classList.toggle("view-map", v === "map");
     if (v === "map"){ VB = null; drawLegend(); drawPick(); drawMap(); sync(); }
   }
   $("vList").onclick = function(){ setView("list"); };
@@ -828,7 +880,7 @@ if (typeof document !== "undefined") (function(){
     $("closeDetail").onclick = closeDetail;
   }
   /* ---- pictures: aerial, terrain, historic and assessor photos ---- */
-  var GKIND = {photo:"Photo", aerial:"Aerial", terrain:"Terrain", historic:"1936", sketch:"Floor plan"};
+  var GKIND = {streetview:"Street View", photo:"Photo", aerial:"Aerial", terrain:"Terrain", historic:"1936", sketch:"Floor plan"};
   function gallery(L){
     return '<div class="gal" data-gal="'+esc(L.id)+'"><div class="gmain"><div class="gstack" id="gStack"></div>' +
       (L.images.length > 1 ? '<button type="button" class="gnav" style="left:10px" data-gstep="-1" aria-label="Previous picture">‹</button><button type="button" class="gnav" style="right:10px" data-gstep="1" aria-label="Next picture">›</button>' : '') +
@@ -845,17 +897,30 @@ if (typeof document !== "undefined") (function(){
     $("gStack").innerHTML = im.layers.map(function(u, k){ return '<img src="'+esc(u)+'" alt="'+(k ? "" : esc(im.title))+'" style="object-fit:'+fit+'">'; }).join("");
     $("gCount").textContent = (i+1) + " / " + n;
     $("gCap").innerHTML = '<span>'+esc(im.title)+'</span><span class="note">'+esc(im.credit || "")+
-      (im.link ? ' · <a href="'+esc(im.link)+'" target="_blank" rel="noopener">'+(im.kind === "photo" || im.kind === "sketch" ? "Assessor record" : "Open county map")+'</a>' : '') +
-      ' · <a href="'+esc(im.layers[0])+'" target="_blank" rel="noopener">Full size</a></span>';
+      (im.link ? ' · <a href="'+esc(im.link)+'" target="_blank" rel="noopener">'+(im.kind === "streetview" ? "Open in Google Maps" : im.kind === "photo" || im.kind === "sketch" ? "Assessor record" : "Open county map")+'</a>' : '') +
+      (im.nofull ? '' : ' · <a href="'+esc(im.layers[0])+'" target="_blank" rel="noopener">Full size</a>') + '</span>';
     document.querySelectorAll("[data-gi]").forEach(function(b){ b.setAttribute("aria-selected", +b.getAttribute("data-gi") === i); });
   }
   function wireGallery(L){
     if (!L.images.length) return;
     showPicture(L, 0);
+    /* Google has no Street View photo at this address: drop it and redraw */
+    $("drawer").querySelectorAll('[data-gi] img').forEach(function(img){
+      img.addEventListener("error", function(){
+        var i = +this.parentNode.getAttribute("data-gi");
+        if (L.images[i] && L.images[i].kind === "streetview"){ L.images.splice(i, 1); redrawGallery(L); }
+      });
+    });
     $("drawer").querySelectorAll("[data-gi]").forEach(function(b){ b.onclick = function(){ showPicture(L, +this.getAttribute("data-gi")); }; });
     $("drawer").querySelectorAll("[data-gstep]").forEach(function(b){ b.onclick = function(){ showPicture(L, +$("gStack").getAttribute("data-i") + +this.getAttribute("data-gstep")); }; });
     $("drawer").querySelector(".gmain").addEventListener("keydown", function(e){
       if (e.key === "ArrowLeft" || e.key === "ArrowRight"){ e.preventDefault(); showPicture(L, +$("gStack").getAttribute("data-i") + (e.key === "ArrowLeft" ? -1 : 1)); } });
+  }
+  function redrawGallery(L){
+    var g = $("drawer").querySelector(".gal");
+    if (!g) return;
+    if (!L.images.length){ g.outerHTML = '<div class="dmap" style="background:'+TINT[L.type]+'"><div class="outline">No pictures on record</div></div>'; return; }
+    g.outerHTML = gallery(L); wireGallery(L);
   }
   function openRealDetail(L){
     var D = DEALS[L.deal];
@@ -875,6 +940,7 @@ if (typeof document !== "undefined") (function(){
         '<div class="panel"><div class="facts">'+facts.map(function(f){ return '<div class="fact"><span>'+f[0]+'</span><strong>'+esc(f[1])+'</strong></div>'; }).join("")+'</div></div>' +
         '<div class="panel"><h3>Check it with the county</h3><span class="note" style="font-size:13px;color:var(--ink2)">'+esc(L.notes)+'</span>' +
           '<a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(L.source_url)+'" target="_blank" rel="noopener">Open county record</a>' +
+          (googleLinks(L).length ? '<div class="glinks">' + googleLinks(L).map(function(g){ return '<a class="btn ghost" href="'+esc(g[1])+'" target="_blank" rel="noopener">'+g[0]+'</a>'; }).join("") + '</div>' : '') +
           '<span class="note">Pulled '+new Date(L.pulled_at).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+'.</span></div>' +
         '<div class="panel"><h3>Price vs comparables</h3><span class="note">Not yet connected for real listings.</span></div>' +
         '<div class="panel"><h3>Utilities</h3><span class="note">Not yet connected for real listings.</span></div>' +

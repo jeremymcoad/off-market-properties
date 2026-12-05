@@ -111,6 +111,7 @@ class KingAssessor(unittest.TestCase):
         self.assertEqual(res, {"joined": 2, "priced": 1})
         fc = recs[0]
         self.assertEqual((fc["type"], fc["acres"], fc["price"]), ("land", 1.89, 10725.49))
+        self.assertEqual(fc["zip"], "98042")
         self.assertEqual(fc["price_label"], king_assessor.OWED_LABEL)
         self.assertIsNotNone(fc["lat"])
         tt = next(r for r in recs if r["parcel"] == "187140-0205")
