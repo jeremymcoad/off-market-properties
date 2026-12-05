@@ -1,0 +1,26 @@
+       FILED
+ 2025 NOV 20 10:56 AM
+     KING COUNTY
+SUPERIOR COURT CLERK
+Exhibit A
+012105-9036-08
+SAMPLE OWNER LLC                            710232   01-21-05                9036
+100 EXAMPLE ST #1                                    E 125 FT OF E 1/2 OF SW 1/4 OF SW 1/4 OF NW 1/4 OF
+SEATTLE WA 98101                                     2025                 2,063.90     144.47      61.92
+                                                     2024                 1,977.89     375.80     217.57
+Tax,Interest,Penalties: $10,725.49                   2022                 1,816.18     780.96     200.00
+_________________________________________
+
+
+182205-9132-01                                           QTR STR 18-22-05 EXC S 660 FT THEREOF & EXC E 335
+EXAMPLE PERSON A                            123456   18-22-05                9132
+                                                     2025                 3,037.63      212.63     91.13
+Tax,Interest,Penalties: $1,234.00                    2023                   500.00     100.00
+_________________________________________
+
+
+142000-0290-03
+EXAMPLE PERSON B                            654321   2                         290
+PO BOX 1                                             SAMPLE CONDOMINIUM UNIT 290
+Tax,Interest,Penalties: $10,972.84                   2022                 1,816.18     780.96     200.00
+_________________________________________

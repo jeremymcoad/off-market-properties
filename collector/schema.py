@@ -36,6 +36,12 @@ class Listing:
     acres: float | None = None
     lat: float | None = None
     lng: float | None = None
+    # Joined from the county assessor (collector/enrich/); None until joined
+    assessed_value: float | None = None     # land + improvements, assessor's appraisal
+    land_value: float | None = None
+    improvement_value: float | None = None
+    zoning: str = ""                        # county zoning code, e.g. "RA-5"
+    present_use: str = ""                   # assessor's present use, e.g. "Vacant(Single-family)"
     notes: str = ""
     pulled_at: str = field(default_factory=now_iso)
     real: bool = True            # lets the site tell real records from samples

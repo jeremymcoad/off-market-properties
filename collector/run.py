@@ -2,6 +2,7 @@
 
 Usage:  python -m collector.run            (from the repo root)
         python -m collector.run --only king-foreclosure
+        python -m collector.run --no-enrich   (skip the assessor join)
 
 One failing source never stops the others. data/sources.json records what
 each source returned (or why it failed) so stale or broken sources are easy
@@ -15,6 +16,7 @@ import pathlib
 import sys
 import traceback
 
+from .enrich import king_assessor
 from .schema import now_iso
 from .sources import king_foreclosure, king_tax_title
 
@@ -30,6 +32,8 @@ DATA = ROOT / "data"
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", action="append", help="run just these source keys")
+    ap.add_argument("--no-enrich", action="store_true",
+                    help="skip joining parcels to assessor records")
     args = ap.parse_args(argv)
 
     DATA.mkdir(exist_ok=True)
@@ -58,6 +62,20 @@ def main(argv: list[str] | None = None) -> int:
             traceback.print_exc()
 
     listings = sorted((r for rows in by_source.values() for r in rows), key=lambda r: r["id"])
+
+    if not args.no_enrich:
+        step = king_assessor.STEP
+        try:
+            result = king_assessor.run(listings, previous)
+            status[step] = {"ran_at": now_iso(), **result}
+            print(f"{step}: joined {result['joined']} of {result['parcels']} parcels, "
+                  f"{result['mapped']} on the map, {result['priced']} with taxes owed"
+                  + (f" ({result['error']})" if result.get("error") else ""))
+        except Exception as exc:
+            status[step] = {"ran_at": now_iso(), "ok": False, "error": str(exc)}
+            print(f"{step}: FAILED - {exc}", file=sys.stderr)
+            traceback.print_exc()
+
     out_path.write_text(json.dumps(listings, indent=1) + "\n")
     status_path.write_text(json.dumps(status, indent=1, sort_keys=True) + "\n")
     print(f"wrote {len(listings)} listings to {out_path.relative_to(ROOT)}")

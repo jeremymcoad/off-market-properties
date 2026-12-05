@@ -47,8 +47,7 @@ def parse(records: list[dict], updated: str | None = None) -> list[Listing]:
             deal="taxAuction",
             status=status,
             price_label="minimum bid",
-            notes=f"From King County open data ({DATASET_URL}). Address, type and "
-                  "minimum bid not yet joined from the assessor.",
+            notes=f"Parcel list from King County open data ({DATASET_URL}).",
         )
     return sorted(out.values(), key=lambda l: l.parcel)
 
