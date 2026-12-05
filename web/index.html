@@ -193,7 +193,7 @@ table.comps td.r,table.comps th.r{text-align:right}
 </head>
 <body>
 <header class="top">
-  <div class="brand display">Off Market Properties <small id="tag">Prototype · sample data</small></div>
+  <div class="brand display">Off Market Properties <small id="tag">Prototype</small></div>
   <label class="search" for="q">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5F66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="City or county in Washington" autocomplete="off">
@@ -222,7 +222,6 @@ table.comps td.r,table.comps th.r{text-align:right}
     <div class="bar">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <div class="seg" role="group" aria-label="View" style="width:150px"><button type="button" id="vList" aria-pressed="true">List</button><button type="button" id="vMap" aria-pressed="false">Map</button></div>
-        <div class="seg" role="group" aria-label="Data" id="dataSeg" style="display:none;width:220px"><button type="button" data-k="data" data-v="real">Real</button><button type="button" data-k="data" data-v="sample">Sample</button><button type="button" data-k="data" data-v="all">Both</button></div>
         <span class="count" id="count"></span>
       </div>
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)">Sort
@@ -241,9 +240,9 @@ table.comps td.r,table.comps th.r{text-align:right}
       <div class="zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zFit" aria-label="Fit all results">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
       <div class="pick" id="pick"></div>
-      <span class="mapnote" id="mapNote">Schematic map · sample locations</span>
+      <span class="mapnote" id="mapNote">Schematic map</span>
     </div>
-    <p class="sample" id="sampleNote">All listings, comparable sales and utility data here are made-up samples for the prototype.</p>
+    <p class="sample" id="sampleNote">Listings come from public county records and are refreshed daily. Always confirm details with the county before bidding or buying.</p>
   </main>
 </div>
 
@@ -279,96 +278,9 @@ var PUB = function(){ return {
 }; };
 function withU(over){ var b = PUB(); for (var k in over) b[k] = over[k]; return b; }
 
-var LISTINGS = [
- {id:"S-101", deal:"trustee", type:"house", county:"King", city:"Kent", price:412000, sale:inDays(35), beds:3, baths:2, sqft:1640, lot:0.18, built:1978,
-  utils:withU({internet:u("fiber","confirmed","FCC National Broadband Map")})},
- {id:"S-102", deal:"taxTitle", type:"land", county:"King", city:"Enumclaw", price:38500, sale:inDays(12), lot:4.6, zoning:"Rural residential",
-  uga:false, wetlands:true, flood:false, slope:8, road:true, landlocked:false, structure:false, wellRestricted:true,
-  utils:{power:u("nearby","likely","Inside the electric utility's service area; distance to line not verified"),
-         water:u("well","likely","No public water system; nearby well reports on file with Dept. of Ecology"),
-         sewer:u("septic","unknown","Outside sewer districts; no septic permit found"),
-         internet:u("fiber","confirmed","FCC National Broadband Map"),
-         gas:u("no","confirmed","Outside the gas utility's service area")}},
- {id:"S-103", deal:"preforeclosure", type:"house", county:"Snohomish", city:"Everett", price:829000, sale:null, beds:4, baths:2.5, sqft:2210, lot:0.21, built:1994, utils:PUB()},
- {id:"S-104", deal:"reo", type:"condo", county:"King", city:"Federal Way", price:289000, sale:null, beds:2, baths:2, sqft:980, lot:0, built:2001,
-  utils:withU({internet:u("fiber","confirmed","FCC National Broadband Map")})},
- {id:"S-105", deal:"taxAuction", type:"land", county:"Pierce", city:"Eatonville", price:22000, sale:inDays(60), lot:10.2, zoning:"Rural",
-  uga:false, wetlands:false, flood:false, slope:22, road:true, landlocked:false, structure:false, wellRestricted:false,
-  utils:{power:u("none","unknown","No service record found"), water:u("well","unknown","No well reports within 1 mile"),
-         sewer:u("septic","unknown","No septic records"), internet:u("none","likely","No provider listed on FCC map"), gas:u("no","confirmed","Outside service area")}},
- {id:"S-106", deal:"sheriff", type:"house", county:"Pierce", city:"Tacoma", price:248000, sale:inDays(18), beds:3, baths:1, sqft:1180, lot:0.14, built:1952, utils:PUB()},
- {id:"S-107", deal:"listed", type:"land", county:"Kitsap", city:"Port Orchard", price:129000, sale:null, lot:2.3, zoning:"Residential",
-  uga:true, wetlands:false, flood:false, slope:6, road:true, landlocked:false, structure:false, wellRestricted:false,
-  utils:{power:u("onsite","confirmed","Meter on site per listing"), water:u("public","likely","Inside water district boundary"),
-         sewer:u("septic","likely","Outside sewer district"), internet:u("cable","likely","FCC map lists cable nearby"), gas:u("no","confirmed","Outside service area")}},
- {id:"S-108", deal:"trustee", type:"manufactured", county:"Thurston", city:"Yelm", price:189000, sale:inDays(9), beds:3, baths:2, sqft:1450, lot:1.1, built:1998,
-  utils:{power:u("onsite","confirmed","Assessor record"), water:u("well","confirmed","Well report on file (Dept. of Ecology)"),
-         sewer:u("septic","confirmed","Septic permit on file"), internet:u("cable","likely","FCC map"), gas:u("no","likely","Outside likely service area")}},
- {id:"S-109", deal:"listed", type:"house", county:"King", city:"Renton", price:699000, sale:null, beds:3, baths:2, sqft:1720, lot:0.16, built:1987,
-  utils:withU({internet:u("fiber","confirmed","FCC National Broadband Map")})},
- {id:"S-110", deal:"reo", type:"multifamily", county:"Pierce", city:"Lakewood", price:545000, sale:null, beds:6, baths:4, sqft:2600, lot:0.25, built:1971, utils:PUB()},
- {id:"S-111", deal:"taxTitle", type:"land", county:"Snohomish", city:"Granite Falls", price:18900, sale:inDays(26), lot:1.4, zoning:"Rural residential",
-  uga:false, wetlands:false, flood:false, slope:12, road:false, landlocked:true, structure:false, wellRestricted:false,
-  utils:{power:u("nearby","likely","Service area; line on adjacent parcel"), water:u("well","likely","Nearby well reports"),
-         sewer:u("septic","unknown","No records"), internet:u("cable","unknown","Not listed"), gas:u("no","confirmed","Outside service area")}},
- {id:"S-112", deal:"preforeclosure", type:"manufactured", county:"Kitsap", city:"Bremerton", price:239000, sale:null, beds:2, baths:1, sqft:1050, lot:0.3, built:1989, utils:PUB()},
- {id:"S-113", deal:"trustee", type:"house", county:"Snohomish", city:"Lynnwood", price:690000, sale:inDays(44), beds:4, baths:3, sqft:2480, lot:0.2, built:1979,
-  utils:withU({internet:u("fiber","confirmed","FCC National Broadband Map")})},
- {id:"S-114", deal:"listed", type:"land", county:"Thurston", city:"Rainier", price:165000, sale:null, lot:5.0, zoning:"Rural residential",
-  uga:false, wetlands:false, flood:false, slope:4, road:true, landlocked:false, structure:true, wellRestricted:false,
-  utils:{power:u("onsite","confirmed","Assessor record (cabin)"), water:u("well","confirmed","Well report on file"),
-         sewer:u("septic","confirmed","Septic permit on file"), internet:u("none","confirmed","No provider on FCC map"), gas:u("no","confirmed","Outside service area")}},
- {id:"S-115", deal:"taxAuction", type:"house", county:"Kitsap", city:"Port Orchard", price:61000, sale:inDays(60), beds:2, baths:1, sqft:900, lot:0.5, built:1948,
-  utils:{power:u("onsite","likely","Assessor record (may be disconnected)"), water:u("public","likely","Water district boundary"),
-         sewer:u("septic","likely","Outside sewer district"), internet:u("cable","likely","FCC map"), gas:u("no","likely","Outside likely service area")}},
- {id:"S-116", deal:"listed", type:"land", county:"Pierce", city:"Graham", price:98000, sale:null, lot:2.5, zoning:"Rural residential",
-  uga:false, wetlands:false, flood:true, slope:3, road:true, landlocked:false, structure:false, wellRestricted:false,
-  utils:{power:u("nearby","likely","Service area"), water:u("public","likely","Water district boundary"),
-         sewer:u("septic","unknown","No records"), internet:u("cable","likely","FCC map"), gas:u("no","likely","Outside likely service area")}},
- {id:"S-117", deal:"sheriff", type:"condo", county:"Snohomish", city:"Mill Creek", price:352000, sale:inDays(25), beds:2, baths:2, sqft:1100, lot:0, built:2006, utils:PUB()},
- {id:"S-118", deal:"reo", type:"house", county:"Thurston", city:"Olympia", price:389000, sale:null, beds:3, baths:2, sqft:1560, lot:0.19, built:1968, utils:PUB()},
- {id:"S-119", deal:"listed", type:"land", county:"King", city:"Carnation", price:210000, sale:null, lot:3.1, zoning:"Rural residential",
-  uga:false, wetlands:true, flood:true, slope:2, road:true, landlocked:false, structure:false, wellRestricted:true,
-  utils:{power:u("onsite","confirmed","Meter on site"), water:u("well","likely","Nearby well reports"),
-         sewer:u("septic","likely","Outside sewer district"), internet:u("fiber","confirmed","FCC map"), gas:u("no","confirmed","Outside service area")}},
- {id:"S-120", deal:"trustee", type:"house", county:"Pierce", city:"Puyallup", price:489000, sale:inDays(5), beds:3, baths:2.5, sqft:1900, lot:0.17, built:2003, utils:PUB()},
- {id:"S-121", deal:"taxTitle", type:"land", county:"Kitsap", city:"Seabeck", price:14500, sale:inDays(40), lot:0.8, zoning:"Rural residential",
-  uga:false, wetlands:false, flood:false, slope:35, road:true, landlocked:false, structure:false, wellRestricted:false,
-  utils:{power:u("nearby","likely","Service area"), water:u("public","unknown","Possible water association"),
-         sewer:u("septic","unknown","No records"), internet:u("cable","likely","FCC map"), gas:u("no","confirmed","Outside service area")}},
- {id:"S-122", deal:"listed", type:"house", county:"Snohomish", city:"Arlington", price:529000, sale:null, beds:3, baths:2, sqft:1650, lot:1.2, built:1996,
-  utils:{power:u("onsite","confirmed","Assessor record"), water:u("well","confirmed","Well report on file"),
-         sewer:u("septic","confirmed","Septic permit on file"), internet:u("cable","likely","FCC map"), gas:u("no","likely","Outside likely service area")}}
-];
+var LISTINGS = [];  /* filled from ../data/listings.json */
 
-/* ---- sample comparable sales (seeded, so they're the same every load) ---- */
-function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-var HOME_PSF = {King:430, Snohomish:380, Pierce:300, Kitsap:320, Thurston:280};
-var TYPE_MULT = {house:1, condo:0.95, multifamily:0.85, manufactured:0.6};
-var LAND_PER_ACRE_1AC = {King:150000, Snohomish:110000, Pierce:95000, Kitsap:100000, Thurston:75000};
-
-var COMPS = (function(){
-  var out = [], r = rng(20261205), counties = Object.keys(HOME_PSF);
-  counties.forEach(function(c){
-    Object.keys(TYPES).forEach(function(t){
-      if (t === "unknown") return;
-      for (var i=0;i<18;i++){
-        var noise = 1 + (r()-0.5)*0.36;               // ±18%
-        var daysAgo = Math.floor(r()*420);             // some fall outside the 12-month window
-        if (t === "land"){
-          var acres = +(Math.exp(Math.log(0.4) + r()*(Math.log(15)-Math.log(0.4)))).toFixed(1);
-          var perAcre = LAND_PER_ACRE_1AC[c] * Math.pow(acres, -0.4) * noise;
-          out.push({county:c, type:t, size:acres, price:Math.round(perAcre*acres/500)*500, daysAgo:daysAgo});
-        } else {
-          var sqft = Math.round((700 + r()*2500)/10)*10;
-          var psf = HOME_PSF[c] * TYPE_MULT[t] * noise;
-          out.push({county:c, type:t, size:sqft, price:Math.round(psf*sqft/1000)*1000, daysAgo:daysAgo});
-        }
-      }
-    });
-  });
-  return out;
-})();
+var COMPS = [];  /* comparable sales not yet connected */
 
 function median(a){ var s = a.slice().sort(function(x,y){return x-y;}), m = s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; }
 function quantile(a,q){ var s = a.slice().sort(function(x,y){return x-y;}), p = (s.length-1)*q, lo = Math.floor(p), hi = Math.ceil(p); return s[lo] + (s[hi]-s[lo])*(p-lo); }
@@ -391,13 +303,6 @@ function compsFor(L){
 }
 LISTINGS.forEach(function(L){ L.comps = compsFor(L); L.pct = L.comps.enough ? L.comps.pct : null; });
 
-/* ---- sample map positions (approximate, near each listing's city) ---- */
-var COORDS = {"S-101":[47.38,-122.23],"S-102":[47.18,-121.95],"S-103":[47.97,-122.19],"S-104":[47.31,-122.31],"S-105":[46.87,-122.25],
-  "S-106":[47.23,-122.46],"S-107":[47.51,-122.62],"S-108":[46.94,-122.60],"S-109":[47.48,-122.20],"S-110":[47.16,-122.52],
-  "S-111":[48.09,-121.95],"S-112":[47.58,-122.66],"S-113":[47.83,-122.30],"S-114":[46.88,-122.69],"S-115":[47.53,-122.68],
-  "S-116":[47.04,-122.28],"S-117":[47.86,-122.20],"S-118":[47.03,-122.88],"S-119":[47.64,-121.91],"S-120":[47.19,-122.29],
-  "S-121":[47.63,-122.80],"S-122":[48.19,-122.12]};
-LISTINGS.forEach(function(L){ L.lat = COORDS[L.id][0]; L.lng = COORDS[L.id][1]; });
 var SALE_CATS = {
   forSale:{label:"For sale", tag:"S", color:"#0E6F78", deals:["listed"]},
   preforeclosure:{label:"Pre-foreclosure", tag:"P", color:"#6B46A8", deals:["preforeclosure"]},
@@ -408,9 +313,8 @@ var SALE_CATS = {
 function catOf(L){ for (var k in SALE_CATS) if (SALE_CATS[k].deals.indexOf(L.deal) >= 0) return k; }
 
 /* ---- filters ---- */
-var DATA_DEFAULT = "sample";
 function defaultFilters(){
-  return {data:DATA_DEFAULT, q:"", deals:[], window:"any", types:[], minPrice:null, maxPrice:null, comps:"any",
+  return {q:"", deals:[], window:"any", types:[], minPrice:null, maxPrice:null, comps:"any",
           beds:0, baths:0, minSqft:null, minLot:null, maxLot:null,
           zoning:"any", uga:false, noWetlands:false, noFlood:false, road:false, noLandlocked:false, slope:"any", landKind:"all",
           power:"any", water:"any", sewer:"any", internet:"any", gas:"any", includeLikely:true, hideWellRestricted:false,
@@ -422,7 +326,6 @@ function utilOK(x, want, includeLikely){
   return includeLikely || x.conf === "confirmed";
 }
 function matches(L, f){
-  if (f.data && f.data !== "all" && (f.data === "real") !== !!L.real) return false;
   if (f.q){ var q = f.q.toLowerCase(); if ((L.city + " " + (L.address||"") + " " + (L.parcel||"") + " " + L.county + " county wa washington").toLowerCase().indexOf(q) < 0) return false; }
   if (f.deals.length && f.deals.indexOf(L.deal) < 0) return false;
   if (f.window !== "any" && L.sale && daysUntil(L.sale) > +f.window) return false;
@@ -471,7 +374,7 @@ function sortList(list, how){
 function search(f){ return sortList(LISTINGS.filter(function(L){ return matches(L,f); }), f.sort); }
 function activeCount(f){
   var d = defaultFilters(), n = 0;
-  for (var k in d){ if (k === "q" || k === "sort" || k === "data") continue;
+  for (var k in d){ if (k === "q" || k === "sort") continue;
     var a = f[k], b = d[k];
     if (Array.isArray(a) ? a.length : a !== b) n++; }
   return n;
@@ -571,7 +474,7 @@ if (typeof document !== "undefined") (function(){
     var place = (L.address || "Parcel " + L.parcel) + (L.city ? " · " + L.city : "") + ", " + L.county + " County";
     return '<button type="button" class="card" data-open="'+esc(L.id)+'">' +
       '<div class="ph" style="background:'+TINT[L.type]+'"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label.replace(" / surplus",""))+(L.sale?' · '+shortDate(L.sale):'')+'</span>' +
-      '<span class="badge b-plain">Real listing</span><span class="kind">'+TYPES[L.type]+'</span></div>' +
+      '<span class="kind">'+TYPES[L.type]+'</span></div>' +
       '<div class="cbody"><div class="prow">' + (L.price != null ? '<span class="price display">'+money(L.price)+'</span><span class="plabel">'+esc(L.priceLabel || D.priceLabel)+'</span>' : '<span class="price display" style="font-size:16px">Price not published</span>') + '</div>' +
       '<span class="addr">'+esc(place)+'</span>' + (L.address ? '<span class="specs">Parcel '+esc(L.parcel)+'</span>' : '') +
       '<span class="specs">'+esc(L.status)+'</span>' +
@@ -688,15 +591,18 @@ if (typeof document !== "undefined") (function(){
   $("map").addEventListener("keydown", function(e){ var g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); pickPin(g); } });
   window.addEventListener("resize", function(){ if (VIEW === "map"){ VB = null; drawMap(); } });
 
+  var LOADING = false, LOAD_FAILED = false;
   function render(){
     var list = search(F);
     LAST = list;
     if (VIEW === "map"){ VB = null; drawLegend(); drawPick(); drawMap(); }
     var unmapped = list.filter(function(L){ return L.lat == null; }).length;
-    $("mapNote").textContent = unmapped ? unmapped + " of these have no map location yet" : (F.data === "sample" ? "Schematic map · sample locations" : "Schematic map");
+    $("mapNote").textContent = unmapped ? unmapped + " of these have no map location yet" : "Schematic map";
     $("count").innerHTML = "<strong>" + list.length + "</strong> of " + LISTINGS.length + " results";
     $("showResults").textContent = "Show " + list.length + " result" + (list.length === 1 ? "" : "s");
     $("results").innerHTML = list.length ? list.map(card).join("")
+      : LOADING ? '<div class="empty" style="grid-column:1/-1">Loading listings…</div>'
+      : LOAD_FAILED || !LISTINGS.length ? '<div class="empty" style="grid-column:1/-1"><strong style="color:var(--ink)">No listings loaded</strong><br>The listings file could not be read. Try again later.</div>'
       : '<div class="empty" style="grid-column:1/-1"><strong style="color:var(--ink)">No matches</strong><br>Try loosening a filter.<br><button class="btn" id="emptyReset">Reset filters</button></div>';
     var er = $("emptyReset"); if (er) er.onclick = reset;
     sync();
@@ -811,7 +717,7 @@ if (typeof document !== "undefined") (function(){
       '<div class="dmap" style="background:'+TINT[L.type]+'"><div class="outline">Map location not yet connected</div>' +
       '<button class="round" style="left:14px" id="closeDetail" aria-label="Close detail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15181C" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>' +
       '<div class="dbody">' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label)+'</span><span class="badge b-plain" style="border:1px solid var(--line2)">Real listing</span></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label)+'</span><span class="badge b-plain" style="border:1px solid var(--line2)">'+TYPES[L.type]+'</span></div>' +
         '<div><div class="prow">' + (L.price != null ? '<h2 class="display" style="font-size:30px">'+money(L.price)+'</h2><span class="plabel">'+esc(L.priceLabel || D.priceLabel)+'</span>' : '<h2 class="display" style="font-size:24px">Price not published</h2>') + '</div>' +
         '<div style="margin-top:4px">'+esc(L.address || "Parcel " + L.parcel)+(L.city ? ' · ' + esc(L.city) : '')+'</div><div class="note">'+esc(L.county)+' County</div></div>' +
         '<div class="panel"><h3>Status</h3><span style="font-size:14px">'+esc(L.status)+'</span>' + (L.sale ? '<div class="kv"><span>Sale date</span><b>'+shortDate(L.sale)+'</b></div>' : '') + '</div>' +
@@ -832,16 +738,12 @@ if (typeof document !== "undefined") (function(){
   $("scrim").onclick = closeDetail;
   document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closeDetail(); document.body.classList.remove("show-filters"); } });
 
-  render();
+  LOADING = true; render();
   fetch("../data/listings.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
-    if (!Array.isArray(rows) || !rows.length) return;
+    if (!Array.isArray(rows)) rows = [];
     rows.forEach(function(r){ if (DEALS[r.deal]) LISTINGS.push(normalizeReal(r)); });
-    DATA_DEFAULT = "real"; F.data = "real";
-    $("dataSeg").style.display = "flex";
-    $("tag").textContent = "Prototype";
-    $("sampleNote").textContent = "Real listings come from public county records. Sample listings, and all comps and utility data, are made up for the prototype.";
-    render();
-  }).catch(function(){ /* no data file (e.g. opened as a single page): stay on samples */ });
+    LOADING = false; render();
+  }).catch(function(){ LOADING = false; LOAD_FAILED = true; render(); });
 })();
 </script>
 </body>
