@@ -7,7 +7,7 @@
   "parcel": "012105-9036",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -17,7 +17,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -28,7 +28,7 @@
   "parcel": "012406-9051",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -38,7 +38,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -49,7 +49,7 @@
   "parcel": "018500-0051",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -59,7 +59,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -70,7 +70,7 @@
   "parcel": "018500-0055",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -80,7 +80,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -91,7 +91,7 @@
   "parcel": "020000-0045",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -101,7 +101,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -112,7 +112,7 @@
   "parcel": "020000-0050",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -122,7 +122,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -133,7 +133,7 @@
   "parcel": "022202-9066",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -143,7 +143,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -154,7 +154,7 @@
   "parcel": "023900-0175",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -164,7 +164,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -175,7 +175,7 @@
   "parcel": "027900-0010",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -185,7 +185,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -196,7 +196,7 @@
   "parcel": "032205-9322",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -206,7 +206,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -217,7 +217,7 @@
   "parcel": "052506-9023",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -227,7 +227,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -238,7 +238,7 @@
   "parcel": "062106-9117",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -248,7 +248,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -259,7 +259,7 @@
   "parcel": "073900-0105",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -269,7 +269,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -280,7 +280,7 @@
   "parcel": "083270-0230",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -290,7 +290,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -301,7 +301,7 @@
   "parcel": "092203-9033",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -311,7 +311,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -322,7 +322,7 @@
   "parcel": "092304-9190",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -332,7 +332,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -343,7 +343,7 @@
   "parcel": "092504-9401",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -353,7 +353,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -364,7 +364,7 @@
   "parcel": "115410-0640",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -374,7 +374,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -385,7 +385,7 @@
   "parcel": "122100-0274",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -395,7 +395,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -406,7 +406,7 @@
   "parcel": "122304-9050",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -416,7 +416,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -427,7 +427,7 @@
   "parcel": "126270-0030",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -437,7 +437,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -448,7 +448,7 @@
   "parcel": "142000-0290",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -458,7 +458,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -469,7 +469,7 @@
   "parcel": "142306-9142",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -479,7 +479,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -490,7 +490,7 @@
   "parcel": "159300-1210",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -500,7 +500,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -511,7 +511,7 @@
   "parcel": "160460-1775",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -521,7 +521,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -532,7 +532,7 @@
   "parcel": "161250-0165",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -542,7 +542,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -553,7 +553,7 @@
   "parcel": "163760-0086",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -563,7 +563,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -574,7 +574,7 @@
   "parcel": "170840-0910",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -584,7 +584,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -595,7 +595,7 @@
   "parcel": "176600-2130",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -605,7 +605,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -616,7 +616,7 @@
   "parcel": "182205-9132",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -626,7 +626,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -637,7 +637,7 @@
   "parcel": "182306-9237",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -647,7 +647,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -658,7 +658,7 @@
   "parcel": "191210-0625",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -668,7 +668,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -679,7 +679,7 @@
   "parcel": "202304-9242",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -689,7 +689,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -700,7 +700,7 @@
   "parcel": "202304-9385",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -710,7 +710,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -721,7 +721,7 @@
   "parcel": "202304-9506",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -731,7 +731,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -742,7 +742,7 @@
   "parcel": "218820-1795",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -752,7 +752,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -763,7 +763,7 @@
   "parcel": "218820-1800",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -773,7 +773,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -784,7 +784,7 @@
   "parcel": "218820-3925",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -794,7 +794,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -805,7 +805,7 @@
   "parcel": "222204-9066",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -815,7 +815,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -826,7 +826,7 @@
   "parcel": "244460-0400",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -836,7 +836,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -847,7 +847,7 @@
   "parcel": "244460-0450",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -857,7 +857,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -868,7 +868,7 @@
   "parcel": "247337-0090",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -878,7 +878,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -889,7 +889,7 @@
   "parcel": "252105-9032",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -899,7 +899,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -910,7 +910,7 @@
   "parcel": "259620-0050",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -920,7 +920,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -931,7 +931,7 @@
   "parcel": "264640-0160",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -941,7 +941,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -952,7 +952,7 @@
   "parcel": "266050-0005",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -962,7 +962,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -973,7 +973,7 @@
   "parcel": "266050-0010",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -983,7 +983,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -994,7 +994,7 @@
   "parcel": "272205-9263",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1004,7 +1004,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1015,7 +1015,7 @@
   "parcel": "276770-0095",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1025,7 +1025,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1036,7 +1036,7 @@
   "parcel": "277160-3290",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1046,7 +1046,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1057,7 +1057,7 @@
   "parcel": "282205-9206",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1067,7 +1067,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1078,7 +1078,7 @@
   "parcel": "286740-1020",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1088,7 +1088,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1099,7 +1099,7 @@
   "parcel": "292106-9015",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1109,7 +1109,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1120,7 +1120,7 @@
   "parcel": "292106-9018",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1130,7 +1130,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1141,7 +1141,7 @@
   "parcel": "292106-9026",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1151,7 +1151,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1162,7 +1162,7 @@
   "parcel": "292350-0210",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1172,7 +1172,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1183,7 +1183,7 @@
   "parcel": "302207-9006",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1193,7 +1193,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1204,7 +1204,7 @@
   "parcel": "302300-0490",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1214,7 +1214,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1225,7 +1225,7 @@
   "parcel": "322407-9075",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1235,7 +1235,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1246,7 +1246,7 @@
   "parcel": "322620-0085",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1256,7 +1256,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1267,7 +1267,7 @@
   "parcel": "327487-0250",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1277,7 +1277,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1288,7 +1288,7 @@
   "parcel": "330785-0540",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1298,7 +1298,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1309,7 +1309,7 @@
   "parcel": "332000-0500",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1319,7 +1319,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1330,7 +1330,7 @@
   "parcel": "333940-0217",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1340,7 +1340,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1351,7 +1351,7 @@
   "parcel": "334040-1355",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1361,7 +1361,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1372,7 +1372,7 @@
   "parcel": "334740-0410",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1382,7 +1382,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1393,7 +1393,7 @@
   "parcel": "334840-0700",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1403,7 +1403,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1414,7 +1414,7 @@
   "parcel": "334840-1552",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1424,7 +1424,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1435,7 +1435,7 @@
   "parcel": "342205-9238",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1445,7 +1445,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1456,7 +1456,7 @@
   "parcel": "357530-0780",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1466,7 +1466,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1477,7 +1477,7 @@
   "parcel": "357530-3057",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1487,7 +1487,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1498,7 +1498,7 @@
   "parcel": "358900-2570",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1508,7 +1508,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1519,7 +1519,7 @@
   "parcel": "362306-9043",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1529,7 +1529,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1540,7 +1540,7 @@
   "parcel": "362603-9398",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1550,7 +1550,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1561,7 +1561,7 @@
   "parcel": "365420-0014",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1571,7 +1571,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1582,7 +1582,7 @@
   "parcel": "365550-0130",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1592,7 +1592,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1603,7 +1603,7 @@
   "parcel": "375060-6873",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1613,7 +1613,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1624,7 +1624,7 @@
   "parcel": "375160-0889",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1634,7 +1634,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1645,7 +1645,7 @@
   "parcel": "375160-6689",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1655,7 +1655,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1666,7 +1666,7 @@
   "parcel": "375160-6695",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1676,7 +1676,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1687,7 +1687,7 @@
   "parcel": "381240-0071",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1697,7 +1697,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1708,7 +1708,7 @@
   "parcel": "389480-0180",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1718,7 +1718,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1729,7 +1729,7 @@
   "parcel": "392000-0050",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1739,7 +1739,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1750,7 +1750,7 @@
   "parcel": "397170-2251",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1760,7 +1760,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1771,7 +1771,7 @@
   "parcel": "400600-0471",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1781,7 +1781,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1792,7 +1792,7 @@
   "parcel": "401930-1335",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1802,7 +1802,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1813,7 +1813,7 @@
   "parcel": "404671-0650",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1823,7 +1823,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1834,7 +1834,7 @@
   "parcel": "405320-0990",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1844,7 +1844,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1855,7 +1855,7 @@
   "parcel": "416660-0465",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1865,7 +1865,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1876,7 +1876,7 @@
   "parcel": "419310-0130",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1886,7 +1886,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1897,7 +1897,7 @@
   "parcel": "420440-0201",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1907,7 +1907,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1918,7 +1918,7 @@
   "parcel": "420500-1560",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1928,7 +1928,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1939,7 +1939,7 @@
   "parcel": "500170-0005",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1949,7 +1949,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1960,7 +1960,7 @@
   "parcel": "500170-0007",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1970,7 +1970,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -1981,7 +1981,7 @@
   "parcel": "514100-0585",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -1991,7 +1991,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2002,7 +2002,7 @@
   "parcel": "519641-0200",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2012,7 +2012,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2023,7 +2023,7 @@
   "parcel": "522930-0235",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2033,7 +2033,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2044,7 +2044,7 @@
   "parcel": "535720-0012",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2054,7 +2054,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2065,7 +2065,7 @@
   "parcel": "537980-4982",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2075,7 +2075,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2086,7 +2086,7 @@
   "parcel": "541920-0070",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2096,7 +2096,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2107,7 +2107,7 @@
   "parcel": "553830-0495",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2117,7 +2117,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2128,7 +2128,7 @@
   "parcel": "556110-0420",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2138,7 +2138,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2149,7 +2149,7 @@
   "parcel": "607550-2410",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2159,7 +2159,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2170,7 +2170,7 @@
   "parcel": "610845-0110",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2180,7 +2180,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2191,7 +2191,7 @@
   "parcel": "619900-0058",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2201,7 +2201,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2212,7 +2212,7 @@
   "parcel": "619900-0059",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2222,7 +2222,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2233,7 +2233,7 @@
   "parcel": "639000-0220",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2243,7 +2243,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2254,7 +2254,7 @@
   "parcel": "639000-0360",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2264,7 +2264,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2275,7 +2275,7 @@
   "parcel": "639000-0370",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2285,7 +2285,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2296,7 +2296,7 @@
   "parcel": "664935-0050",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2306,7 +2306,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2317,7 +2317,7 @@
   "parcel": "678080-0400",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2327,7 +2327,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2338,7 +2338,7 @@
   "parcel": "681750-0240",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2348,7 +2348,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2359,7 +2359,7 @@
   "parcel": "720360-0420",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2369,7 +2369,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2380,7 +2380,7 @@
   "parcel": "720360-1505",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2390,7 +2390,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2401,7 +2401,7 @@
   "parcel": "720360-1510",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2411,7 +2411,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2422,7 +2422,7 @@
   "parcel": "720420-0055",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2432,7 +2432,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2443,7 +2443,7 @@
   "parcel": "722780-1582",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2453,7 +2453,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2464,7 +2464,7 @@
   "parcel": "722850-0740",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2474,7 +2474,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2485,7 +2485,7 @@
   "parcel": "724330-0400",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2495,7 +2495,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2506,7 +2506,7 @@
   "parcel": "724350-0007",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2516,7 +2516,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2527,7 +2527,7 @@
   "parcel": "730200-0102",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2537,7 +2537,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2548,7 +2548,7 @@
   "parcel": "734520-0040",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2558,7 +2558,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2569,7 +2569,7 @@
   "parcel": "734560-0005",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2579,7 +2579,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2590,7 +2590,7 @@
   "parcel": "735960-0625",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2600,7 +2600,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2611,7 +2611,7 @@
   "parcel": "743750-0055",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2621,7 +2621,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2632,7 +2632,7 @@
   "parcel": "746290-0030",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2642,7 +2642,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2653,7 +2653,7 @@
   "parcel": "762570-0105",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2663,7 +2663,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2674,7 +2674,7 @@
   "parcel": "768620-1640",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2684,7 +2684,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2695,7 +2695,7 @@
   "parcel": "778789-0350",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2705,7 +2705,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2716,7 +2716,7 @@
   "parcel": "786180-0060",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2726,7 +2726,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2737,7 +2737,7 @@
   "parcel": "792760-0065",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2747,7 +2747,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2758,7 +2758,7 @@
   "parcel": "794260-1325",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2768,7 +2768,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2779,7 +2779,7 @@
   "parcel": "801920-0166",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2789,7 +2789,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2800,7 +2800,7 @@
   "parcel": "811310-1314",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2810,7 +2810,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2821,7 +2821,7 @@
   "parcel": "815590-0520",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2831,7 +2831,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2842,7 +2842,7 @@
   "parcel": "817010-0150",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2852,7 +2852,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2863,7 +2863,7 @@
   "parcel": "880781-0290",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2873,7 +2873,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2884,7 +2884,7 @@
   "parcel": "882390-1630",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2894,7 +2894,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2905,7 +2905,7 @@
   "parcel": "891100-0635",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2915,7 +2915,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2926,7 +2926,7 @@
   "parcel": "894450-0610",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2936,7 +2936,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2947,7 +2947,7 @@
   "parcel": "918775-1900",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2957,7 +2957,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2968,7 +2968,7 @@
   "parcel": "933240-0170",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2978,7 +2978,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -2989,7 +2989,7 @@
   "parcel": "982570-0035",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -2999,7 +2999,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -3010,7 +3010,7 @@
   "parcel": "982670-1500",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -3020,7 +3020,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -3031,7 +3031,7 @@
   "parcel": "983120-0460",
   "deal": "taxAuction",
   "type": "unknown",
-  "status": "In tax foreclosure - may still be redeemed before the auction",
+  "status": "On King County's tax foreclosure list (list updated 2026-06-23). Owners can redeem up to the day before the auction, so check the county record.",
   "address": "",
   "city": "",
   "price": null,
@@ -3041,7 +3041,7 @@
   "lat": null,
   "lng": null,
   "notes": "From King County open data (https://data.kingcounty.gov/d/nx4x-daw6). Address, type and minimum bid not yet joined from the assessor.",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -3062,7 +3062,7 @@
   "lat": null,
   "lng": null,
   "notes": "Vacant Land. Unincorporated King County near Enumclaw. Listed on https://cd.kingcounty.gov/en/dept/executive-services/buildings-property/facilities-management/real-estate-services/sales",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -3075,7 +3075,7 @@
   "type": "unknown",
   "status": "Offered by King County",
   "address": "505 1st Ave N",
-  "city": "",
+  "city": "Seattle",
   "price": null,
   "price_label": "",
   "sale": null,
@@ -3083,7 +3083,7 @@
   "lat": null,
   "lng": null,
   "notes": "Queen Anne. Seattle, 98109. Listed on https://cd.kingcounty.gov/en/dept/executive-services/buildings-property/facilities-management/real-estate-services/sales",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  },
  {
@@ -3104,7 +3104,7 @@
   "lat": null,
   "lng": null,
   "notes": "Harbor Island/Former Fisher Mills. Seattle WA 98134. Listed on https://cd.kingcounty.gov/en/dept/executive-services/buildings-property/facilities-management/real-estate-services/sales",
-  "pulled_at": "2026-12-05T15:33:22+00:00",
+  "pulled_at": "2026-12-05T15:38:35+00:00",
   "real": true
  }
 ]
