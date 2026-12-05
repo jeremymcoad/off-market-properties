@@ -23,6 +23,11 @@ class KingForeclosure(unittest.TestCase):
         self.assertTrue(all(r.deal == "taxAuction" and r.county == "King" for r in rows))
         self.assertIn("ParcelNbr=0121059036", rows[0].source_url)
 
+    def test_list_date_in_status(self):
+        self.assertEqual(king_foreclosure.list_date({"rowsUpdatedAt": 1770595200}), "2026-02-09")
+        rows = king_foreclosure.parse([{"parcels": "1871400205"}], "2026-02-09")
+        self.assertIn("list updated 2026-02-09", rows[0].status)
+
 
 class KingTaxTitle(unittest.TestCase):
     def test_parse_blocks(self):
