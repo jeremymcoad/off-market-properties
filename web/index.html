@@ -105,8 +105,12 @@ h1,h2,h3{margin:0}
 /* map */
 .mapwrap{position:relative;height:calc(100vh - 210px);min-height:460px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#EEF0E6}
 .mapwrap[hidden]{display:none}
-#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#map{position:absolute;inset:0;z-index:0;overflow:hidden;touch-action:none;cursor:grab;background:#E8EAE3;user-select:none;-webkit-user-select:none}
+#map:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
 #map.drag{cursor:grabbing}
+#tiles{position:absolute;inset:0;z-index:0}
+#tiles .tile{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;pointer-events:none}
+#pins{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}
 #map .pin{cursor:pointer}
 #map .pin:focus-visible circle.body{stroke:var(--ink)}
 .legend-box{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:220px;box-shadow:0 4px 14px rgba(21,24,28,.08)}
@@ -121,21 +125,30 @@ h1,h2,h3{margin:0}
 .lkey{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);padding:2px 6px}
 .lrow .sq{width:20px;height:20px;border-radius:5px;border:2px solid var(--ink2);flex:none;margin:0 1px}
 .lhint{font-size:11px;color:var(--muted);padding:4px 6px 0}
-.zoom{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mapctl{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.zoom{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pan{display:grid;grid-template-areas:". n ." "w c e" ". s .";grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px);background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px}
+.pan button{border:0;background:none;border-radius:6px;cursor:pointer;font-size:11px;color:var(--ink2)}
+.pan button:hover{background:#F3F3EF}
+.pan span{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted)}
+.layerbox{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.layerbox button{border:0;background:#fff;height:32px;padding:0 10px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink2)}
+.layerbox button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .zoom button{width:40px;height:40px;border:0;border-bottom:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .zoom button:last-child{border-bottom:0}
 .pick{position:absolute;left:12px;bottom:12px;width:min(330px,calc(100% - 24px))}
 .pick .card{box-shadow:0 8px 24px rgba(21,24,28,.16)}
 .pick .ph{height:56px}
 .pick .x{position:absolute;top:8px;right:8px;z-index:2;width:32px;height:32px;border-radius:16px;border:0;background:#fff;cursor:pointer;font-size:16px}
-.mapnote{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.8);padding:2px 6px;border-radius:4px}
+.mapnote{position:absolute;right:0;bottom:0;font-size:11px;color:var(--ink2);background:rgba(255,255,255,.85);padding:2px 6px;border-top-left-radius:6px;max-width:100%}
+.mapnote a{color:inherit}
 @media (max-width:900px){
   .mapwrap{height:calc(100vh - 250px);min-height:420px}
   .legend-box{top:auto;bottom:12px;left:12px;right:12px;min-width:0;padding:4px;flex-direction:row;overflow-x:auto;gap:2px}
   .legend-box h3,.lhint,.lsep,.lrow .c{display:none}
   .lrow{flex:none;height:36px;font-size:12px;padding:0 8px 0 4px;gap:5px}
-  .pick{bottom:auto;top:12px;left:64px;width:calc(100% - 76px)}
-  .mapnote{display:none}
+  .pick{bottom:auto;top:12px;left:120px;width:calc(100% - 132px)}
+  .mapnote{bottom:auto;top:0;font-size:10px;border-radius:0 0 0 6px}
 }
 
 /* detail drawer */
@@ -143,6 +156,18 @@ h1,h2,h3{margin:0}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:41;overflow-y:auto;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column}
 body.show-detail .scrim{display:block}
 body.show-detail .drawer{transform:none}
+.gal{flex:none;background:#15181C}
+.gmain{position:relative;height:300px;overflow:hidden}
+.gstack{position:absolute;inset:0;background:#15181C}
+.gstack.light{background:#fff}
+.gstack img{position:absolute;inset:0;width:100%;height:100%}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:18px;border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.gcount{position:absolute;right:10px;bottom:10px;background:rgba(21,24,28,.7);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px}
+.gcap{display:flex;flex-direction:column;gap:2px;padding:8px 14px;background:#fff;font-size:13px;border-bottom:1px solid var(--line)}
+.gthumbs{display:flex;gap:6px;padding:8px 14px;background:#fff;overflow-x:auto;border-bottom:1px solid var(--line)}
+.gthumb{flex:none;width:76px;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:11px;color:var(--ink2)}
+.gthumb img{width:100%;height:52px;object-fit:cover;border-radius:6px;background:#E8EAE3}
+.gthumb[aria-selected="true"]{border-color:var(--green)}
 .dmap{height:220px;background:#CFD8C4;position:relative;display:flex;align-items:center;justify-content:center;flex:none}
 .dmap .outline{width:170px;height:110px;border:3px dashed var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--green-d);background:rgba(255,255,255,.35);text-align:center;padding:6px}
 .round{position:absolute;top:14px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -235,12 +260,25 @@ table.comps td.r,table.comps th.r{text-align:right}
     </div>
     <div class="grid" id="results"></div>
     <div class="mapwrap" id="mapWrap" hidden>
-      <svg id="map" role="img" aria-label="Map of matching properties"></svg>
+      <div id="map" tabindex="0" role="application" aria-roledescription="map" aria-label="Map of matching properties. Drag or use the arrow keys to pan, plus and minus to zoom.">
+        <div id="tiles" aria-hidden="true"></div>
+        <svg id="pins"></svg>
+      </div>
       <div class="legend-box" id="legend"></div>
-      <div class="zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zFit" aria-label="Fit all results">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="mapctl">
+        <div class="zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zFit" aria-label="Fit all results">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <div class="pan" role="group" aria-label="Pan the map">
+          <button type="button" data-pan="n" style="grid-area:n" aria-label="Pan north">▲</button>
+          <button type="button" data-pan="w" style="grid-area:w" aria-label="Pan west">◀</button>
+          <span style="grid-area:c" aria-hidden="true">N</span>
+          <button type="button" data-pan="e" style="grid-area:e" aria-label="Pan east">▶</button>
+          <button type="button" data-pan="s" style="grid-area:s" aria-label="Pan south">▼</button>
+        </div>
+        <div class="layerbox" role="group" aria-label="Base map"><button type="button" data-layer="street" aria-pressed="true">Street</button><button type="button" data-layer="aerial" aria-pressed="false">Aerial</button></div>
+      </div>
       <div class="pick" id="pick"></div>
-      <span class="mapnote" id="mapNote">Schematic map</span>
+      <span class="mapnote" id="mapNote"><span id="unmapped"></span><span id="attrib"></span></span>
     </div>
     <p class="sample" id="sampleNote">Listings come from public county records and are refreshed daily. Always confirm details with the county before bidding or buying.</p>
   </main>
@@ -314,7 +352,7 @@ function catOf(L){ for (var k in SALE_CATS) if (SALE_CATS[k].deals.indexOf(L.dea
 
 /* ---- filters ---- */
 function defaultFilters(){
-  return {q:"", deals:[], window:"any", types:[], minPrice:null, maxPrice:null, comps:"any",
+  return {q:"", deals:[], window:"any", types:[], minPrice:null, maxPrice:null, minComp:null, maxComp:null,
           beds:0, baths:0, minSqft:null, minLot:null, maxLot:null,
           zoning:"any", uga:false, noWetlands:false, noFlood:false, road:false, noLandlocked:false, slope:"any", landKind:"all",
           power:"any", water:"any", sewer:"any", internet:"any", gas:"any", includeLikely:true, hideWellRestricted:false,
@@ -333,7 +371,10 @@ function matches(L, f){
   if ((f.minPrice != null || f.maxPrice != null) && L.price == null) return false;  /* price filter set: skip unpriced */
   if (f.minPrice != null && L.price < f.minPrice) return false;
   if (f.maxPrice != null && L.price > f.maxPrice) return false;
-  if (f.comps !== "any" && (L.pct === null || L.pct > -(+f.comps)/100)) return false;
+  /* price vs comps, in percent of the comp median: -30 is 30% below, 10 is 10% above */
+  if ((f.minComp != null || f.maxComp != null) && L.pct === null) return false;
+  if (f.minComp != null && L.pct*100 < f.minComp) return false;
+  if (f.maxComp != null && L.pct*100 > f.maxComp) return false;
   var isLand = L.type === "land";
   if (!isLand){
     if (f.beds && L.beds < f.beds) return false;
@@ -396,6 +437,7 @@ function normalizeReal(r){
     lat:r.lat, lng:r.lng, beds:null, baths:null, sqft:null,
     assessed:(r.assessed_value == null ? null : +r.assessed_value), zoning:r.zoning || "", presentUse:r.present_use || "",
     structure:(r.improvement_value == null ? undefined : r.improvement_value > 0),
+    images:(Array.isArray(r.images) ? r.images.filter(function(i){ return i && i.layers && i.layers.length; }) : []),
     utils:{power:unk(), water:unk(), sewer:unk(), internet:unk(), gas:unk()},
     comps:{list:[], enough:false, unitLabel:r.type === "land" ? "acre" : "sq ft"}, pct:null};
 }
@@ -412,7 +454,7 @@ if (typeof document !== "undefined") (function(){
   function seg(key, opts){ return '<div class="seg" role="group">' + opts.map(function(o){ return '<button type="button" data-k="'+key+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join("") + '</div>'; }
   function chips(key, obj){ return '<div class="chips">' + Object.keys(obj).map(function(k){ return '<button type="button" class="chip" data-k="'+key+'" data-v="'+k+'" data-multi="1">'+esc(obj[k].label || obj[k])+'</button>'; }).join("") + '</div>'; }
   function tog(key, label){ return '<label class="tog">'+label+'<input type="checkbox" data-t="'+key+'"></label>'; }
-  function num(key, label, ph){ return '<label>'+label+'<input class="num" inputmode="decimal" data-n="'+key+'" placeholder="'+ph+'"></label>'; }
+  function num(key, label, ph, mode){ return '<label>'+label+'<input class="num" inputmode="'+(mode||"decimal")+'" data-n="'+key+'" placeholder="'+ph+'"></label>'; }
   var LEG = '<div class="legend"><span class="lg"><span class="dot confirmed"></span>Confirmed</span><span class="lg"><span class="dot likely"></span>Likely</span><span class="lg"><span class="dot unknown"></span>Unknown</span></div>';
 
   $("filterBody").innerHTML =
@@ -422,8 +464,9 @@ if (typeof document !== "undefined") (function(){
     '<div class="fsec"><h3>Property type</h3>' + chips("types", TYPES) + '</div>' +
     '<div class="fsec"><h3>Price</h3><div class="pair">' + num("minPrice","Min","No min") + num("maxPrice","Max","No max") + '</div>' +
       '<span class="hint">Uses the opening or minimum bid for auctions.</span></div>' +
-    '<div class="fsec"><h3>Price vs comparables</h3>' + seg("comps", [["any","Any"],["10","10%+ below"],["20","20%+ below"],["30","30%+ below"]]) +
-      '<span class="hint">Compares price per sq ft (per acre for land) with the median of similar sales in the same county over the last 12 months. For auctions it uses the starting bid, so the final price may be higher.</span></div>' +
+    '<div class="fsec"><h3>Price vs comparables</h3>' + /* "text" keypad: phone decimal pads have no minus key */
+      '<div class="pair">' + num("minComp","Min % vs comps","Any","text") + num("maxComp","Max % vs comps","Any","text") + '</div>' +
+      '<span class="hint">Percent above or below the median price per sq ft (per acre for land) of similar sales in the same county over the last 12 months. Use negative numbers for below: min −30 and max −10 finds listings 10–30% under comps. For auctions it uses the starting bid, so the final price may be higher. Listings without enough comps are hidden while this is set.</span></div>' +
     '<div class="fsec"><h3>Beds &amp; baths</h3>' + seg("beds", [["0","Any"],["1","1+"],["2","2+"],["3","3+"],["4","4+"]]) +
       seg("baths", [["0","Any"],["1","1+"],["1.5","1.5+"],["2","2+"],["3","3+"]]) + '</div>' +
     '<div class="fsec"><h3>Size</h3><div class="pair">' + num("minSqft","Min sq ft","Any") + '<span></span>' + num("minLot","Min lot (acres)","Any") + num("maxLot","Max lot (acres)","Any") + '</div></div>' +
@@ -501,51 +544,85 @@ if (typeof document !== "undefined") (function(){
       '<span class="specs">'+specs+'</span><div class="utils">'+utilChips(L.utils)+'</div></div></button>';
   }
 
-  /* ---- map ---- */
-  var VIEW = "list", VB = null, PICK = null, LAST = [];
-  var KX = 1000 * Math.cos(47.5*Math.PI/180), KY = 1000, LNG0 = -123.2, LAT1 = 48.4;
-  function P(lat, lng){ return [(lng - LNG0)*KX, (LAT1 - lat)*KY]; }
-  function path(pts, close){ return pts.map(function(p,i){ var q = P(p[0],p[1]); return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("") + (close ? "Z" : ""); }
-  var SOUND = path([[48.4,-122.42],[48.1,-122.24],[47.98,-122.24],[47.8,-122.39],[47.62,-122.37],[47.45,-122.34],[47.34,-122.34],[47.28,-122.42],[47.26,-122.5],
-    [47.2,-122.57],[47.15,-122.72],[47.08,-122.85],[47.05,-122.91],[47.1,-122.96],[47.2,-122.84],[47.3,-122.63],[47.4,-122.56],[47.55,-122.54],[47.6,-122.51],
-    [47.75,-122.5],[47.9,-122.55],[48.05,-122.6],[48.4,-122.68]], true);
-  var HOOD = path([[48.05,-122.66],[47.85,-122.71],[47.7,-122.8],[47.6,-122.88],[47.45,-123.05],[47.37,-123.1],[47.35,-122.98],[47.42,-122.86]]);
-  var LAKEWA = path([[47.76,-122.27],[47.65,-122.26],[47.55,-122.24],[47.5,-122.21]]);
-  var CITIES = [["Seattle",47.61,-122.33],["Tacoma",47.25,-122.44],["Everett",47.98,-122.2],["Olympia",47.04,-122.9],["Bremerton",47.57,-122.63]];
+  /* ---- map ----
+     A small tiled web map (Web Mercator, 256 px tiles), no library.
+     Streets: OpenStreetMap. Aerial: King County 2025 orthophotos, drawn over
+     the street tiles so areas outside the county still show streets.
+     VB is the view: {z: zoom level, x, y: map center in world pixels}. */
+  var VIEW = "list", VB = null, PICK = null, LAST = [], LAYER = "street";
+  var TILE = 256, ZMIN = 6, ZMAX = 19;
+  var LAYERS = {
+    street: {url:function(z,x,y){ return "https://tile.openstreetmap.org/"+z+"/"+x+"/"+y+".png"; },
+             credit:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
+    aerial: {url:function(z,x,y){ return "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/tile/"+z+"/"+y+"/"+x; },
+             credit:'Aerial © King County, EagleView (King County only) · Streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}
+  };
+  function world(z){ return TILE * Math.pow(2, z); }
+  function project(lat, lng, z){
+    var W = world(z), s = Math.sin(Math.max(Math.min(lat, 85), -85) * Math.PI/180);
+    return [(lng + 180) / 360 * W, (0.5 - Math.log((1 + s) / (1 - s)) / (4*Math.PI)) * W];
+  }
+  function size(){ var b = $("map").getBoundingClientRect(); return [b.width || 800, b.height || 600]; }
+  function screenOf(lat, lng){ var p = project(lat, lng, VB.z), sz = size(); return [p[0] - VB.x + sz[0]/2, p[1] - VB.y + sz[1]/2]; }
+  function clampView(){
+    var W = world(VB.z), h = size()[1];
+    VB.y = Math.min(Math.max(VB.y, Math.min(h/2, W/2)), Math.max(W - h/2, W/2));
+  }
 
   function fitView(list){
-    var box = $("map").getBoundingClientRect(), aspect = (box.width || 800) / (box.height || 600);
     var mapped = function(a){ return a.filter(function(L){ return L.lat != null && L.lng != null; }); };
-    var pts = (mapped(list).length ? mapped(list) : mapped(LISTINGS)).map(function(L){ return P(L.lat, L.lng); });
-    var xs = pts.map(function(p){return p[0];}), ys = pts.map(function(p){return p[1];});
-    var x0 = Math.min.apply(null,xs), x1 = Math.max.apply(null,xs), y0 = Math.min.apply(null,ys), y1 = Math.max.apply(null,ys);
-    var w = Math.max(x1-x0, 120)*1.25, h = Math.max(y1-y0, 120)*1.25, cx = (x0+x1)/2, cy = (y0+y1)/2;
-    if (w/h < aspect) w = h*aspect; else h = w/aspect;
-    VB = {x:cx-w/2, y:cy-h/2, w:w, h:h};
+    var pts = mapped(list).length ? mapped(list) : mapped(LISTINGS), sz = size();
+    if (!pts.length){ var c = project(47.4, -120.5, 7); VB = {z:7, x:c[0], y:c[1]}; return; }   /* Washington */
+    for (var z = 16; z >= ZMIN; z--){
+      var ps = pts.map(function(L){ return project(L.lat, L.lng, z); });
+      var xs = ps.map(function(p){ return p[0]; }), ys = ps.map(function(p){ return p[1]; });
+      var x0 = Math.min.apply(null,xs), x1 = Math.max.apply(null,xs), y0 = Math.min.apply(null,ys), y1 = Math.max.apply(null,ys);
+      if ((x1 - x0) <= sz[0] - 90 && (y1 - y0) <= sz[1] - 90 || z === ZMIN){ VB = {z:z, x:(x0+x1)/2, y:(y0+y1)/2}; break; }
+    }
+    clampView();
   }
+
+  var TILES = {};   /* key -> <img>, reused while panning */
+  function drawTiles(){
+    var sz = size(), n = Math.pow(2, VB.z), x0 = VB.x - sz[0]/2, y0 = VB.y - sz[1]/2, want = {}, box = $("tiles");
+    var stack = LAYER === "aerial" ? ["street", "aerial"] : ["street"];
+    for (var ty = Math.max(0, Math.floor(y0/TILE)); ty <= Math.min(n-1, Math.floor((y0+sz[1])/TILE)); ty++)
+      for (var tx = Math.floor(x0/TILE); tx <= Math.floor((x0+sz[0])/TILE); tx++)
+        stack.forEach(function(layer, i){
+          var key = layer + "/" + VB.z + "/" + tx + "/" + ty, img = TILES[key];
+          if (!img){
+            img = TILES[key] = document.createElement("img");
+            img.alt = ""; img.draggable = false; img.className = "tile"; img.style.zIndex = i;
+            img.onerror = function(){ this.style.visibility = "hidden"; };   /* outside a layer's coverage */
+            img.src = LAYERS[layer].url(VB.z, ((tx % n) + n) % n, ty);
+            box.appendChild(img);
+          }
+          img.style.transform = "translate(" + Math.round(tx*TILE - x0) + "px," + Math.round(ty*TILE - y0) + "px)";
+          want[key] = 1;
+        });
+    for (var k in TILES) if (!want[k]){ TILES[k].remove(); delete TILES[k]; }
+    $("attrib").innerHTML = LAYERS[LAYER].credit;
+  }
+
   function drawMap(){
     if (VIEW !== "map") return;
-    var svg = $("map"), box = svg.getBoundingClientRect();
     if (!VB) fitView(LAST);
-    var px = VB.w / (box.width || 800);              // map units per screen pixel
-    svg.setAttribute("viewBox", VB.x + " " + VB.y + " " + VB.w + " " + VB.h);
-    var s = '<rect x="-2000" y="-2000" width="6000" height="6000" fill="#EEF0E6"/>' +
-      '<path d="'+SOUND+'" fill="#BFD9E6" stroke="#A9CADB" stroke-width="'+px+'"/>' +
-      '<path d="'+HOOD+'" fill="none" stroke="#BFD9E6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="'+LAKEWA+'" fill="none" stroke="#BFD9E6" stroke-width="12" stroke-linecap="round"/>' +
-      "";
-    var order = LAST.filter(function(L){ return L.lat != null && L.lng != null; }).sort(function(a,b){ return ((a.id===PICK) - (b.id===PICK)) || (b.lat - a.lat); });
-    s += order.map(function(L){
-      var q = P(L.lat, L.lng), st = SALE_CATS[catOf(L)], sel = L.id === PICK, r = (sel ? 15 : 12)*px, land = L.type === "land";
+    drawTiles();
+    var sz = size(), svg = $("pins");
+    svg.setAttribute("viewBox", "0 0 " + sz[0] + " " + sz[1]);
+    var order = LAST.filter(function(L){ return L.lat != null && L.lng != null; }).sort(function(a,b){ return ((a.id===PICK) - (b.id===PICK)) || (a.lat - b.lat); });
+    svg.innerHTML = order.map(function(L){
+      var q = screenOf(L.lat, L.lng);
+      if (q[0] < -30 || q[1] < -30 || q[0] > sz[0]+30 || q[1] > sz[1]+30) return "";
+      var st = SALE_CATS[catOf(L)], sel = L.id === PICK, r = sel ? 15 : 12, land = L.type === "land";
       var body = land
-        ? '<rect class="body" x="'+(q[0]-r)+'" y="'+(q[1]-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" rx="'+(4*px)+'" fill="'+st.color+'" stroke="#fff" stroke-width="'+(2.5*px)+'"/>'
-        : '<circle class="body" cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="'+st.color+'" stroke="#fff" stroke-width="'+(2.5*px)+'"/>';
-      return '<g class="pin" tabindex="0" role="button" data-pin="'+L.id+'" aria-label="'+esc(st.label)+', '+TYPES[L.type]+', '+money(L.price)+', '+esc(L.city)+'">' + body +
-        (sel ? '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(r+5*px)+'" fill="none" stroke="#15181C" stroke-width="'+(2*px)+'"/>' : '') +
-        '<text x="'+q[0]+'" y="'+(q[1]+4*px*(sel?1.2:1))+'" text-anchor="middle" font-size="'+(11*px*(sel?1.2:1))+'" font-weight="700" fill="#fff" pointer-events="none">'+st.tag+'</text></g>';
+        ? '<rect class="body" x="'+(q[0]-r)+'" y="'+(q[1]-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" rx="4" fill="'+st.color+'" stroke="#fff" stroke-width="2.5"/>'
+        : '<circle class="body" cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="'+st.color+'" stroke="#fff" stroke-width="2.5"/>';
+      var price = L.price != null ? money(L.price) : "price not published";
+      return '<g class="pin" tabindex="0" role="button" data-pin="'+L.id+'" aria-label="'+esc(st.label)+', '+TYPES[L.type]+', '+price+', '+esc(L.address || L.city)+'">' + body +
+        (sel ? '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(r+5)+'" fill="none" stroke="#15181C" stroke-width="2"/>' : '') +
+        '<text x="'+q[0]+'" y="'+(q[1]+4*(sel?1.2:1))+'" text-anchor="middle" font-size="'+(11*(sel?1.2:1))+'" font-weight="700" fill="#fff" pointer-events="none">'+st.tag+'</text></g>';
     }).join("");
-    s += CITIES.map(function(c){ var q = P(c[1],c[2]); return '<g aria-hidden="true" pointer-events="none" opacity=".9"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(3*px)+'" fill="#8A8F96"/><text x="'+(q[0]+6*px)+'" y="'+(q[1]+4*px)+'" font-size="'+(12*px)+'" fill="#5A5F66" font-weight="600" style="paint-order:stroke" stroke="#EEF0E6" stroke-width="'+(3*px)+'">'+c[0]+'</text></g>'; }).join("");
-    svg.innerHTML = s;
   }
   function drawLegend(){
     var counts = {}, land = 0;
@@ -572,30 +649,64 @@ if (typeof document !== "undefined") (function(){
   $("vList").onclick = function(){ setView("list"); };
   $("vMap").onclick = function(){ setView("map"); };
 
-  function zoomAt(f, cx, cy){
-    var nw = Math.min(Math.max(VB.w*f, 60), 2400), k = nw / VB.w;
-    VB = {x:cx - (cx-VB.x)*k, y:cy - (cy-VB.y)*k, w:nw, h:VB.h*k}; drawMap();
+  /* zoom by dz levels, keeping the point under screen position (px, py) still */
+  function zoomAt(dz, px, py){
+    var sz = size(), z = Math.min(Math.max(VB.z + dz, ZMIN), ZMAX), k = Math.pow(2, z - VB.z);
+    if (px == null){ px = sz[0]/2; py = sz[1]/2; }
+    var wx = VB.x - sz[0]/2 + px, wy = VB.y - sz[1]/2 + py;
+    VB = {z:z, x:wx*k - px + sz[0]/2, y:wy*k - py + sz[1]/2}; clampView(); drawMap();
   }
-  function toMap(e){ var b = $("map").getBoundingClientRect(); return [VB.x + (e.clientX-b.left)/b.width*VB.w, VB.y + (e.clientY-b.top)/b.height*VB.h]; }
-  $("zIn").onclick = function(){ zoomAt(0.7, VB.x+VB.w/2, VB.y+VB.h/2); };
-  $("zOut").onclick = function(){ zoomAt(1/0.7, VB.x+VB.w/2, VB.y+VB.h/2); };
+  function panBy(dx, dy){ VB.x += dx; VB.y += dy; clampView(); drawMap(); }
+  function local(e){ var b = $("map").getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+  $("zIn").onclick = function(){ zoomAt(1); };
+  $("zOut").onclick = function(){ zoomAt(-1); };
   $("zFit").onclick = function(){ VB = null; drawMap(); };
-  $("map").addEventListener("wheel", function(e){ e.preventDefault(); var m = toMap(e); zoomAt(e.deltaY > 0 ? 1.15 : 1/1.15, m[0], m[1]); }, {passive:false});
-  var drag = null;
+  document.querySelectorAll("[data-pan]").forEach(function(b){
+    b.onclick = function(){ var sz = size(), d = this.getAttribute("data-pan");
+      panBy(d === "e" ? sz[0]/3 : d === "w" ? -sz[0]/3 : 0, d === "s" ? sz[1]/3 : d === "n" ? -sz[1]/3 : 0); };
+  });
+  document.querySelectorAll("[data-layer]").forEach(function(b){
+    b.onclick = function(){ LAYER = this.getAttribute("data-layer");
+      document.querySelectorAll("[data-layer]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-layer") === LAYER); });
+      drawMap(); };
+  });
+  var lastWheel = 0;
+  $("map").addEventListener("wheel", function(e){
+    e.preventDefault();
+    var now = Date.now(); if (now - lastWheel < 180 || Math.abs(e.deltaY) < 4) return;   /* one level per flick */
+    lastWheel = now; var p = local(e); zoomAt(e.deltaY > 0 ? -1 : 1, p[0], p[1]);
+  }, {passive:false});
+  $("map").addEventListener("dblclick", function(e){ if (e.target.closest(".pin")) return; var p = local(e); zoomAt(e.shiftKey ? -1 : 1, p[0], p[1]); });
+  $("map").addEventListener("keydown", function(e){
+    var g = e.target.closest(".pin");
+    if (g && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); pickPin(g); return; }
+    var step = e.shiftKey ? 300 : 100, keys = {ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step]};
+    if (keys[e.key]){ e.preventDefault(); panBy(keys[e.key][0], keys[e.key][1]); }
+    else if (e.key === "+" || e.key === "="){ e.preventDefault(); zoomAt(1); }
+    else if (e.key === "-" || e.key === "_"){ e.preventDefault(); zoomAt(-1); }
+  });
+  /* drag to pan; two fingers pinch to zoom */
+  var ptrs = {}, drag = null, pinch = null;
+  function spread(){ var p = Object.keys(ptrs).map(function(k){ return ptrs[k]; }); return p.length < 2 ? null : {d:Math.hypot(p[0][0]-p[1][0], p[0][1]-p[1][1]), m:[(p[0][0]+p[1][0])/2, (p[0][1]+p[1][1])/2]}; }
   $("map").addEventListener("pointerdown", function(e){
     if (e.target.closest(".pin")) return;
-    drag = {x:e.clientX, y:e.clientY, vx:VB.x, vy:VB.y, moved:false}; this.setPointerCapture(e.pointerId); this.classList.add("drag");
+    ptrs[e.pointerId] = local(e); this.setPointerCapture(e.pointerId);
+    if (Object.keys(ptrs).length === 2){ drag = null; pinch = spread(); return; }
+    drag = {p:local(e), x:VB.x, y:VB.y}; this.classList.add("drag");
   });
   $("map").addEventListener("pointermove", function(e){
-    if (!drag) return; var b = this.getBoundingClientRect(), dx = e.clientX-drag.x, dy = e.clientY-drag.y;
-    if (Math.abs(dx)+Math.abs(dy) > 3) drag.moved = true;
-    VB.x = drag.vx - dx/b.width*VB.w; VB.y = drag.vy - dy/b.height*VB.h; drawMap();
+    if (!ptrs[e.pointerId]) return;
+    ptrs[e.pointerId] = local(e);
+    if (pinch){ var s = spread(); if (s && (s.d > pinch.d*1.5 || s.d < pinch.d/1.5)){ zoomAt(s.d > pinch.d ? 1 : -1, s.m[0], s.m[1]); pinch = s; } return; }
+    if (!drag) return;
+    var p = local(e); VB.x = drag.x - (p[0]-drag.p[0]); VB.y = drag.y - (p[1]-drag.p[1]); clampView(); drawMap();
   });
-  $("map").addEventListener("pointerup", function(){ this.classList.remove("drag"); drag = null; });
+  function up(e){ delete ptrs[e.pointerId]; if (Object.keys(ptrs).length < 2) pinch = null; if (!Object.keys(ptrs).length){ drag = null; $("map").classList.remove("drag"); } }
+  $("map").addEventListener("pointerup", up);
+  $("map").addEventListener("pointercancel", up);
   function pickPin(g){ PICK = g.getAttribute("data-pin"); drawPick(); drawMap(); }
   $("map").addEventListener("click", function(e){ var g = e.target.closest(".pin"); if (g) pickPin(g); });
-  $("map").addEventListener("keydown", function(e){ var g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); pickPin(g); } });
-  window.addEventListener("resize", function(){ if (VIEW === "map"){ VB = null; drawMap(); } });
+  window.addEventListener("resize", function(){ if (VIEW === "map" && VB){ clampView(); drawMap(); } });
 
   var LOADING = false, LOAD_FAILED = false;
   function render(){
@@ -603,7 +714,7 @@ if (typeof document !== "undefined") (function(){
     LAST = list;
     if (VIEW === "map"){ VB = null; drawLegend(); drawPick(); drawMap(); }
     var unmapped = list.filter(function(L){ return L.lat == null; }).length;
-    $("mapNote").textContent = unmapped ? unmapped + " of these have no map location yet" : "Schematic map";
+    $("unmapped").textContent = unmapped ? unmapped + " without a map location · " : "";
     $("count").innerHTML = "<strong>" + list.length + "</strong> of " + LISTINGS.length + " results";
     $("showResults").textContent = "Show " + list.length + " result" + (list.length === 1 ? "" : "s");
     $("results").innerHTML = list.length ? list.map(card).join("")
@@ -627,7 +738,7 @@ if (typeof document !== "undefined") (function(){
       var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
       if (v === "__all") F.deals = [];
       else if (b.hasAttribute("data-multi")){ var i = F[k].indexOf(v); if (i >= 0) F[k].splice(i,1); else F[k].push(v); }
-      else F[k] = /^\d+(\.\d+)?$/.test(v) && k !== "window" && k !== "comps" && k !== "slope" ? +v : v;
+      else F[k] = /^\d+(\.\d+)?$/.test(v) && k !== "window" && k !== "slope" ? +v : v;
       render(); return;
     }
     var o = e.target.closest("[data-open]");
@@ -640,7 +751,7 @@ if (typeof document !== "undefined") (function(){
   });
   document.addEventListener("input", function(e){
     var t = e.target;
-    if (t.hasAttribute("data-n")){ var raw = t.value.replace(/[$,\s]/g,""); F[t.getAttribute("data-n")] = raw === "" || isNaN(+raw) ? null : +raw; render(); }
+    if (t.hasAttribute("data-n")){ var raw = t.value.replace(/[$,%\s]/g,"").replace(/\u2212/g,"-"); F[t.getAttribute("data-n")] = raw === "" || isNaN(+raw) ? null : +raw; render(); }
   });
   $("q").addEventListener("input", function(){ F.q = this.value.trim(); render(); });
   $("sort").addEventListener("change", function(){ F.sort = this.value; render(); });
@@ -716,16 +827,46 @@ if (typeof document !== "undefined") (function(){
     $("closeDetail").focus();
     $("closeDetail").onclick = closeDetail;
   }
+  /* ---- pictures: aerial, terrain, historic and assessor photos ---- */
+  var GKIND = {photo:"Photo", aerial:"Aerial", terrain:"Terrain", historic:"1936", sketch:"Floor plan"};
+  function gallery(L){
+    return '<div class="gal" data-gal="'+esc(L.id)+'"><div class="gmain"><div class="gstack" id="gStack"></div>' +
+      (L.images.length > 1 ? '<button type="button" class="gnav" style="left:10px" data-gstep="-1" aria-label="Previous picture">‹</button><button type="button" class="gnav" style="right:10px" data-gstep="1" aria-label="Next picture">›</button>' : '') +
+      '<span class="gcount" id="gCount"></span></div>' +
+      '<div class="gcap" id="gCap"></div>' +
+      '<div class="gthumbs" role="tablist" aria-label="Pictures">' + L.images.map(function(im, i){
+        return '<button type="button" role="tab" class="gthumb" data-gi="'+i+'" aria-label="'+esc(im.title)+'"><img src="'+esc(im.layers[0])+'" alt="" loading="lazy"><span>'+esc(GKIND[im.kind] || "Picture")+'</span></button>'; }).join("") +
+      '</div></div>';
+  }
+  function showPicture(L, i){
+    var n = L.images.length; i = ((i % n) + n) % n; var im = L.images[i], fit = im.kind === "photo" || im.kind === "sketch" ? "contain" : "cover";
+    $("gStack").setAttribute("data-i", i);
+    $("gStack").className = "gstack" + (im.kind === "sketch" ? " light" : "");
+    $("gStack").innerHTML = im.layers.map(function(u, k){ return '<img src="'+esc(u)+'" alt="'+(k ? "" : esc(im.title))+'" style="object-fit:'+fit+'">'; }).join("");
+    $("gCount").textContent = (i+1) + " / " + n;
+    $("gCap").innerHTML = '<span>'+esc(im.title)+'</span><span class="note">'+esc(im.credit || "")+
+      (im.link ? ' · <a href="'+esc(im.link)+'" target="_blank" rel="noopener">'+(im.kind === "photo" || im.kind === "sketch" ? "Assessor record" : "Open county map")+'</a>' : '') +
+      ' · <a href="'+esc(im.layers[0])+'" target="_blank" rel="noopener">Full size</a></span>';
+    document.querySelectorAll("[data-gi]").forEach(function(b){ b.setAttribute("aria-selected", +b.getAttribute("data-gi") === i); });
+  }
+  function wireGallery(L){
+    if (!L.images.length) return;
+    showPicture(L, 0);
+    $("drawer").querySelectorAll("[data-gi]").forEach(function(b){ b.onclick = function(){ showPicture(L, +this.getAttribute("data-gi")); }; });
+    $("drawer").querySelectorAll("[data-gstep]").forEach(function(b){ b.onclick = function(){ showPicture(L, +$("gStack").getAttribute("data-i") + +this.getAttribute("data-gstep")); }; });
+    $("drawer").querySelector(".gmain").addEventListener("keydown", function(e){
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight"){ e.preventDefault(); showPicture(L, +$("gStack").getAttribute("data-i") + (e.key === "ArrowLeft" ? -1 : 1)); } });
+  }
   function openRealDetail(L){
     var D = DEALS[L.deal];
     var facts = [["Parcel", L.parcel], ["County", L.county], ["Property type", TYPES[L.type]], ["Lot size", L.lot != null ? L.lot + " acres" : "Not on record"],
       ["Assessed value", L.assessed != null ? money(L.assessed) : "Not on record"], ["Present use", L.presentUse || "Not on record"], ["Zoning", L.zoning || "Not on record"]];
     var gisUrl = L.county === "King" && L.parcel ? "https://gismaps.kingcounty.gov/parcelviewer2/?pin=" + L.parcel.replace("-", "") : "";
     $("drawer").innerHTML =
-      '<div class="dmap" style="background:'+TINT[L.type]+'"><div class="outline">' + (L.lat != null
+      (L.images.length ? gallery(L) : '<div class="dmap" style="background:'+TINT[L.type]+'"><div class="outline">' + (L.lat != null
         ? (gisUrl ? '<a href="'+esc(gisUrl)+'" target="_blank" rel="noopener">View parcel on county map</a>' : 'Pinned on the map')
-        : 'No map location on record') + '</div>' +
-      '<button class="round" style="left:14px" id="closeDetail" aria-label="Close detail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15181C" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>' +
+        : 'No pictures or map location on record') + '</div></div>') +
+      '<button class="round" style="left:14px;top:14px;position:absolute;z-index:3" id="closeDetail" aria-label="Close detail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15181C" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
       '<div class="dbody">' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label)+'</span><span class="badge b-plain" style="border:1px solid var(--line2)">'+TYPES[L.type]+'</span></div>' +
         '<div><div class="prow">' + (L.price != null ? '<h2 class="display" style="font-size:30px">'+money(L.price)+'</h2><span class="plabel">'+esc(L.priceLabel || D.priceLabel)+'</span>' : '<h2 class="display" style="font-size:24px">Price not published</h2>') + '</div>' +
@@ -739,6 +880,7 @@ if (typeof document !== "undefined") (function(){
         '<div class="panel"><h3>Utilities</h3><span class="note">Not yet connected for real listings.</span></div>' +
         '<div class="panel"><h3>Before you '+(D.auction?"bid":"buy")+'</h3><span class="note" style="font-size:13px;color:var(--ink2)">Sold as is. Order a title report, confirm the property is still offered, and get permission before visiting.</span></div>' +
       '</div>';
+    wireGallery(L);
     document.body.classList.add("show-detail");
     $("drawer").scrollTop = 0;
     $("closeDetail").focus();
