@@ -40,6 +40,7 @@ class Listing:
     assessed_value: float | None = None     # land + improvements, assessor's appraisal
     land_value: float | None = None
     improvement_value: float | None = None
+    zip: str = ""                           # ZIP code of the parcel's address
     zoning: str = ""                        # county zoning code, e.g. "RA-5"
     present_use: str = ""                   # assessor's present use, e.g. "Vacant(Single-family)"
     bbox: list[float] | None = None         # parcel extent [west, south, east, north], degrees
