@@ -5,18 +5,26 @@
   "ok": true,
   "parcels": 148,
   "priced": 131,
-  "ran_at": "2026-12-05T15:55:47+00:00"
+  "ran_at": "2026-12-05T16:00:28+00:00"
  },
  "king-foreclosure": {
   "count": 145,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-05T15:55:44+00:00"
+  "ran_at": "2026-12-05T16:00:25+00:00"
+ },
+ "king-images": {
+  "assessor_pages": 94,
+  "listings": 148,
+  "ok": true,
+  "ran_at": "2026-12-05T16:03:58+00:00",
+  "with_assessor_photos": 87,
+  "with_images": 146
  },
  "king-tax-title": {
   "count": 3,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-05T15:55:44+00:00"
+  "ran_at": "2026-12-05T16:00:26+00:00"
  }
 }
