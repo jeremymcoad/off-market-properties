@@ -59,6 +59,8 @@ def parse(raw_html: str) -> list[Listing]:
         near = re.search(r"near\s+([A-Z][A-Za-z .]+)$", location)
         if near:
             city = near.group(1).strip()
+        elif "," in location:            # e.g. "Seattle, 98109"
+            city = location.split(",")[0].strip()
         elif "," in address:
             city = address.split(",")[1].strip()
         status = "Pending sale" if "pending" in heading.lower() else "Offered by King County"
