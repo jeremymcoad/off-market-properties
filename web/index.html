@@ -153,16 +153,9 @@ body.show-detail{overflow:hidden}
 .lrow .sq{width:20px;height:20px;border-radius:5px;border:2px solid var(--ink2);flex:none;margin:0 1px}
 .lhint{font-size:11px;color:var(--muted);padding:4px 6px 0}
 .mapctl{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.zoom{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.pan{display:grid;grid-template-areas:". n ." "w c e" ". s .";grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px);background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px}
-.pan button{border:0;background:none;border-radius:6px;cursor:pointer;font-size:11px;color:var(--ink2)}
-.pan button:hover{background:#F3F3EF}
-.pan span{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted)}
 .layerbox{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .layerbox button{border:0;background:#fff;height:32px;padding:0 10px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink2)}
 .layerbox button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.zoom button{width:40px;height:40px;border:0;border-bottom:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.zoom button:last-child{border-bottom:0}
 .pick{position:absolute;left:12px;bottom:12px;width:min(330px,calc(100% - 24px))}
 .pick .card{box-shadow:0 8px 24px rgba(21,24,28,.16)}
 .pick .ph{height:56px}
@@ -300,15 +293,6 @@ table.comps td.r,table.comps th.r{text-align:right}
       </div>
       <div class="legend-box" id="legend"></div>
       <div class="mapctl">
-        <div class="zoom"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zFit" aria-label="Fit all results">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-        <div class="pan" role="group" aria-label="Pan the map">
-          <button type="button" data-pan="n" style="grid-area:n" aria-label="Pan north">▲</button>
-          <button type="button" data-pan="w" style="grid-area:w" aria-label="Pan west">◀</button>
-          <span style="grid-area:c" aria-hidden="true">N</span>
-          <button type="button" data-pan="e" style="grid-area:e" aria-label="Pan east">▶</button>
-          <button type="button" data-pan="s" style="grid-area:s" aria-label="Pan south">▼</button>
-        </div>
         <div class="layerbox" role="group" aria-label="Base map"><button type="button" data-layer="street" aria-pressed="true">Street</button><button type="button" data-layer="aerial" aria-pressed="false">Aerial</button></div>
       </div>
       <div class="pick" id="pick"></div>
@@ -759,13 +743,6 @@ if (typeof document !== "undefined") (function(){
   }
   function panBy(dx, dy){ VB.x += dx; VB.y += dy; clampView(); drawMap(); }
   function local(e){ var b = $("map").getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
-  $("zIn").onclick = function(){ zoomAt(1); };
-  $("zOut").onclick = function(){ zoomAt(-1); };
-  $("zFit").onclick = function(){ VB = null; drawMap(); };
-  document.querySelectorAll("[data-pan]").forEach(function(b){
-    b.onclick = function(){ var sz = size(), d = this.getAttribute("data-pan");
-      panBy(d === "e" ? sz[0]/3 : d === "w" ? -sz[0]/3 : 0, d === "s" ? sz[1]/3 : d === "n" ? -sz[1]/3 : 0); };
-  });
   document.querySelectorAll("[data-layer]").forEach(function(b){
     b.onclick = function(){ LAYER = this.getAttribute("data-layer");
       document.querySelectorAll("[data-layer]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-layer") === LAYER); });
