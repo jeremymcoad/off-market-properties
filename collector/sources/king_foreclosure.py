@@ -93,6 +93,7 @@ def parse(records: list[dict], updated: str | None = None, auction: dict | None 
     auction = auction or {}
     status = auction_status(auction, updated, today)
     sale = (auction.get("offers") or [None])[0]
+    sale_end = (auction.get("offers") or [None])[-1]
     out: dict[str, Listing] = {}
     for rec in records:
         raw = rec.get("parcels") or rec.get("parcel") or ""
@@ -109,6 +110,8 @@ def parse(records: list[dict], updated: str | None = None, auction: dict | None 
             deal="taxAuction",
             status=status,
             sale=sale,
+            sale_end=sale_end,
+            list_date=updated,
             price_label="minimum bid",
             notes=f"Parcel list from King County open data ({DATASET_URL}).",
         )

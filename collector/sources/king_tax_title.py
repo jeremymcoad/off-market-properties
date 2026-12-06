@@ -71,7 +71,7 @@ def parse(raw_html: str) -> list[Listing]:
             county="King",
             parcel=parcel,
             deal="taxTitle",
-            type="land" if "land" in heading.lower() else "unknown",
+            type="land" if re.search(r"\bland\b", heading, re.I) else "unknown",  # not "Island"
             status=status,
             address=address,
             city=city,

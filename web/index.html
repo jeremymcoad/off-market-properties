@@ -147,6 +147,7 @@ body.show-detail{overflow:hidden}
 .lrow .sw{width:22px;height:22px;border-radius:11px;color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(21,24,28,.2)}
 .lrow .c{margin-left:auto;color:var(--muted);font-weight:500;font-size:12px}
 .lrow.off{opacity:.45}
+.count .gone,#count .gone{color:var(--muted);font-weight:400}
 .lsep{border-top:1px solid #EEEEE9;margin:6px 0 4px}
 .lkey{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);padding:2px 6px}
 .lrow .sq{width:20px;height:20px;border-radius:5px;border:2px solid var(--ink2);flex:none;margin:0 1px}
@@ -496,7 +497,7 @@ function normalizeReal(r){
     lat:r.lat, lng:r.lng, beds:null, baths:null, sqft:null,
     assessed:(r.assessed_value == null ? null : +r.assessed_value), zoning:r.zoning || "", presentUse:r.present_use || "",
     structure:(r.improvement_value == null ? undefined : r.improvement_value > 0),
-    zip:r.zip || "",
+    zip:r.zip || "", availability:r.availability || "",
     images:googleImages(r).concat(Array.isArray(r.images) ? r.images.filter(function(i){ return i && i.layers && i.layers.length; }) : []),
     utils:{power:unk(), water:unk(), sewer:unk(), internet:unk(), gas:unk()},
     comps:{list:[], enough:false, unitLabel:r.type === "land" ? "acre" : "sq ft"}, pct:null};
@@ -795,17 +796,19 @@ if (typeof document !== "undefined") (function(){
   $("map").addEventListener("click", function(e){ var g = e.target.closest(".pin"); if (g) pickPin(g); });
   window.addEventListener("resize", function(){ if (VIEW === "map" && VB){ clampView(); drawMap(); } });
 
-  var LOADING = false, LOAD_FAILED = false;
+  var LOADING = false, LOAD_FAILED = false, GONE = 0;
   function render(){
     var list = search(F);
     LAST = list;
     if (VIEW === "map"){ VB = null; drawLegend(); drawPick(); drawMap(); }
     var unmapped = list.filter(function(L){ return L.lat == null; }).length;
     $("unmapped").textContent = unmapped ? unmapped + " without a map location · " : "";
-    $("count").innerHTML = "<strong>" + list.length + "</strong> of " + LISTINGS.length + " results";
+    $("count").innerHTML = "<strong>" + list.length + "</strong> of " + LISTINGS.length + " results" +
+      (GONE ? '<span class="gone"> · ' + GONE + ' no longer for sale, not shown</span>' : '');
     $("showResults").textContent = "Show " + list.length + " result" + (list.length === 1 ? "" : "s");
     $("results").innerHTML = list.length ? list.map(card).join("")
       : LOADING ? '<div class="empty" style="grid-column:1/-1">Loading listings…</div>'
+      : !LOAD_FAILED && !LISTINGS.length && GONE ? '<div class="empty" style="grid-column:1/-1"><strong style="color:var(--ink)">Nothing for sale right now</strong><br>All ' + GONE + ' parcels we track have been sold, taken by the county or paid off by their owners. New listings appear when the county posts its next list.</div>'
       : LOAD_FAILED || !LISTINGS.length ? '<div class="empty" style="grid-column:1/-1"><strong style="color:var(--ink)">No listings loaded</strong><br>The listings file could not be read. Try again later.</div>'
       : '<div class="empty" style="grid-column:1/-1"><strong style="color:var(--ink)">No matches</strong><br>Try loosening a filter.<br><button class="btn" id="emptyReset">Reset filters</button></div>';
     var er = $("emptyReset"); if (er) er.onclick = reset;
@@ -971,7 +974,8 @@ if (typeof document !== "undefined") (function(){
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge '+(D.auction?"b-auction":"b-green")+'">'+esc(D.label)+'</span><span class="badge b-plain" style="border:1px solid var(--line2)">'+TYPES[L.type]+'</span></div>' +
         '<div><div class="prow">' + (L.price != null ? '<h2 class="display" style="font-size:30px">'+money(L.price)+'</h2><span class="plabel">'+esc(L.priceLabel || D.priceLabel)+'</span>' : '<h2 class="display" style="font-size:24px">Price not published</h2>') + '</div>' +
         '<div style="margin-top:4px">'+esc(L.address || "Parcel " + L.parcel)+(L.city ? ' · ' + esc(L.city) : '')+'</div><div class="note">'+esc(L.county)+' County</div></div>' +
-        '<div class="panel"><h3>Status</h3><span style="font-size:14px">'+esc(L.status)+'</span>' + (L.sale ? '<div class="kv"><span>'+(D.auction ? "Auction date" : "Sale date")+'</span><b>'+saleDetail(L.sale)+'</b></div>' : '') + '</div>' +
+        '<div class="panel"><h3>Status</h3><span style="font-size:14px">'+esc(L.status)+'</span>' +
+          (L.availability ? '<span class="note">'+esc(L.availability)+'</span>' : '') + (L.sale ? '<div class="kv"><span>'+(D.auction ? "Auction date" : "Sale date")+'</span><b>'+saleDetail(L.sale)+'</b></div>' : '') + '</div>' +
         '<div class="panel"><div class="facts">'+facts.map(function(f){ return '<div class="fact"><span>'+f[0]+'</span><strong>'+esc(f[1])+'</strong></div>'; }).join("")+'</div></div>' +
         '<div class="panel"><h3>Check it with the county</h3><span class="note" style="font-size:13px;color:var(--ink2)">'+esc(L.notes)+'</span>' +
           '<a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(L.source_url)+'" target="_blank" rel="noopener">Open county record</a>' +
@@ -994,7 +998,8 @@ if (typeof document !== "undefined") (function(){
   LOADING = true; render();
   fetch("../data/listings.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
     if (!Array.isArray(rows)) rows = [];
-    rows.forEach(function(r){ if (DEALS[r.deal]) LISTINGS.push(normalizeReal(r)); });
+    /* show only what can be bought now; the collector marks the rest (sold, redeemed, pending) */
+    rows.forEach(function(r){ if (!DEALS[r.deal]) return; if (r.available === false){ GONE++; return; } LISTINGS.push(normalizeReal(r)); });
     LOADING = false; render();
   }).catch(function(){ LOADING = false; LOAD_FAILED = true; render(); });
 })();

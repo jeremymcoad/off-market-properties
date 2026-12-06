@@ -33,6 +33,8 @@ class Listing:
     price: float | None = None   # list price or minimum bid, when published
     price_label: str = ""        # "minimum bid", "list price", ...
     sale: str | None = None      # ISO date of auction/sale, when known
+    sale_end: str | None = None  # last day of the auction (later offers), when known
+    list_date: str | None = None # date the county last updated the list this came from
     acres: float | None = None
     lat: float | None = None
     lng: float | None = None
@@ -47,6 +49,11 @@ class Listing:
     # Pictures of the parcel: aerial photos, terrain maps, assessor photos.
     # Each is {"kind", "title", "layers": [image urls, bottom to top], "credit", "link"}
     images: list[dict] = field(default_factory=list)
+    # What happened since the list (see collector/enrich/king_records.py), and
+    # whether it can be bought now (collector/availability.py)
+    transfer: dict | None = None
+    available: bool = True
+    availability: str = ""
     notes: str = ""
     pulled_at: str = field(default_factory=now_iso)
     real: bool = True            # lets the site tell real records from samples
