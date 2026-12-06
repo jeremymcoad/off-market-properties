@@ -1,0 +1,52 @@
+Thurston County Tax-Title Property List
+
+                                                                              City Limts/                                 Foreclosure   Back Taxes
+ Property #                   Use                         Situs Address                     Acres    Bldg       S-T-R                                        Short Legal Description from Tax Rolls
+                                                                               City Name                                   Year/AFN        Due
+09010022010   encumbered-road                3200 block Friendly Grove Rd   No               0.23 no        01-18-2W    1919 99/465     $      3.08 AGNEW DLC 12 FOOT STRIP
+                                                                                                                                                    AGNEW DLC N 12F OF- COMM A SE COR DLC, N 52.04 CH,
+09010043000   land                           3300 block Libby Rd            No               0.10 no        01-18-2W    2007 3898128    $    917.29
+                                                                                                                                                    W 408.02
+09090039000   encumbered-road                7400 block Prine Dr            No               0.52 no        09-17-2W    1988 1548/663   $    315.68 BARNES DC PT SW NE 9-17-2W
+                                                                                                                                                    CHAS BYLES DC COM NE COR DC W 1RD S TO SCATTER
+09160001000   Trans - Highway                None                           No               0.67 no        32-16-2W    2014 4378185    $ 1,951.10
+                                                                                                                                                    CR E 1RD N P OB
+                                                                                                                                                    GALLIHER DLC N 30F OF DLC LY BTWN N BETHEL ST & A
+09400013000   road                           2200 Bethel St NE              Yes/Olympia      0.13 no        12-18-2W    2017 4607473    $ 2,523.42
+                                                                                                                                                    LN PARALLEL & 240F E OF E LN SD ST
+
+                                                                                                                                                    C H HALE DLC DESC CC 29693 BAP CITY MON LN EAST
+09440057004   encumbered-driveway            None                           Yes/Olympia      0.01 no        11-18-2W    1995 2367/779   $    508.57 BAY DR S13-18-14E 139.23F 7 N13-18-14W 157.87F; S89-48-
+                                                                                                                                                    39E 114.5F TAP .98F N OF NE COR LOT 12 BLK 64
+                                                                                                                                                    PATERSON ADD SD ST LY NLY LOT 12 & ELY
+                                                                                                                                                    HEAD DC-N30F OF COM NE COR W2 SE4 NE4 NE4 SEC 24-
+09480058000   encumbered-path                2400 block 12th Ave SE         Yes/Olympia      0.10 no        24-18-2W    1925 117/608    Unknown
+                                                                                                                                                    18-2W
+                                                                                                                                                    LOWE DLC THAT PTN LY BET L1 &2 SS-1789 & LY WITHIN
+09570004002   underwater-Hick Lake           2200 block Yelm Hwy            No               0.15 no        36-18-2W    2003 3499300    $    413.64
+                                                                                                                                                    HEWITT L
+                                                                                                                                                                                                         Currently no
+                                                                                                                                                     Section 06 Township 17 Range 2W Donation Land Claim
+                                                                                                                        1975 Sup. Crt                                                                    Applications
+09860036000   land                           7200 block Lakeside St         No               0.17 no        06-17-2W                    $      55.97 THOMPSON DLC THOMPSON DC S148F OF W330F LESS S
+                                                                                                                        Case A-1970                                                                      accepted on
+                                                                                                                                                     118 F
+                                                                                                                                                                                                         this parcel
+                                                                                                                                                   WILSON DC .10A COM NE COR TR 41 WILDWOOD E265F
+09940011000   encumbered-city road           2400 block Galloway St SE      Yes/Olympia      0.10 no        23-18-2W    1956 307/617    $      13.02
+                                                                                                                                                   S101.75F W26 5 N101.
+                                                                                                                                                   23-16-1W PT LOT 3 BAP 1250F E & 20F S OF NW COR SEC
+11623221400   land                           15300 block Military Rd SE     No               0.10 no        23-16-1W    2013 4313883    $ 3,008.86
+                                                                                                                                                   S 42 W
+                                                                                                                                                   23-16-1W PT LOT 3 LY SELY MILITARY RD & NWLY FOL LN
+11623221500   land                           15300 block Military Rd SE     No               0.05 no        23-16-1W    2013 4313883    $ 2,003.81
+                                                                                                                                                   BAP
+11629140000   land                           3600 block Blumauer Rd         No               0.11 no        29-16-1W    Unknown         Unknown    29-16-1W W 15 F S2 NW SE NE
+                                                                                                                                                                                                              Currently no
+                                                                                                                                                                                                              Applications
+11813410300   encumbered building            None                           No               0.01 no        13-18-1W    2000 3277730    $    708.25
+                                                                                                                                                                                                              accepted on
+                                                                                                                                                       13-18-1W PTN N2 SE4 & SE4 NE4                          this parcel
+11817230201   land                           3800 Block Ensign Rd NE        Yes/Oympia       0.06 no        17-18-1W    2010 4133944     $ 1,666.91    17-18-1W N1/8 SW NW THE W 15FT OF E 81 FT.
+11820142000   encumbered building            1502 Golf Club Rd              Yes/Lacey        0.06 no        20-18-1W    1961 357/458     $     18.75   20-18-1W SE NE STRIP ALNON SLN OF TO 4.1F
+                                                                                                                        1976 Sup Crt #A-               20-18-1W NW NW NW N OF NP RW & BET LIN OF E2 L 19

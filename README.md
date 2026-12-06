@@ -13,10 +13,11 @@ internet, gas) and price compared with similar sales.
 | `web/index.html` | The site: search, filters, list and map views, property detail with pictures. Loads `data/listings.json`. No build step; serve the repo folder (for example `python -m http.server`) and open `/web/`. |
 | `collector/` | Python (standard library only) that pulls real listings from public county sources into `data/listings.json`. |
 | `collector/sources/` | One module per source. Each has `parse()` (pure, tested with fixtures) and `collect()` (does the download). |
-| `collector/enrich/` | Steps that run after the sources. `king_assessor.py` joins each King County parcel to the assessor's records. |
+| `collector/enrich/` | Steps that run after the sources. `king_assessor.py` joins each King County parcel to the assessor's records; `wa_parcels.py` joins every other county's parcels to the statewide parcel layer. |
+| `collector/counties.py` | All 39 Washington counties: FIPS numbers, which have sale lists here, and why the others don't yet. Written to `data/coverage.json`, which the site shows under the results. |
 | `tests/` | Unit tests for the parsers, using saved sample pages in `tests/fixtures/`. |
 | `.github/workflows/collect.yml` | Runs the tests and the collector once a day on GitHub Actions and commits any new data. |
-| `data/` | Output: `listings.json` (all records) and `sources.json` (when each source last ran, how many rows, or the error). |
+| `data/` | Output: `listings.json` (all records), `sources.json` (when each source last ran, how many rows, or the error) and `coverage.json` (per-county coverage). |
 
 ## Sources
 
@@ -24,7 +25,37 @@ internet, gas) and price compared with similar sales.
 |---|---|---|---|
 | `king-foreclosure` | King | Parcels in property-tax foreclosure, from the county's open data API (dataset `nx4x-daw6`). The auction date (first offer, plus the second and third offer dates) is read from the Treasury's auctions page. | Running daily |
 | `king-tax-title` | King | Tax-title and surplus property the county is selling directly (parcel, address, price). | Running daily |
+| `thurston-foreclosure` | Thurston | The Treasurer's tax foreclosure list (PDF): parcel, address, delinquent taxes by year (summed as the minimum-bid floor) and the auction start date (January 11, 2027 on Bid4Assets). Owner names are not kept. | Running daily |
+| `thurston-tax-title` | Thurston | The Treasurer's tax-title list (PDF), sold by application. Only parcels listed as land are kept; road strips, easements, mineral rights, underwater parcels and parcels marked "no applications accepted" are left out. | Running daily |
+| `okanogan-foreclosure` | Okanogan | The Treasurer's foreclosure list (Word file) with the minimum bid, less the parcels on its redeemed list; auction dates, including the reopening for unsold parcels, from the public notice. | Running daily |
+| `kitsap-tax-title` | Kitsap | The Treasurer's tax-title inventory (PDF), sold by application. The county last updated it in February 2023, so each listing says to confirm it's still for sale. | Running daily |
 
+### All of Washington
+
+Every county's parcels can be joined and pictured; what differs is whether the county posts a
+sale list we can read. `collector/counties.py` records this for all 39 counties, and the site
+lists it under the results ("Counties covered"). As of December 2026:
+
+- Covered: King, Thurston, Okanogan, Kitsap (tax-title).
+- Checked, no readable list: Pierce (its website refuses automated requests), Snohomish and
+  Walla Walla (lists only on Bid4Assets or GovEase), Chelan and Kitsap foreclosures (lists only
+  on Public Surplus, which doesn't allow automated access), Franklin (a scanned court order),
+  Clark (list posted in December), Clallam (auction already held), Spokane (no list found).
+- Not checked yet: the other 27 counties.
+
+Adding a county is one module in `collector/sources/` that returns listings with the county's
+name and its own parcel numbers, plus its entry in `counties.py`. The statewide parcel join,
+pictures and availability rules need no changes.
+
+### Statewide parcel join (`wa-parcels`)
+
+Listings outside King County are joined to WaTech's
+[Current Parcels](https://geo.wa.gov/datasets/wa-geoservices::current-parcels) layer, which
+merges all 39 county assessors' parcels (refreshed yearly). Matched on county FIPS number and the
+county's own parcel number, it gives the situs address, city and ZIP, the Department of Revenue
+land use code (mapped to property type and present use), land and building values, lot size
+from the parcel outline, the map point, and a link to the county assessor's record. If the layer
+can't be reached, last run's values are kept.
 ### Assessor join (`king-assessor`)
 
 After the sources run, every King County parcel is joined to:
@@ -94,23 +125,28 @@ outlined. Cards load half-size images, and only as they scroll into view. Street
 used on cards unless `streetViewOnCards` is turned on in `web/config.js`, because every card
 shown would be a billed Google request.
 
+Outside King County, pictures come from the USGS National Map (`wa-images`): an aerial photo
+(USDA NAIP), a USGS topographic map and a lidar hillshade, each with the parcel outline drawn on
+top as an SVG image. USGS imagery is cached to about 2.4 m a pixel, so these show more of the
+surroundings than King County's.
+
 Recorded land surveys (Records of Survey) are filed with the county Recorder and aren't
 available through a public API, so they aren't included; the "Open county map" link on each
 picture opens the county's parcel viewer, which has more map layers.
 
 ## Map
 
-The map view is a tiled web map: OpenStreetMap streets for the whole state, or King County's
-2025 aerial photos (King County only, drawn over the street map). Drag, scroll, double-click,
+The map view is a tiled web map: OpenStreetMap streets, or aerial photos. The aerial layer is
+USGS National Map imagery for the whole state (it stops at zoom 16; closer in, those tiles are
+stretched), with King County's sharper 2025 photos on top inside King County. Drag, scroll, double-click,
 pinch, the zoom buttons, the north/south/east/west pad, or the arrow keys (Shift for bigger
 steps, + and − to zoom) all move the map. Tiles load straight from
-`tile.openstreetmap.org` and `gismaps.kingcounty.gov` in the visitor's browser; the
+`tile.openstreetmap.org`, `basemap.nationalmap.gov` and `gismaps.kingcounty.gov` in the visitor's browser; the
 [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) allows light
 use like this with the attribution shown on the map.
 
-Planned next: Pierce, Snohomish and Kitsap tax foreclosure and tax-title
-lists; Bid4Assets auction listings for those counties; notices of trustee's
-sale from county auditor recordings; assessor joins for those counties.
+Planned next: sale lists for the 27 counties not checked yet; notices of
+trustee's sale from county auditor recordings.
 
 ## Run it
 
@@ -118,13 +154,16 @@ sale from county auditor recordings; assessor joins for those counties.
 python -m unittest discover -s tests -t .   # tests, no network needed
 python -m collector.run                      # all sources
 python -m collector.run --only king-tax-title
-python -m collector.run --no-enrich          # skip the assessor join
+python -m collector.run --no-enrich          # skip the parcel joins and pictures
 ```
 
 A failing source never stops the others; check `data/sources.json` for errors.
 
 ## Notes on the data
 
+- Deeds are checked against the assessor only in King County. Elsewhere the
+  county's own list is the record: counties drop parcels as owners redeem them,
+  and a listing leaves the site once its auction's last day has passed.
 - Parcels in tax foreclosure can be redeemed by the owner up to the day before
   the auction, so many listings disappear before sale day.
 - Everything is sold as is. Each record carries `source_url` so a person can

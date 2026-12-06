@@ -49,7 +49,7 @@ h1,h2,h3{margin:0}
   body.show-detail .side,body.show-detail .content{overflow:hidden}   /* only the detail panel scrolls */
   body.view-map .content{display:flex;flex-direction:column;overflow:hidden;padding-bottom:16px}
   body.view-map .mapwrap{flex:1;height:auto;min-height:0}
-  body.view-map .sample{display:none}
+  body.view-map .sample, body.view-map .coverage{display:none}
 }
 /* the detail panel scrolls on its own; keep the page behind it still */
 body.show-detail{overflow:hidden}
@@ -232,6 +232,11 @@ table.comps td.r,table.comps th.r{text-align:right}
 .dfoot{position:sticky;bottom:0;margin-top:auto;padding:12px 16px 20px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
 .dfoot .btn{flex:1}
 .sample{font-size:11.5px;color:var(--muted);text-align:center;padding:24px 0 0}
+.coverage{font-size:12px;color:var(--muted);max-width:760px;margin:10px auto 0;padding-bottom:24px}
+.coverage summary{cursor:pointer;text-align:center}
+.coverage ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.coverage li b{color:var(--ink2)}
+.coverage li.on b{color:var(--ink)}
 
 /* mobile */
 @media (max-width:900px){
@@ -310,6 +315,7 @@ table.comps td.r,table.comps th.r{text-align:right}
       <span class="mapnote" id="mapNote"><span id="unmapped"></span><span id="attrib"></span></span>
     </div>
     <p class="sample" id="sampleNote">Listings come from public county records and are refreshed daily. Always confirm details with the county before bidding or buying.</p>
+    <details class="coverage" id="coverage" hidden><summary></summary><ul></ul></details>
   </main>
 </div>
 
@@ -497,7 +503,7 @@ function normalizeReal(r){
     lat:r.lat, lng:r.lng, beds:null, baths:null, sqft:null,
     assessed:(r.assessed_value == null ? null : +r.assessed_value), zoning:r.zoning || "", presentUse:r.present_use || "",
     structure:(r.improvement_value == null ? undefined : r.improvement_value > 0),
-    zip:r.zip || "", availability:r.availability || "",
+    zip:r.zip || "", availability:r.availability || "", parcel_url:r.parcel_url || "",
     images:googleImages(r).concat(Array.isArray(r.images) ? r.images.filter(function(i){ return i && i.layers && i.layers.length; }) : []),
     utils:{power:unk(), water:unk(), sewer:unk(), internet:unk(), gas:unk()},
     comps:{list:[], enough:false, unitLabel:r.type === "land" ? "acre" : "sq ft"}, pct:null};
@@ -633,16 +639,19 @@ if (typeof document !== "undefined") (function(){
 
   /* ---- map ----
      A small tiled web map (Web Mercator, 256 px tiles), no library.
-     Streets: OpenStreetMap. Aerial: King County 2025 orthophotos, drawn over
-     the street tiles so areas outside the county still show streets.
+     Streets: OpenStreetMap. Aerial: USGS National Map orthophotos (USDA
+     NAIP), which cover all of Washington but stop at zoom 16 (past that the
+     zoom-16 tiles are stretched), with King County's sharper 2025 photos on
+     top inside King County (its server has no tiles elsewhere).
      VB is the view: {z: zoom level, x, y: map center in world pixels}. */
   var VIEW = "list", VB = null, PICK = null, LAST = [], LAYER = "street";
   var TILE = 256, ZMIN = 6, ZMAX = 19;
   var LAYERS = {
     street: {url:function(z,x,y){ return "https://tile.openstreetmap.org/"+z+"/"+x+"/"+y+".png"; },
              credit:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
-    aerial: {url:function(z,x,y){ return "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/tile/"+z+"/"+y+"/"+x; },
-             credit:'Aerial © King County, EagleView (King County only) · Streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}
+    aerial: {url:function(z,x,y){ return "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/"+z+"/"+y+"/"+x; }, max:16,
+             credit:'Aerial: USGS The National Map, USDA NAIP; King County, EagleView'},
+    king: {url:function(z,x,y){ return "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/tile/"+z+"/"+y+"/"+x; }}
   };
   function world(z){ return TILE * Math.pow(2, z); }
   function project(lat, lng, z){
@@ -671,22 +680,26 @@ if (typeof document !== "undefined") (function(){
 
   var TILES = {};   /* key -> <img>, reused while panning */
   function drawTiles(){
-    var sz = size(), n = Math.pow(2, VB.z), x0 = VB.x - sz[0]/2, y0 = VB.y - sz[1]/2, want = {}, box = $("tiles");
-    var stack = LAYER === "aerial" ? ["street", "aerial"] : ["street"];
-    for (var ty = Math.max(0, Math.floor(y0/TILE)); ty <= Math.min(n-1, Math.floor((y0+sz[1])/TILE)); ty++)
-      for (var tx = Math.floor(x0/TILE); tx <= Math.floor((x0+sz[0])/TILE); tx++)
-        stack.forEach(function(layer, i){
+    var sz = size(), x0 = VB.x - sz[0]/2, y0 = VB.y - sz[1]/2, want = {}, box = $("tiles");
+    var stack = LAYER === "aerial" ? ["street", "aerial", "king"] : ["street"];
+    stack.forEach(function(layer, i){
+      /* past a layer's last zoom level, stretch its last level's tiles */
+      var lz = Math.min(VB.z, LAYERS[layer].max || ZMAX), ts = TILE * Math.pow(2, VB.z - lz), ln = Math.pow(2, lz);
+      for (var ty = Math.max(0, Math.floor(y0/ts)); ty <= Math.min(ln-1, Math.floor((y0+sz[1])/ts)); ty++)
+        for (var tx = Math.floor(x0/ts); tx <= Math.floor((x0+sz[0])/ts); tx++){
           var key = layer + "/" + VB.z + "/" + tx + "/" + ty, img = TILES[key];
           if (!img){
             img = TILES[key] = document.createElement("img");
             img.alt = ""; img.draggable = false; img.className = "tile"; img.style.zIndex = i;
+            img.style.width = img.style.height = ts + "px";
             img.onerror = function(){ this.style.visibility = "hidden"; };   /* outside a layer's coverage */
-            img.src = LAYERS[layer].url(VB.z, ((tx % n) + n) % n, ty);
+            img.src = LAYERS[layer].url(lz, ((tx % ln) + ln) % ln, ty);
             box.appendChild(img);
           }
-          img.style.transform = "translate(" + Math.round(tx*TILE - x0) + "px," + Math.round(ty*TILE - y0) + "px)";
+          img.style.transform = "translate(" + Math.round(tx*ts - x0) + "px," + Math.round(ty*ts - y0) + "px)";
           want[key] = 1;
-        });
+        }
+    });
     for (var k in TILES) if (!want[k]){ TILES[k].remove(); delete TILES[k]; }
     $("attrib").innerHTML = LAYERS[LAYER].credit;
   }
@@ -918,7 +931,7 @@ if (typeof document !== "undefined") (function(){
     $("closeDetail").onclick = closeDetail;
   }
   /* ---- pictures: aerial, terrain, historic and assessor photos ---- */
-  var GKIND = {streetview:"Street View", photo:"Photo", aerial:"Aerial", terrain:"Terrain", historic:"1936", sketch:"Floor plan"};
+  var GKIND = {streetview:"Street View", photo:"Photo", aerial:"Aerial", topo:"Topo map", terrain:"Terrain", historic:"1936", sketch:"Floor plan"};
   function gallery(L){
     return '<div class="gal" data-gal="'+esc(L.id)+'"><div class="gmain"><div class="gstack" id="gStack"></div>' +
       (L.images.length > 1 ? '<button type="button" class="gnav" style="left:10px" data-gstep="-1" aria-label="Previous picture">‹</button><button type="button" class="gnav" style="right:10px" data-gstep="1" aria-label="Next picture">›</button>' : '') +
@@ -935,7 +948,7 @@ if (typeof document !== "undefined") (function(){
     $("gStack").innerHTML = im.layers.map(function(u, k){ return '<img src="'+esc(u)+'" alt="'+(k ? "" : esc(im.title))+'" style="object-fit:'+fit+'">'; }).join("");
     $("gCount").textContent = (i+1) + " / " + n;
     $("gCap").innerHTML = '<span>'+esc(im.title)+'</span><span class="note">'+esc(im.credit || "")+
-      (im.link ? ' · <a href="'+esc(im.link)+'" target="_blank" rel="noopener">'+(im.kind === "streetview" ? "Open in Google Maps" : im.kind === "photo" || im.kind === "sketch" ? "Assessor record" : "Open county map")+'</a>' : '') +
+      (im.link ? ' · <a href="'+esc(im.link)+'" target="_blank" rel="noopener">'+(im.link_label ? esc(im.link_label) : im.kind === "streetview" ? "Open in Google Maps" : im.kind === "photo" || im.kind === "sketch" ? "Assessor record" : "Open county map")+'</a>' : '') +
       (im.nofull ? '' : ' · <a href="'+esc(im.layers[0])+'" target="_blank" rel="noopener">Full size</a>') + '</span>';
     document.querySelectorAll("[data-gi]").forEach(function(b){ b.setAttribute("aria-selected", +b.getAttribute("data-gi") === i); });
   }
@@ -964,7 +977,7 @@ if (typeof document !== "undefined") (function(){
     var D = DEALS[L.deal];
     var facts = [["Parcel", L.parcel], ["County", L.county], ["Property type", TYPES[L.type]], ["Lot size", L.lot != null ? L.lot + " acres" : "Not on record"],
       ["Assessed value", L.assessed != null ? money(L.assessed) : "Not on record"], ["Present use", L.presentUse || "Not on record"], ["Zoning", L.zoning || "Not on record"]];
-    var gisUrl = L.county === "King" && L.parcel ? "https://gismaps.kingcounty.gov/parcelviewer2/?pin=" + L.parcel.replace("-", "") : "";
+    var gisUrl = L.county === "King" && L.parcel ? "https://gismaps.kingcounty.gov/parcelviewer2/?pin=" + L.parcel.replace("-", "") : L.parcel_url;
     $("drawer").innerHTML =
       (L.images.length ? gallery(L) : '<div class="dmap" style="background:'+TINT[L.type]+'"><div class="outline">' + (L.lat != null
         ? (gisUrl ? '<a href="'+esc(gisUrl)+'" target="_blank" rel="noopener">View parcel on county map</a>' : 'Pinned on the map')
@@ -979,6 +992,7 @@ if (typeof document !== "undefined") (function(){
         '<div class="panel"><div class="facts">'+facts.map(function(f){ return '<div class="fact"><span>'+f[0]+'</span><strong>'+esc(f[1])+'</strong></div>'; }).join("")+'</div></div>' +
         '<div class="panel"><h3>Check it with the county</h3><span class="note" style="font-size:13px;color:var(--ink2)">'+esc(L.notes)+'</span>' +
           '<a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(L.source_url)+'" target="_blank" rel="noopener">Open county record</a>' +
+          (L.parcel_url && L.parcel_url !== L.source_url ? '<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(L.parcel_url)+'" target="_blank" rel="noopener">Assessor record</a>' : '') +
           (googleLinks(L).length ? '<div class="glinks">' + googleLinks(L).map(function(g){ return '<a class="btn ghost" href="'+esc(g[1])+'" target="_blank" rel="noopener">'+g[0]+'</a>'; }).join("") + '</div>' : '') +
           '<span class="note">Pulled '+new Date(L.pulled_at).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+'.</span></div>' +
         '<div class="panel"><h3>Price vs comparables</h3><span class="note">Not yet connected for real listings.</span></div>' +
@@ -1002,6 +1016,16 @@ if (typeof document !== "undefined") (function(){
     rows.forEach(function(r){ if (!DEALS[r.deal]) return; if (r.available === false){ GONE++; return; } LISTINGS.push(normalizeReal(r)); });
     LOADING = false; render();
   }).catch(function(){ LOADING = false; LOAD_FAILED = true; render(); });
+
+  /* which of Washington's 39 counties have sale lists here (collector/counties.py) */
+  fetch("../data/coverage.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows) || !rows.length) return;
+    var on = rows.filter(function(c){ return c.covered; }), box = $("coverage");
+    box.querySelector("summary").textContent = "Counties covered: " + on.length + " of " + rows.length + " (" + on.map(function(c){ return c.county; }).join(", ") + ")";
+    box.querySelector("ul").innerHTML = rows.slice().sort(function(a, b){ return (b.covered - a.covered) || a.county.localeCompare(b.county); }).map(function(c){
+      return '<li class="' + (c.covered ? "on" : "") + '"><b>' + esc(c.county) + '</b>' + (c.covered ? ' · ' + c.listings + ' for sale' : '') + ' <span>' + esc(c.note) + '</span></li>'; }).join("");
+    box.hidden = false;
+  }).catch(function(){});
 })();
 </script>
 </body>

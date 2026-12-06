@@ -46,6 +46,7 @@ class Listing:
     zoning: str = ""                        # county zoning code, e.g. "RA-5"
     present_use: str = ""                   # assessor's present use, e.g. "Vacant(Single-family)"
     bbox: list[float] | None = None         # parcel extent [west, south, east, north], degrees
+    parcel_url: str = ""                    # the county assessor's page for the parcel
     # Pictures of the parcel: aerial photos, terrain maps, assessor photos.
     # Each is {"kind", "title", "layers": [image urls, bottom to top], "credit", "link"}
     images: list[dict] = field(default_factory=list)

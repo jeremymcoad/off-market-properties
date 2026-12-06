@@ -1,0 +1,84 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "FIPS_NR": "067",
+    "ORIG_PARCEL_ID": "09010043000",
+    "SITUS_ADDRESS": null,
+    "SITUS_CITY_NM": null,
+    "SITUS_ZIP_NR": null,
+    "LANDUSE_CD": 91,
+    "VALUE_LAND": 6500,
+    "VALUE_BLDG": 0,
+    "DATA_LINK": "https://tcproperty.co.thurston.wa.us/propsql/basic.asp?fe=PR&pn=09010043000",
+    "Shape__Area": 3651.9988403320312
+   },
+   "geometry": {
+    "rings": [
+     [
+      [
+       -122.866605,
+       47.079012
+      ],
+      [
+       -122.866605,
+       47.078985
+      ],
+      [
+       -122.868078,
+       47.078989
+      ],
+      [
+       -122.868078,
+       47.079017
+      ],
+      [
+       -122.866605,
+       47.079012
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "attributes": {
+    "FIPS_NR": "067",
+    "ORIG_PARCEL_ID": "09300050000",
+    "SITUS_ADDRESS": "311 DIVISION ST NW",
+    "SITUS_CITY_NM": "OLYMPIA",
+    "SITUS_ZIP_NR": "98502",
+    "LANDUSE_CD": 11,
+    "VALUE_LAND": 172500,
+    "VALUE_BLDG": 118900,
+    "DATA_LINK": "https://tcproperty.co.thurston.wa.us/propsql/basic.asp?fe=PR&pn=09300050000",
+    "Shape__Area": 5221.7547607421875
+   },
+   "geometry": {
+    "rings": [
+     [
+      [
+       -122.925939,
+       47.048016
+      ],
+      [
+       -122.925944,
+       47.047885
+      ],
+      [
+       -122.926385,
+       47.047883
+      ],
+      [
+       -122.926381,
+       47.048013
+      ],
+      [
+       -122.925939,
+       47.048016
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
