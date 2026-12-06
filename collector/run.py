@@ -2,7 +2,10 @@
 
 Usage:  python -m collector.run            (from the repo root)
         python -m collector.run --only king-foreclosure
-        python -m collector.run --no-enrich   (skip the assessor join)
+        python -m collector.run --no-enrich   (skip the parcel joins and pictures)
+
+Sources are per county (collector/sources/); collector/counties.py says
+which counties are covered and why the others aren't yet.
 
 One failing source never stops the others. data/sources.json records what
 each source returned (or why it failed) so stale or broken sources are easy
@@ -16,14 +19,18 @@ import pathlib
 import sys
 import traceback
 
-from . import availability
-from .enrich import king_assessor, king_images, king_records
+from . import availability, counties
+from .enrich import king_assessor, king_images, king_records, wa_images, wa_parcels
 from .schema import now_iso
-from .sources import king_foreclosure, king_tax_title
+from .sources import king_foreclosure, king_tax_title, kitsap, okanogan, thurston
 
 SOURCES = {
     king_foreclosure.SOURCE: king_foreclosure.collect,
     king_tax_title.SOURCE: king_tax_title.collect,
+    thurston.FORECLOSURE: thurston.collect_foreclosure,
+    thurston.TAX_TITLE: thurston.collect_tax_title,
+    okanogan.SOURCE: okanogan.collect,
+    kitsap.SOURCE: kitsap.collect,
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -89,10 +96,25 @@ def main(argv: list[str] | None = None) -> int:
         step(king_images.STEP, lambda: king_images.run(listings, previous, page_html=pages),
              lambda r: f"{r['with_images']} of {r['listings']} listings have pictures, "
                        f"{r['with_assessor_photos']} with assessor photos")
+        # every other county: the statewide parcel layer, then USGS pictures
+        rings: dict = {}
+        def wa_join():
+            result, found = wa_parcels.run(listings, previous)
+            rings.update(found)
+            return result
+        step(wa_parcels.STEP, wa_join,
+             lambda r: f"joined {r['joined']} of {r['parcels']} parcels in {r['counties']} counties, "
+                       f"{r['mapped']} on the map")
+        step(wa_images.STEP, lambda: wa_images.run(listings, rings, previous),
+             lambda r: f"{r['with_images']} of {r['listings']} listings have pictures")
     step("availability", lambda: availability.apply(listings),
          lambda r: f"{r['available']} available to buy, {r['not_available']} not")
 
     out_path.write_text(json.dumps(listings, indent=1) + "\n")
+    cover = counties.coverage()
+    for c in cover:
+        c["listings"] = sum(1 for r in listings if r.get("county") == c["county"] and r.get("available"))
+    (DATA / "coverage.json").write_text(json.dumps(cover, indent=1) + "\n")
     status_path.write_text(json.dumps(status, indent=1, sort_keys=True) + "\n")
     print(f"wrote {len(listings)} listings to {out_path.relative_to(ROOT)}")
     return 0 if ok_any else 1

@@ -1,0 +1,25 @@
+                                              KITSAP COUNTY TAX TITLE INVENTORY
+                     Levy                                                                                              Date of                Auditor Document #
+      Parcel #       Code               SITUS LOCATION / VICINITY                 City / County         Acres        Foreclosure                  (if known)
+ 022401-2-013-2006   6500                     NE CLEARVIEW LN                        KITSAP              0.9          12/1/2011               201112190365
+ 032201-3-057-2002   8170       SW MINTERBROOK RD/SW DUCKHAVEN LN                    KITSAP             0.15         10/26/1929            583233 vol 576 pg 16
+ 042201-4-067-2007   8170           SW MINTERBROOK RD/SW PINE RD                     KITSAP             0.06         11/30/1926               vol 154 pg 349
+ 052401-4-162-2008   6070              2932 ERLANDS POINT RD NW                      KITSAP             0.98          12/1/2011               201112190368
+ 052501-4-063-2007   6380                      NW MELODY LN                          KITSAP             0.04          12/2/2010               201012200353
+ 072302-3-032-2006   8170                       PHILLIPS RD SE                       KITSAP             2.77                               256055 vol 206 pg 55
+ 072402-3-117-2003   1270                      NE STONE WAY                          KITSAP             0.04          3/10/1995         9503140069 reel 852 fr 2341
+ 142602-2-003-2001   4240                      NE MIDWAY AVE                         KITSAP             1.45          10/8/1938            506890 vol 500 pg 312
+ 142602-2-092-2003   4240                        NE SHORE DR                         KITSAP             0.49          10/8/1938            506890 vol 500 pg 312
+ 162401-3-083-2003   1330                        HARLOW DR                           KITSAP             0.81          12/6/2012               201212200249
+ 172401-4-004-2006   0010                        KITSAP LAKE                      BREMERTON               0           2/8/2008                200802270198
+ 202802-3-002-2000   4160                    HOOD CANAL DR NE                        KITSAP             0.54          12/2/2014               201412180089
+ 222402-2-053-2002   8400                      E CARAWAY RD                          KITSAP               0           12/2/2010               201012200357
+ 4859-003-003-0203   8170                   BETHEL BURLEY RD SE                      KITSAP             0.33          12/6/2012                 201212200274
+ 5515-000-029-0004   8400                       E KLONDIKE CT                        KITSAP             0.03          12/2/2010                 201012200377
+
+
+
+
+Updated 2/10/2023      Tax Title Applications available at https://www.kitsapgov.com/treas/Documents/Tax_Title_Instructions_Application.pdf                    Page 1 of 1
+
+ 3749-001-001-0007   0010                     MARGUERITE AVE                      BREMERTON             0.03          12/2/2010              201012200363

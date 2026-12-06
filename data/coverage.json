@@ -1,0 +1,324 @@
+[
+ {
+  "county": "Adams",
+  "fips": "001",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Asotin",
+  "fips": "003",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Benton",
+  "fips": "005",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Chelan",
+  "fips": "007",
+  "sources": [],
+  "covered": false,
+  "note": "The list is only on Public Surplus, which doesn't allow automated access. Auction December 7-9, 2026.",
+  "listings": 0
+ },
+ {
+  "county": "Clallam",
+  "fips": "009",
+  "sources": [],
+  "covered": false,
+  "note": "2026 auction already held (November 17-19).",
+  "listings": 0
+ },
+ {
+  "county": "Clark",
+  "fips": "011",
+  "sources": [],
+  "covered": false,
+  "note": "Auction on Bid4Assets in February; the county posts its list in December. Not posted yet.",
+  "listings": 0
+ },
+ {
+  "county": "Columbia",
+  "fips": "013",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Cowlitz",
+  "fips": "015",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Douglas",
+  "fips": "017",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Ferry",
+  "fips": "019",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Franklin",
+  "fips": "021",
+  "sources": [],
+  "covered": false,
+  "note": "The list is in a scanned court order with no readable text. Auction December 11, 2026 on GovEase.",
+  "listings": 0
+ },
+ {
+  "county": "Garfield",
+  "fips": "023",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Grant",
+  "fips": "025",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Grays Harbor",
+  "fips": "027",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Island",
+  "fips": "029",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Jefferson",
+  "fips": "031",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "King",
+  "fips": "033",
+  "sources": [
+   "king-foreclosure",
+   "king-tax-title"
+  ],
+  "covered": true,
+  "note": "Tax foreclosure list and county surplus sales, with deeds checked on the assessor's site.",
+  "listings": 3
+ },
+ {
+  "county": "Kitsap",
+  "fips": "035",
+  "sources": [
+   "kitsap-tax-title"
+  ],
+  "covered": true,
+  "note": "Tax-title inventory, sold by application. The tax foreclosure auction (January 26, 2027, on Public Surplus) has no parcel list on the county's site.",
+  "listings": 40
+ },
+ {
+  "county": "Kittitas",
+  "fips": "037",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Klickitat",
+  "fips": "039",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Lewis",
+  "fips": "041",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Lincoln",
+  "fips": "043",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Mason",
+  "fips": "045",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Okanogan",
+  "fips": "047",
+  "sources": [
+   "okanogan-foreclosure"
+  ],
+  "covered": true,
+  "note": "Tax foreclosure list, less parcels the Treasurer marks redeemed. Auction on Public Surplus.",
+  "listings": 13
+ },
+ {
+  "county": "Pacific",
+  "fips": "049",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Pend Oreille",
+  "fips": "051",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Pierce",
+  "fips": "053",
+  "sources": [],
+  "covered": false,
+  "note": "The county's website refuses automated requests. Its 2026 auction ran November 9-10 on Bid4Assets.",
+  "listings": 0
+ },
+ {
+  "county": "San Juan",
+  "fips": "055",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Skagit",
+  "fips": "057",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Skamania",
+  "fips": "059",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Snohomish",
+  "fips": "061",
+  "sources": [],
+  "covered": false,
+  "note": "The parcel list is only on Bid4Assets (auction about December 3, 2026); the county says it publishes no other list.",
+  "listings": 0
+ },
+ {
+  "county": "Spokane",
+  "fips": "063",
+  "sources": [],
+  "covered": false,
+  "note": "No current list found on the county's site.",
+  "listings": 0
+ },
+ {
+  "county": "Stevens",
+  "fips": "065",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Thurston",
+  "fips": "067",
+  "sources": [
+   "thurston-foreclosure",
+   "thurston-tax-title"
+  ],
+  "covered": true,
+  "note": "Tax foreclosure list (auction on Bid4Assets from January 11, 2027) and the Treasurer's tax-title list (land parcels only; road strips, mineral rights and underwater parcels are left out).",
+  "listings": 92
+ },
+ {
+  "county": "Wahkiakum",
+  "fips": "069",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Walla Walla",
+  "fips": "071",
+  "sources": [],
+  "covered": false,
+  "note": "Auction December 1, 2026 on GovEase; no list on the county's site.",
+  "listings": 0
+ },
+ {
+  "county": "Whatcom",
+  "fips": "073",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Whitman",
+  "fips": "075",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ },
+ {
+  "county": "Yakima",
+  "fips": "077",
+  "sources": [],
+  "covered": false,
+  "note": "Sale lists not read yet. Parcel records and pictures already work statewide, so this county needs only a source for its sale list.",
+  "listings": 0
+ }
+]

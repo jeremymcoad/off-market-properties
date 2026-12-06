@@ -49,14 +49,14 @@ def mercator(lng: float, lat: float) -> tuple[float, float]:
             r * math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
 
 
-def view_box(bbox: list[float]) -> list[float]:
+def view_box(bbox: list[float], min_span: float = MIN_SPAN) -> list[float]:
     """Parcel extent in degrees -> padded 4:3 box in web mercator metres."""
     x0, y0 = mercator(bbox[0], bbox[1])
     x1, y1 = mercator(bbox[2], bbox[3])
     # mercator metres are stretched by 1/cos(lat); keep MIN_SPAN in ground metres
     k = 1 / math.cos(math.radians((bbox[1] + bbox[3]) / 2))
-    w = max((x1 - x0) * PAD, MIN_SPAN * k)
-    h = max((y1 - y0) * PAD, MIN_SPAN * k)
+    w = max((x1 - x0) * PAD, min_span * k)
+    h = max((y1 - y0) * PAD, min_span * k)
     aspect = SIZE[0] / SIZE[1]
     if w / h < aspect:
         w = h * aspect
