@@ -22,7 +22,7 @@ internet, gas) and price compared with similar sales.
 
 | Key | County | What | Status |
 |---|---|---|---|
-| `king-foreclosure` | King | Parcels in property-tax foreclosure, from the county's open data API (dataset `nx4x-daw6`). | Running daily |
+| `king-foreclosure` | King | Parcels in property-tax foreclosure, from the county's open data API (dataset `nx4x-daw6`). The auction date (first offer, plus the second and third offer dates) is read from the Treasury's auctions page. | Running daily |
 | `king-tax-title` | King | Tax-title and surplus property the county is selling directly (parcel, address, price). | Running daily |
 
 ### Assessor join (`king-assessor`)

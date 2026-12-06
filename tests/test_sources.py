@@ -30,6 +30,26 @@ class KingForeclosure(unittest.TestCase):
         self.assertIn("list updated 2026-02-09", rows[0].status)
 
 
+class KingAuctionDates(unittest.TestCase):
+    AUCTION = {"action": "2025", "offers": ["2026-09-09", "2026-09-16", "2026-09-23"]}
+
+    def test_parse_auction_page(self):
+        self.assertEqual(king_foreclosure.parse_auction((FIX / "king_auctions.html").read_text()), self.AUCTION)
+        self.assertEqual(king_foreclosure.parse_auction("<p>Dates coming soon</p>"), {})
+
+    def test_sale_date_and_status(self):
+        from datetime import date
+        before = king_foreclosure.parse([{"parcels": "1871400205"}], "2026-06-23", self.AUCTION, date(2026, 8, 1))
+        self.assertEqual(before[0].sale, "2026-09-09")
+        self.assertIn("auction starts September 9, 2026", before[0].status)
+        self.assertIn("September 16, 2026 and September 23, 2026", before[0].status)
+        after = king_foreclosure.parse([{"parcels": "1871400205"}], "2026-06-23", self.AUCTION, date(2026, 12, 6))
+        self.assertIn("was held September 9, 2026 to September 23, 2026", after[0].status)
+        self.assertIn("may have been sold", after[0].status)
+        none = king_foreclosure.parse([{"parcels": "1871400205"}], "2026-06-23")
+        self.assertIsNone(none[0].sale)
+
+
 class KingTaxTitle(unittest.TestCase):
     def test_parse_blocks(self):
         rows = king_tax_title.parse((FIX / "king_tax_title.html").read_text())
