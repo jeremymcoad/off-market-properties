@@ -16,7 +16,8 @@ import pathlib
 import sys
 import traceback
 
-from .enrich import king_assessor, king_images
+from . import availability
+from .enrich import king_assessor, king_images, king_records
 from .schema import now_iso
 from .sources import king_foreclosure, king_tax_title
 
@@ -63,29 +64,33 @@ def main(argv: list[str] | None = None) -> int:
 
     listings = sorted((r for rows in by_source.values() for r in rows), key=lambda r: r["id"])
 
+    def step(name: str, fn, summary) -> None:
+        """Run one step after the sources; a failure is recorded, not fatal."""
+        try:
+            result = fn()
+            status[name] = {"ran_at": now_iso(), **result}
+            print(f"{name}: {summary(result)}" + (f" ({result['error']})" if result.get("error") else ""))
+        except Exception as exc:
+            status[name] = {"ran_at": now_iso(), "ok": False, "error": str(exc)}
+            print(f"{name}: FAILED - {exc}", file=sys.stderr)
+            traceback.print_exc()
+
     if not args.no_enrich:
-        step = king_assessor.STEP
-        try:
-            result = king_assessor.run(listings, previous)
-            status[step] = {"ran_at": now_iso(), **result}
-            print(f"{step}: joined {result['joined']} of {result['parcels']} parcels, "
-                  f"{result['mapped']} on the map, {result['priced']} with taxes owed"
-                  + (f" ({result['error']})" if result.get("error") else ""))
-        except Exception as exc:
-            status[step] = {"ran_at": now_iso(), "ok": False, "error": str(exc)}
-            print(f"{step}: FAILED - {exc}", file=sys.stderr)
-            traceback.print_exc()
-        step = king_images.STEP
-        try:
-            result = king_images.run(listings, previous)
-            status[step] = {"ran_at": now_iso(), **result}
-            print(f"{step}: {result['with_images']} of {result['listings']} listings have pictures, "
-                  f"{result['with_assessor_photos']} with assessor photos"
-                  + (f" ({result['error']})" if result.get("error") else ""))
-        except Exception as exc:
-            status[step] = {"ran_at": now_iso(), "ok": False, "error": str(exc)}
-            print(f"{step}: FAILED - {exc}", file=sys.stderr)
-            traceback.print_exc()
+        step(king_assessor.STEP, lambda: king_assessor.run(listings, previous),
+             lambda r: f"joined {r['joined']} of {r['parcels']} parcels, {r['mapped']} on the map, "
+                       f"{r['priced']} with taxes owed")
+        pages: dict = {}
+        def deeds():
+            pages.update(king_records.fetch_pages(listings))
+            return king_records.run(listings, pages, previous)
+        step(king_records.STEP, deeds,
+             lambda r: f"checked {r['checked']} foreclosure parcels: {r.get('tax_deed_buyer', 0)} sold at auction, "
+                       f"{r.get('tax_deed_county', 0)} taken by the county, {r.get('owner_sale', 0)} sold by the owner")
+        step(king_images.STEP, lambda: king_images.run(listings, previous, page_html=pages),
+             lambda r: f"{r['with_images']} of {r['listings']} listings have pictures, "
+                       f"{r['with_assessor_photos']} with assessor photos")
+    step("availability", lambda: availability.apply(listings),
+         lambda r: f"{r['available']} available to buy, {r['not_available']} not")
 
     out_path.write_text(json.dumps(listings, indent=1) + "\n")
     status_path.write_text(json.dumps(status, indent=1, sort_keys=True) + "\n")

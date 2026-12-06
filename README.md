@@ -45,6 +45,30 @@ Fields a source already filled (a county sale page's own price or address) are k
 lookup fails, the last run's joined values are kept. `data/sources.json` records how many
 parcels joined, how many are on the map and how many have taxes owed.
 
+### Deeds (`king-deeds`) and availability
+
+The site shows only listings that can be bought now. To tell, the collector reads each King County
+parcel's assessor page (the same pages the pictures step uses) and looks at its Sales History:
+
+- a deed from the King County Treasury after the auction is a **tax deed**: sold at the auction,
+  or, if the buyer is King County, nobody bid and the county took it;
+- any other deed recorded after the parcel went on the foreclosure list means **the owner sold
+  it**, which ends the foreclosure.
+
+Only the date, instrument, recording link and whether the county was the buyer are kept;
+buyer and seller names are not stored.
+
+`collector/availability.py` then marks each listing `available` (with the reason in
+`availability`):
+
+| Listing | Available when |
+|---|---|
+| Tax foreclosure | no deed since the list, and the auction is still ahead (or its date isn't posted). Once the auction has ended with no deed, the owner most likely paid the taxes. |
+| County tax-title / surplus | the county's sales page still offers it and doesn't mark it pending |
+
+Listings that aren't available stay in `data/listings.json` with their reason; the site leaves
+them out and says how many it didn't show.
+
 ### Pictures (`king-images`)
 
 Each King County listing gets pictures, shown in a gallery on the listing:

@@ -2,7 +2,8 @@ import json
 import pathlib
 import unittest
 
-from collector.enrich import king_assessor, king_images
+from collector import availability
+from collector.enrich import king_assessor, king_images, king_records
 from collector.schema import Listing, king_parcel
 from collector.sources import king_foreclosure, king_tax_title
 
@@ -63,6 +64,10 @@ class KingTaxTitle(unittest.TestCase):
         self.assertEqual(land.address, "355XX 312th Way SE")
         self.assertIsNone(qa.price)
         self.assertEqual(qa.city, "Seattle")
+
+    def test_island_is_not_land(self):
+        page = "<p>Harbor Island/Former Fisher Mills</p><p>Parcel Number 766670-3020</p><p>3235 16th Ave SW</p>"
+        self.assertEqual(king_tax_title.parse(page)[0].type, "unknown")
 
     def test_empty_page_gives_no_rows(self):
         self.assertEqual(king_tax_title.parse("<html><p>No properties right now</p></html>"), [])
@@ -208,6 +213,81 @@ class KingImages(unittest.TestCase):
         res = king_images.run(fresh, previous=recs, fetch=down, delay=0)
         self.assertEqual(fresh[0]["images"], recs[0]["images"])
         self.assertIn("error", res)
+
+
+class KingDeeds(unittest.TestCase):
+    def sales(self):
+        return king_records.parse_sales((FIX / "king_sales_history.html").read_text())
+
+    def test_parse_sales(self):
+        s = self.sales()
+        self.assertEqual([x["date"] for x in s], ["2026-11-19", "2014-12-12", "2005-03-01"])
+        self.assertEqual(s[0]["instrument"], "DEED")
+        self.assertEqual(king_records.parse_sales("<p>no table</p>"), [])
+
+    def test_tax_deed_to_buyer_after_list(self):
+        t = king_records.transfer_since(self.sales(), "2026-06-23")
+        self.assertEqual((t["kind"], t["date"]), ("tax_deed_buyer", "2026-11-19"))
+        self.assertIn("cfn=20261119000101", t["recording_url"])
+        self.assertNotIn("buyer", t)                       # names are not kept
+
+    def test_old_county_deed_ignored(self):
+        self.assertIsNone(king_records.transfer_since(self.sales()[1:], "2026-06-23"))
+
+    def test_county_took_it_and_owner_sale(self):
+        county = [{"date": "2026-10-28", "recording": "1", "instrument": "DEED",
+                   "seller": "KING COUNTY FINANCE AND TREASURY", "buyer": "KING COUNTY"}]
+        self.assertEqual(king_records.transfer_since(county, "2026-06-23")["kind"], "tax_deed_county")
+        owner = [{"date": "2026-08-18", "recording": "2", "instrument": "Warranty Deed",
+                  "seller": "SOME OWNER", "buyer": "SOMEONE ELSE"}]
+        self.assertEqual(king_records.transfer_since(owner, "2026-06-23")["kind"], "owner_sale")
+
+    def test_run_keeps_previous_when_page_fails(self):
+        recs = [{"id": "a", "county": "King", "deal": "taxAuction", "parcel": "012105-9036", "list_date": "2026-06-23"}]
+        page = (FIX / "king_sales_history.html").read_text()
+        res = king_records.run(recs, {"012105-9036": page})
+        self.assertEqual((res["checked"], res["tax_deed_buyer"]), (1, 1))
+        again = [dict(recs[0], transfer=None)]
+        res = king_records.run(again, {"012105-9036": None}, previous=recs)
+        self.assertEqual(again[0]["transfer"], recs[0]["transfer"])
+        self.assertIn("error", res)
+
+
+class Availability(unittest.TestCase):
+    from datetime import date
+    TODAY = date(2026, 12, 6)
+
+    def check(self, **r):
+        return availability.check(r, self.TODAY)
+
+    def test_foreclosure(self):
+        self.assertEqual(self.check(deal="taxAuction", transfer={"kind": "tax_deed_buyer", "date": "2026-11-19",
+                                                                  "instrument": "DEED"})[0], False)
+        ok, why = self.check(deal="taxAuction", sale="2026-09-09", sale_end="2026-09-23")
+        self.assertFalse(ok)
+        self.assertIn("ended September 23, 2026", why)
+        self.assertTrue(self.check(deal="taxAuction", sale="2027-09-08", sale_end="2027-09-22")[0])
+        self.assertTrue(self.check(deal="taxAuction")[0])          # date not posted yet
+
+    def test_county_sales(self):
+        self.assertTrue(self.check(deal="taxTitle", status="Offered by King County")[0])
+        self.assertFalse(self.check(deal="taxTitle", status="Pending sale")[0])
+
+    def test_apply_counts(self):
+        recs = [{"deal": "taxTitle", "status": ""}, {"deal": "taxAuction", "sale": "2026-09-09"}]
+        self.assertEqual(availability.apply(recs, self.TODAY), {"available": 1, "not_available": 1})
+        self.assertEqual([r["available"] for r in recs], [True, False])
+
+
+class KingImagesSharedPages(unittest.TestCase):
+    def test_uses_pages_already_fetched(self):
+        page = (FIX / "king_assessor_page.html").read_text()
+        recs = [{"id": "a", "county": "King", "parcel": "022202-9066", "type": "house", "improvement_value": 1.0,
+                 "bbox": [-122.1, 47.3, -122.09, 47.31]}]
+        def no_fetch(_):
+            raise AssertionError("should not download")
+        king_images.run(recs, fetch=no_fetch, delay=0, page_html={"022202-9066": page})
+        self.assertEqual(recs[0]["images"][0]["kind"], "photo")
 
 
 class Schema(unittest.TestCase):

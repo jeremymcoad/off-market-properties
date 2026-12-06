@@ -142,7 +142,8 @@ def has_building(r: dict) -> bool:
 
 
 def run(records: list[dict], previous: list[dict] | None = None, fetch=get_text,
-        delay: float = PAGE_DELAY) -> dict:
+        delay: float = PAGE_DELAY, page_html: dict[str, str | None] | None = None) -> dict:
+    """page_html: assessor pages already downloaded (king_records); None = fetch here."""
     prev = {r["id"]: r for r in previous or []}
     king = [r for r in records if r.get("county") == "King" and r.get("parcel")]
     pages: dict[str, list[dict] | None] = {}       # parcel -> assessor pictures (None = failed)
@@ -150,6 +151,11 @@ def run(records: list[dict], previous: list[dict] | None = None, fetch=get_text,
     for r in king:
         p = r["parcel"]
         if p in pages or not has_building(r):
+            continue
+        if page_html is not None:
+            got = page_html.get(p)
+            pages[p] = assessor_images(got, p) if got is not None else None
+            failed += got is None
             continue
         try:
             pages[p] = assessor_images(fetch(king_assessor_url(p)), p)
