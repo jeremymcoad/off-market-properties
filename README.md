@@ -16,7 +16,7 @@ internet, gas) and price compared with similar sales.
 | `collector/enrich/` | Steps that run after the sources. `king_assessor.py` joins each King County parcel to the assessor's records; `wa_parcels.py` joins every other county's parcels to the statewide parcel layer. |
 | `collector/counties.py` | All 39 Washington counties: FIPS numbers, which have sale lists here, and why the others don't yet. Written to `data/coverage.json`, which the site shows under the results. |
 | `tests/` | Unit tests for the parsers, using saved sample pages in `tests/fixtures/`. |
-| `.github/workflows/collect.yml` | Runs the tests and the collector once a day on GitHub Actions and commits any new data. |
+| `.github/workflows/collect.yml` | Runs the tests and the collector once a day at 8:00 am Eastern Standard Time (13:00 UTC; 9:00 am during daylight saving time) on GitHub Actions and commits any new data. |
 | `data/` | Output: `listings.json` (all records), `sources.json` (when each source last ran, how many rows, or the error) and `coverage.json` (per-county coverage). |
 
 ## Sources

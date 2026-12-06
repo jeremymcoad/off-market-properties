@@ -2,7 +2,10 @@ name: Collect listings
 
 on:
   schedule:
-    - cron: "17 13 * * *"   # once a day, 13:17 UTC (5:17 or 6:17 am Pacific)
+    # GitHub runs schedules in UTC only. 13:00 UTC is 8:00 am Eastern Standard
+    # Time (November to March); during daylight saving time it is 9:00 am EDT.
+    # Scheduled runs can start a few minutes late when GitHub is busy.
+    - cron: "0 13 * * *"
   workflow_dispatch: {}      # lets you run it by hand from the Actions tab
 
 permissions:
