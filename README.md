@@ -138,9 +138,9 @@ picture opens the county's parcel viewer, which has more map layers.
 
 The map view is a tiled web map: OpenStreetMap streets, or aerial photos. The aerial layer is
 USGS National Map imagery for the whole state (it stops at zoom 16; closer in, those tiles are
-stretched), with King County's sharper 2025 photos on top inside King County. Drag, scroll, double-click,
-pinch, the zoom buttons, the north/south/east/west pad, or the arrow keys (Shift for bigger
-steps, + and − to zoom) all move the map. Tiles load straight from
+stretched), with King County's sharper 2025 photos on top inside King County. There are no on-map zoom or
+pan buttons: drag to pan, scroll, double-click (Shift to zoom out) or pinch to zoom, or use the
+arrow keys (Shift for bigger steps, + and − to zoom). Tiles load straight from
 `tile.openstreetmap.org`, `basemap.nationalmap.gov` and `gismaps.kingcounty.gov` in the visitor's browser; the
 [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) allows light
 use like this with the attribution shown on the map.
