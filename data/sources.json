@@ -1,8 +1,8 @@
 {
  "availability": {
-  "available": 148,
-  "not_available": 145,
-  "ran_at": "2026-12-08T02:53:43+00:00"
+  "available": 132,
+  "not_available": 158,
+  "ran_at": "2026-12-09T00:01:14+00:00"
  },
  "king-assessor": {
   "joined": 146,
@@ -10,13 +10,13 @@
   "ok": true,
   "parcels": 148,
   "priced": 131,
-  "ran_at": "2026-12-08T02:49:52+00:00"
+  "ran_at": "2026-12-08T23:56:58+00:00"
  },
  "king-deeds": {
   "checked": 145,
   "ok": true,
   "owner_sale": 3,
-  "ran_at": "2026-12-08T02:53:42+00:00",
+  "ran_at": "2026-12-09T00:01:13+00:00",
   "tax_deed_buyer": 12,
   "tax_deed_county": 19
  },
@@ -24,13 +24,13 @@
   "count": 145,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-08T02:49:46+00:00"
+  "ran_at": "2026-12-08T23:56:52+00:00"
  },
  "king-images": {
   "assessor_pages": 94,
   "listings": 148,
   "ok": true,
-  "ran_at": "2026-12-08T02:53:42+00:00",
+  "ran_at": "2026-12-09T00:01:13+00:00",
   "with_assessor_photos": 87,
   "with_images": 146
  },
@@ -38,44 +38,44 @@
   "count": 3,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-08T02:49:46+00:00"
+  "ran_at": "2026-12-08T23:56:52+00:00"
  },
  "kitsap-tax-title": {
   "count": 40,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-08T02:49:50+00:00"
+  "ran_at": "2026-12-08T23:56:56+00:00"
  },
  "okanogan-foreclosure": {
   "count": 13,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-08T02:49:49+00:00"
+  "ran_at": "2026-12-08T23:56:55+00:00"
  },
  "thurston-foreclosure": {
-  "count": 51,
+  "count": 48,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-08T02:49:47+00:00"
+  "ran_at": "2026-12-08T23:56:53+00:00"
  },
  "thurston-tax-title": {
   "count": 41,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-08T02:49:48+00:00"
+  "ran_at": "2026-12-08T23:56:54+00:00"
  },
  "wa-images": {
-  "listings": 145,
+  "listings": 142,
   "ok": true,
-  "ran_at": "2026-12-08T02:53:43+00:00",
-  "with_images": 142
+  "ran_at": "2026-12-09T00:01:14+00:00",
+  "with_images": 139
  },
  "wa-parcels": {
   "counties": 3,
-  "joined": 142,
-  "mapped": 142,
+  "joined": 139,
+  "mapped": 139,
   "ok": true,
-  "parcels": 145,
-  "ran_at": "2026-12-08T02:53:43+00:00"
+  "parcels": 142,
+  "ran_at": "2026-12-09T00:01:14+00:00"
  }
 }

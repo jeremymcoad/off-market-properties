@@ -196,7 +196,7 @@
   ],
   "covered": true,
   "note": "Tax foreclosure list, less parcels the Treasurer marks redeemed. Auction on Public Surplus.",
-  "listings": 13
+  "listings": 0
  },
  {
   "county": "Pacific",
@@ -279,7 +279,7 @@
   ],
   "covered": true,
   "note": "Tax foreclosure list (auction on Bid4Assets from January 11, 2027) and the Treasurer's tax-title list (land parcels only; road strips, mineral rights and underwater parcels are left out).",
-  "listings": 92
+  "listings": 89
  },
  {
   "county": "Wahkiakum",
