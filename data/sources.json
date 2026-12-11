@@ -2,7 +2,7 @@
  "availability": {
   "available": 130,
   "not_available": 158,
-  "ran_at": "2026-12-10T04:02:27+00:00"
+  "ran_at": "2026-12-11T06:32:16+00:00"
  },
  "king-assessor": {
   "joined": 146,
@@ -10,13 +10,13 @@
   "ok": true,
   "parcels": 148,
   "priced": 131,
-  "ran_at": "2026-12-10T03:58:29+00:00"
+  "ran_at": "2026-12-11T06:27:10+00:00"
  },
  "king-deeds": {
   "checked": 145,
   "ok": true,
   "owner_sale": 3,
-  "ran_at": "2026-12-10T04:02:26+00:00",
+  "ran_at": "2026-12-11T06:32:15+00:00",
   "tax_deed_buyer": 12,
   "tax_deed_county": 19
  },
@@ -24,13 +24,13 @@
   "count": 145,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-10T03:58:22+00:00"
+  "ran_at": "2026-12-11T06:27:02+00:00"
  },
  "king-images": {
   "assessor_pages": 94,
   "listings": 148,
   "ok": true,
-  "ran_at": "2026-12-10T04:02:27+00:00",
+  "ran_at": "2026-12-11T06:32:15+00:00",
   "with_assessor_photos": 87,
   "with_images": 146
  },
@@ -38,36 +38,36 @@
   "count": 3,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-10T03:58:22+00:00"
+  "ran_at": "2026-12-11T06:27:02+00:00"
  },
  "kitsap-tax-title": {
   "count": 40,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-10T03:58:26+00:00"
+  "ran_at": "2026-12-11T06:27:07+00:00"
  },
  "okanogan-foreclosure": {
   "count": 13,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-10T03:58:26+00:00"
+  "ran_at": "2026-12-11T06:27:06+00:00"
  },
  "thurston-foreclosure": {
   "count": 46,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-10T03:58:23+00:00"
+  "ran_at": "2026-12-11T06:27:03+00:00"
  },
  "thurston-tax-title": {
   "count": 41,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-10T03:58:24+00:00"
+  "ran_at": "2026-12-11T06:27:05+00:00"
  },
  "wa-images": {
   "listings": 140,
   "ok": true,
-  "ran_at": "2026-12-10T04:02:27+00:00",
+  "ran_at": "2026-12-11T06:32:16+00:00",
   "with_images": 137
  },
  "wa-parcels": {
@@ -76,6 +76,6 @@
   "mapped": 137,
   "ok": true,
   "parcels": 140,
-  "ran_at": "2026-12-10T04:02:27+00:00"
+  "ran_at": "2026-12-11T06:32:16+00:00"
  }
 }
