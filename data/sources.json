@@ -1,22 +1,24 @@
 {
  "availability": {
-  "available": 130,
+  "available": 127,
   "not_available": 158,
-  "ran_at": "2026-12-15T10:42:32+00:00"
+  "ran_at": "2026-12-16T06:27:08+00:00"
  },
  "king-assessor": {
+  "carried_forward": 134,
+  "error": "certificate of delinquency: no Certificate of Delinquency link on the auctions page",
   "joined": 146,
   "mapped": 146,
   "ok": true,
   "parcels": 148,
-  "priced": 131,
-  "ran_at": "2026-12-15T10:38:09+00:00"
+  "priced": 0,
+  "ran_at": "2026-12-16T06:22:54+00:00"
  },
  "king-deeds": {
   "checked": 145,
   "ok": true,
   "owner_sale": 3,
-  "ran_at": "2026-12-15T10:42:32+00:00",
+  "ran_at": "2026-12-16T06:27:07+00:00",
   "tax_deed_buyer": 12,
   "tax_deed_county": 19
  },
@@ -24,13 +26,13 @@
   "count": 145,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-15T10:38:02+00:00"
+  "ran_at": "2026-12-16T06:22:45+00:00"
  },
  "king-images": {
   "assessor_pages": 94,
   "listings": 148,
   "ok": true,
-  "ran_at": "2026-12-15T10:42:32+00:00",
+  "ran_at": "2026-12-16T06:27:08+00:00",
   "with_assessor_photos": 87,
   "with_images": 146
  },
@@ -38,44 +40,44 @@
   "count": 3,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-15T10:38:03+00:00"
+  "ran_at": "2026-12-16T06:22:45+00:00"
  },
  "kitsap-tax-title": {
   "count": 40,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-15T10:38:07+00:00"
+  "ran_at": "2026-12-16T06:22:52+00:00"
  },
  "okanogan-foreclosure": {
   "count": 13,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-15T10:38:06+00:00"
+  "ran_at": "2026-12-16T06:22:52+00:00"
  },
  "thurston-foreclosure": {
-  "count": 46,
+  "count": 43,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-15T10:38:04+00:00"
+  "ran_at": "2026-12-16T06:22:49+00:00"
  },
  "thurston-tax-title": {
   "count": 41,
   "note": "",
   "ok": true,
-  "ran_at": "2026-12-15T10:38:05+00:00"
+  "ran_at": "2026-12-16T06:22:51+00:00"
  },
  "wa-images": {
-  "listings": 140,
+  "listings": 137,
   "ok": true,
-  "ran_at": "2026-12-15T10:42:32+00:00",
-  "with_images": 137
+  "ran_at": "2026-12-16T06:27:08+00:00",
+  "with_images": 134
  },
  "wa-parcels": {
   "counties": 3,
-  "joined": 137,
-  "mapped": 137,
+  "joined": 134,
+  "mapped": 134,
   "ok": true,
-  "parcels": 140,
-  "ran_at": "2026-12-15T10:42:32+00:00"
+  "parcels": 137,
+  "ran_at": "2026-12-16T06:27:08+00:00"
  }
 }
